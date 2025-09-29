@@ -1,9 +1,5 @@
 Welcome to the Microsphere Java Framework! This guide will help you get up and running with microsphere-java in just a few minutes. The framework provides a comprehensive set of utilities and annotations that can be used across Java projects to simplify common development tasks.
 
-# What is Microsphere Java?
-Microsphere Java is a foundational framework that offers common features used in other microsphere sub-projects. It provides utility classes for everyday programming tasks, custom annotations, and annotation processing capabilities. Think of it as a Swiss Army knife for Java developers - a collection of tools that make your coding life easier.
-
-
 # Project Structure
 
 The framework is organized into several key modules:
