@@ -51,7 +51,7 @@ The Microsphere Java Framework is ideal for:
 # What's Next?
 
 Now that you have an overview of the Microsphere Java Framework, you're ready to dive deeper. In the next sections, we'll explore:
-- **Quick Start**: Get up and running with the framework in minutes
+- **[Quick Start](https://github.com/microsphere-projects/microsphere-java/wiki/Quick-Start)**: Get up and running with the framework in minutes
 - **Adding to Your Project**: Learn how to integrate the framework into your build
 - **Basic Usage Examples**: See the framework in action with practical examples
 - **Architecture and Design**: Understand the design principles and patterns
