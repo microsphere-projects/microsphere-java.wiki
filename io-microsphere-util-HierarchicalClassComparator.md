@@ -40,10 +40,10 @@ This component is tested and compatible with the following Java versions:
 #### `compare`
 
 ```java
-compare(Object.class, String.class)  => -1  // Object is superclass of String
-compare(String.class, Object.class)  =>  1  // String is subclass of Object
-compare(String.class, Integer.class) =>  1  // No direct relation, but returns positive
-compare(String.class, String.class)  =>  0  // Same class
+// Typically use the provided singletons:
+  Comparator<Class<?>> comparator = HierarchicalClassComparator.ASCENT;
+  // Or create a subclass:
+  HierarchicalClassComparator custom = new HierarchicalClassComparator() {};
 ```
 
 ## Usage
@@ -93,31 +93,18 @@ The singleton for descending order, from the bottom of the hierarchy to the top
 /
 public static final Comparator> DESCENT = ASCENT.reversed();
 
-protected HierarchicalClassComparator() {
-}
-
 /**
-Compares two classes based on their hierarchical relationship.
+Constructs a new `HierarchicalClassComparator` instance.
+Use the `#ASCENT` or `#DESCENT` singletons for standard usage.
 
+### Example Usage
+<pre>`// Typically use the provided singletons:
+  Comparator> comparator = HierarchicalClassComparator.ASCENT;
+  // Or create a subclass:
+  HierarchicalClassComparator custom = new HierarchicalClassComparator() {`;
+}</pre>
 
-
-The comparison follows these rules:
-
-  - If both classes are the same, returns 0.
-  - If `o1` is a superclass or interface of `o2`, returns -1 (in ascending order).
-  - If `o2` is a superclass or interface of `o1`, returns 1 (in ascending order).
-
-
-
-
-
-Examples (using ASCENT comparator):
-<pre>
-compare(Object.class, String.class)  => -1  // Object is superclass of String
-compare(String.class, Object.class)  =>  1  // String is subclass of Object
-compare(String.class, Integer.class) =>  1  // No direct relation, but returns positive
-compare(String.class, String.class)  =>  0  // Same class
-</pre>
+*Since: 1.0.0*
 
 ## See Also
 

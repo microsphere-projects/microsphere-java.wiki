@@ -33,6 +33,19 @@ This component is tested and compatible with the following Java versions:
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
 
+## Examples
+
+### Method Examples
+
+#### `getRootCause`
+
+```java
+Exception root = new IllegalArgumentException("root");
+  Exception wrapped = new RuntimeException("wrapped", root);
+  Throwable result = ThrowableUtils.getRootCause(wrapped);
+  System.out.println(result.getMessage()); // "root"
+```
+
 ## Usage
 
 ### Maven Dependency
@@ -61,7 +74,27 @@ import io.microsphere.util.ThrowableUtils;
 
 | Method | Description |
 |--------|-------------|
-| `getRootCause` |  |
+| `getRootCause` | Retrieves the root cause of the given `Throwable` by traversing the cause chain |
+
+### Method Details
+
+#### `getRootCause`
+
+```java
+public static Throwable getRootCause(Throwable throwable)
+```
+
+Retrieves the root cause of the given `Throwable` by traversing the cause chain
+until a throwable with no cause is found.
+
+### Example Usage
+<pre>`Exception root = new IllegalArgumentException("root");
+  Exception wrapped = new RuntimeException("wrapped", root);
+  Throwable result = ThrowableUtils.getRootCause(wrapped);
+  System.out.println(result.getMessage()); // "root"
+`</pre>
+
+*Since: 1.0.0*
 
 ## See Also
 

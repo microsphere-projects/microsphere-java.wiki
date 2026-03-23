@@ -441,6 +441,12 @@ System.out.println(getDeclaredAnnotations(B.class)); // Outputs: [ @DataAccess ,
 #### `findAllDeclaredAnnotations`
 
 ```java
+List<Annotation> all = AnnotationUtils.findAllDeclaredAnnotations(
+      MyClass.class, annotation -> true);
+  System.out.println(all); // all declared annotations on MyClass and its superclasses
+```
+
+```java
 @Target(TYPE)
 @Retention(RUNTIME)
 @Inherited
@@ -715,6 +721,13 @@ System.out.println(AnnotationUtils.findAttributesMap(null, name -> true)); // Ou
 ```
 
 ```java
+Annotation annotation = ExampleClass.class.getAnnotation(CustomAnnotation.class);
+  Map<String, Object> attrs = AnnotationUtils.findAttributesMap(
+      annotation, method -> !"toString".equals(method.getName()));
+  System.out.println(attrs); // {value=example, count=5}
+```
+
+```java
 @Retention(RetentionPolicy.RUNTIME)
 @Target(ElementType.TYPE)
 public @interface CustomAnnotation {
@@ -775,7 +788,7 @@ import io.microsphere.util.AnnotationUtils;
 | `isMetaAnnotation` | Checks whether the specified annotation type is a meta-annotation, which means it's used to annotate other annotations. |
 | `getAllDeclaredAnnotations` | Retrieves all declared annotations from the specified `AnnotatedElement`, including those from its hierarchy, |
 | `getDeclaredAnnotations` | Retrieves the annotations that are *directly declared* on the specified `AnnotatedElement`. |
-| `findAllDeclaredAnnotations` | Find all directly declared annotations of the annotated element with filters, not including |
+| `findAllDeclaredAnnotations` | Retrieves all declared annotations from the specified `AnnotatedElement`, including those |
 | `findAllDeclaredAnnotations` | Retrieves all declared annotations from the specified `Class`, including those from its hierarchy, |
 | `findDeclaredAnnotations` | Retrieves the annotations that are *directly declared* on the specified `AnnotatedElement`. |
 | `filterAnnotations` | Filters the given array of annotations based on the provided predicates. |
@@ -1000,8 +1013,16 @@ public static List<Annotation> findAllDeclaredAnnotations(AnnotatedElement annot
                                                               Predicate<? super Annotation>... annotationsToFilter)
 ```
 
-Find all directly declared annotations of the annotated element with filters, not including
-meta annotations.
+Retrieves all declared annotations from the specified `AnnotatedElement`, including those
+from its hierarchy, but excluding meta-annotations, applying the given filters.
+
+### Example Usage
+<pre>`List all = AnnotationUtils.findAllDeclaredAnnotations(
+      MyClass.class, annotation -> true);
+  System.out.println(all); // all declared annotations on MyClass and its superclasses
+`</pre>
+
+*Since: 1.0.0*
 
 #### `findAllDeclaredAnnotations`
 
@@ -1120,6 +1141,8 @@ and their return values are obtained by invoking them on the provided annotation
 
 ### Example Usage
 <pre>{@code
+
+*Since: 1.0.0*
 
 ---
 

@@ -57,6 +57,16 @@ List<CharSequence> sequences = Arrays.asList("apple", "banana", "apple", null);
 Collections.sort(sequences, CharSequenceComparator.INSTANCE);
 ```
 
+### Method Examples
+
+#### `compare`
+
+```java
+int result = CharSequenceComparator.INSTANCE.compare("apple", "banana"); // negative
+  int equal = CharSequenceComparator.INSTANCE.compare("same", "same");     // 0
+  int nullFirst = CharSequenceComparator.INSTANCE.compare(null, "text");   // negative
+```
+
 ## Usage
 
 ### Maven Dependency
@@ -85,7 +95,26 @@ import io.microsphere.util.CharSequenceComparator;
 
 | Method | Description |
 |--------|-------------|
-| `compare` |  |
+| `compare` | Compares two `CharSequence` instances lexicographically. |
+
+### Method Details
+
+#### `compare`
+
+```java
+public int compare(CharSequence c1, CharSequence c2)
+```
+
+Compares two `CharSequence` instances lexicographically.
+Null values are considered less than non-null values. Two null values are considered equal.
+
+### Example Usage
+<pre>`int result = CharSequenceComparator.INSTANCE.compare("apple", "banana"); // negative
+  int equal = CharSequenceComparator.INSTANCE.compare("same", "same");     // 0
+  int nullFirst = CharSequenceComparator.INSTANCE.compare(null, "text");   // negative
+`</pre>
+
+*Since: 1.0.0*
 
 ---
 

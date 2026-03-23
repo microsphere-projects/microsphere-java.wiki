@@ -81,6 +81,71 @@ Version v3 = Version.of("2.0.0");
 Version versionFromManifest = Version.getVersion(MyClass.class);
 ```
 
+### Method Examples
+
+#### `getMajor`
+
+```java
+Version v = new Version(1); // 1.0.0
+```
+
+```java
+Version v = new Version(1, 2); // 1.2.0
+```
+
+```java
+Version v = new Version(1, 2, 3); // 1.2.3
+```
+
+```java
+Version v = new Version(1, 2, 3, "SNAPSHOT"); // 1.2.3-SNAPSHOT
+```
+
+#### `compareTo`
+
+```java
+Version v1 = Version.of("1.2.3");
+  Version v2 = Version.of("1.3.0");
+  int result = v1.compareTo(v2); // negative (v1 < v2)
+```
+
+#### `of`
+
+```java
+Version v = Version.of(2); // 2.0.0
+```
+
+#### `of`
+
+```java
+Version v = Version.of(1, 2); // 1.2.0
+```
+
+#### `of`
+
+```java
+Version v = Version.of(1, 2, 3); // 1.2.3
+```
+
+#### `of`
+
+```java
+Version v = Version.of(1, 0, 0, "beta"); // 1.0.0-beta
+```
+
+#### `of`
+
+```java
+Version v1 = Version.of("1.2.3");          // 1.2.3
+  Version v2 = Version.of("2.0.0-SNAPSHOT"); // 2.0.0-SNAPSHOT
+```
+
+#### `ofVersion`
+
+```java
+Version v = Version.ofVersion(2); // 2.0.0
+```
+
 ## Usage
 
 ### Maven Dependency
@@ -109,7 +174,7 @@ import io.microsphere.util.Version;
 
 | Method | Description |
 |--------|-------------|
-| `getMajor` | The major version |
+| `getMajor` | Creates a new `Version` with the specified major version number. |
 | `getMinor` | The minor version |
 | `getPatch` | The patch |
 | `getPreRelease` | The pre-release |
@@ -122,11 +187,30 @@ import io.microsphere.util.Version;
 | `le` | Current `Version` is less than or equal to that |
 | `isLessOrEqual` | Current `Version` is less than or equal to that |
 | `eq` | Current `Version` is equal to that |
-| `compareTo` |  |
-| `getVersion` | Compare pre-release |
-| `of` | The Operator : "Equal to" , whose symbol is : "=" |
+| `compareTo` | Compares this version with another version for ordering. |
+| `of` | Creates a `Version` with only a major version number. |
+| `of` | Creates a `Version` with major and minor version numbers. |
+| `of` | Creates a `Version` with major, minor, and patch version numbers. |
+| `of` | Creates a `Version` with major, minor, patch, and pre-release components. |
+| `of` | Parses a version string and creates a `Version` instance. |
+| `ofVersion` | Creates a `Version` with only a major version number. |
 
 ### Method Details
+
+#### `getMajor`
+
+```java
+public int getMajor()
+```
+
+Creates a new `Version` with the specified major version number.
+Minor and patch are defaulted to 0.
+
+### Example Usage
+<pre>`Version v = new Version(1); // 1.0.0
+`</pre>
+
+*Since: 1.0.0*
 
 #### `ge`
 
@@ -160,15 +244,107 @@ public boolean isLessOrEqual(Version that)
 
 Current `Version` is less than or equal to that
 
+#### `compareTo`
+
+```java
+public int compareTo(Version that)
+```
+
+Compares this version with another version for ordering.
+Versions are compared by major, then minor, then patch, then pre-release.
+
+### Example Usage
+<pre>`Version v1 = Version.of("1.2.3");
+  Version v2 = Version.of("1.3.0");
+  int result = v1.compareTo(v2); // negative (v1
+
+*Since: 1.0.0*
+
 #### `of`
 
 ```java
-public static Operator of(String symbol)
+public static Version of(int major)
 ```
 
-The Operator : "Equal to" , whose symbol is : "="
-/
-EQ(EQUAL) {
+Creates a `Version` with only a major version number.
+
+### Example Usage
+<pre>`Version v = Version.of(2); // 2.0.0
+`</pre>
+
+*Since: 1.0.0*
+
+#### `of`
+
+```java
+public static Version of(int major, int minor)
+```
+
+Creates a `Version` with major and minor version numbers.
+
+### Example Usage
+<pre>`Version v = Version.of(1, 2); // 1.2.0
+`</pre>
+
+*Since: 1.0.0*
+
+#### `of`
+
+```java
+public static Version of(int major, int minor, int patch)
+```
+
+Creates a `Version` with major, minor, and patch version numbers.
+
+### Example Usage
+<pre>`Version v = Version.of(1, 2, 3); // 1.2.3
+`</pre>
+
+*Since: 1.0.0*
+
+#### `of`
+
+```java
+public static Version of(int major, int minor, int patch, String preRelease)
+```
+
+Creates a `Version` with major, minor, patch, and pre-release components.
+
+### Example Usage
+<pre>`Version v = Version.of(1, 0, 0, "beta"); // 1.0.0-beta
+`</pre>
+
+*Since: 1.0.0*
+
+#### `of`
+
+```java
+public static Version of(String version)
+```
+
+Parses a version string and creates a `Version` instance.
+Supports formats: "major", "major.minor", "major.minor.patch", "major.minor.patch-preRelease".
+
+### Example Usage
+<pre>`Version v1 = Version.of("1.2.3");          // 1.2.3
+  Version v2 = Version.of("2.0.0-SNAPSHOT"); // 2.0.0-SNAPSHOT
+`</pre>
+
+*Since: 1.0.0*
+
+#### `ofVersion`
+
+```java
+public static Version ofVersion(int major)
+```
+
+Creates a `Version` with only a major version number.
+
+### Example Usage
+<pre>`Version v = Version.ofVersion(2); // 2.0.0
+`</pre>
+
+*Since: 1.0.0*
 
 ---
 

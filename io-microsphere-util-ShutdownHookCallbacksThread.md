@@ -6,7 +6,14 @@
 
 ## Overview
 
-The Thread for executing the `Runnable` callbacks
+A `Thread` that executes registered shutdown hook `Runnable` callbacks
+when the JVM begins its shutdown sequence.
+
+### Example Usage
+<pre>`// This thread is used internally by ShutdownHookUtils:
+  // ShutdownHookUtils.addShutdownHookCallback(() -> System.out.println("Shutting down..."));
+  // The ShutdownHookCallbacksThread will execute all registered callbacks on JVM shutdown.
+`</pre>
 
 ### Declaration
 
@@ -32,6 +39,30 @@ This component is tested and compatible with the following Java versions:
 | Java 17 | ✅ Compatible |
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
+
+## Examples
+
+```java
+// This thread is used internally by ShutdownHookUtils:
+  // ShutdownHookUtils.addShutdownHookCallback(() -> System.out.println("Shutting down..."));
+  // The ShutdownHookCallbacksThread will execute all registered callbacks on JVM shutdown.
+```
+
+### Method Examples
+
+#### `run`
+
+```java
+// Internally constructed as a singleton:
+  // ShutdownHookCallbacksThread thread = new ShutdownHookCallbacksThread();
+  // thread.getName(); // "ShutdownHookCallbacksThread"
+```
+
+```java
+// This method is invoked automatically by the JVM during shutdown:
+  // Runtime.getRuntime().addShutdownHook(ShutdownHookCallbacksThread.INSTANCE);
+  // All registered callbacks in ShutdownHookUtils.shutdownHookCallbacks will be executed.
+```
 
 ## Usage
 
@@ -61,7 +92,31 @@ import io.microsphere.util.ShutdownHookCallbacksThread;
 
 | Method | Description |
 |--------|-------------|
-| `run` |  |
+| `run` | The singleton instance of `ShutdownHookCallbacksThread` |
+
+### Method Details
+
+#### `run`
+
+```java
+public void run()
+```
+
+The singleton instance of `ShutdownHookCallbacksThread`
+/
+static final ShutdownHookCallbacksThread INSTANCE = new ShutdownHookCallbacksThread();
+
+/**
+Constructs a new `ShutdownHookCallbacksThread` with a default thread name
+derived from the class simple name.
+
+### Example Usage
+<pre>`// Internally constructed as a singleton:
+  // ShutdownHookCallbacksThread thread = new ShutdownHookCallbacksThread();
+  // thread.getName(); // "ShutdownHookCallbacksThread"
+`</pre>
+
+*Since: 1.0.0*
 
 ## See Also
 

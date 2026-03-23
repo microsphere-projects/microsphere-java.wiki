@@ -93,6 +93,12 @@ if (classLoader != null) {
 #### `getClassLoader`
 
 ```java
+ClassLoader cl = Thread.currentThread().getContextClassLoader();
+  ClassLoader effective = ClassLoaderUtils.getDefaultClassLoader(cl);
+  // If cl is null (bootstrap), effective will be the system ClassLoader
+```
+
+```java
 // Case 1: Get ClassLoader from a known class
 ClassLoader classLoader = ClassLoaderUtils.getClassLoader(MyClass.class);
 System.out.println("ClassLoader for MyClass: " + classLoader);
@@ -251,6 +257,18 @@ if (loadedClass != null) {
 #### `getResources`
 
 ```java
+ClassLoader cl = Thread.currentThread().getContextClassLoader();
+  Class<?> klass = ClassLoaderUtils.doLoadClass(cl, "java.lang.String");
+  System.out.println(klass); // class java.lang.String
+
+  Class<?> primitive = ClassLoaderUtils.doLoadClass(cl, "int");
+  System.out.println(primitive); // int
+
+  Class<?> missing = ClassLoaderUtils.doLoadClass(cl, "  ");
+  System.out.println(missing); // null
+```
+
+```java
 // Example 1: Get all URLs for a specific resource using a custom ClassLoader
 ClassLoader customClassLoader = MyCustomClassLoader.getInstance();
 ResourceType resourceType = ResourceType.CLASS;
@@ -391,7 +409,7 @@ import io.microsphere.util.ClassLoaderUtils;
 | `isVerbose` | Checks if the Java virtual machine is currently running with verbose class loading output enabled. |
 | `setVerbose` | Enables or disables the verbose output for the class loading system. |
 | `getDefaultClassLoader` | Retrieves the default ClassLoader to use when none is explicitly provided. |
-| `getClassLoader` | Get the ClassLoader from the loaded class if present. |
+| `getClassLoader` | Returns the given `ClassLoader` if it is non-null, otherwise falls back to |
 | `getCallerClassLoader` | Retrieves the `ClassLoader` of the caller class from the call stack. |
 | `findLoadedClasses` | Finds and returns a set of loaded classes for the given class names using the specified ClassLoader. |
 | `findLoadedClasses` | Finds and returns a set of loaded classes for the given class names using the specified ClassLoader. |
@@ -400,7 +418,7 @@ import io.microsphere.util.ClassLoaderUtils;
 | `findLoadedClass` | Finds a class that has already been loaded by the given `ClassLoader` or its parent hierarchy. |
 | `loadClass` | Loads the class with the specified name using the provided ClassLoader or the default ClassLoader if none is specified. |
 | `loadClass` | Loads the class with the specified name using the provided ClassLoader or the default ClassLoader if none is specified, |
-| `getResources` | Retrieves a set of URLs representing resources with the specified type and name using the provided ClassLoader. |
+| `getResources` | Loads a `Class` with the specified name using the given `ClassLoader`. |
 | `getResources` | Retrieves a set of URLs representing resources with the specified name using the provided ClassLoader. |
 | `getResource` | Get the resource URL under specified resource name using the default ClassLoader. |
 | `getResource` | Retrieves a resource URL for the specified resource name using the provided ClassLoader. |
@@ -537,23 +555,17 @@ if (classLoader != null) {
 public static ClassLoader getClassLoader(@Nullable Class<?> loadedClass)
 ```
 
-Get the ClassLoader from the loaded class if present.
-
-
-
-If the provided `loadedClass` is null, this method attempts to find the ClassLoader of the caller class using
-the specified stack frame depth. If that fails, it falls back to the system ClassLoader.
+Returns the given `ClassLoader` if it is non-null, otherwise falls back to
+the `ClassLoader#getSystemClassLoader() system ClassLoader`. A `null`
+classLoader typically indicates the bootstrap ClassLoader.
 
 ### Example Usage
-<pre>`// Case 1: Get ClassLoader from a known class
-ClassLoader classLoader = ClassLoaderUtils.getClassLoader(MyClass.class);
-System.out.println("ClassLoader for MyClass: " + classLoader);
+<pre>`ClassLoader cl = Thread.currentThread().getContextClassLoader();
+  ClassLoader effective = ClassLoaderUtils.getDefaultClassLoader(cl);
+  // If cl is null (bootstrap), effective will be the system ClassLoader
 `</pre>
 
-<pre>`// Case 2: Get ClassLoader when no class is provided (uses caller's ClassLoader)
-ClassLoader classLoader = ClassLoaderUtils.getClassLoader(null);
-System.out.println("Default ClassLoader: " + classLoader);
-`</pre>
+*Since: 1.0.0*
 
 #### `getCallerClassLoader`
 
@@ -794,28 +806,23 @@ if (loadedClass != null) {
 public static Set<URL> getResources(@Nullable ClassLoader classLoader, @Nonnull ResourceType resourceType, String resourceName)
 ```
 
-Retrieves a set of URLs representing resources with the specified type and name using the provided ClassLoader.
-
-
-
-If the given ClassLoader is null, this method uses the default ClassLoader determined by
-`#getDefaultClassLoader()`.
+Loads a `Class` with the specified name using the given `ClassLoader`.
+Returns `null` for blank class names. If the class cannot be loaded, this method
+attempts to resolve it as a primitive type before returning `null`.
 
 ### Example Usage
-<pre>`// Example 1: Get all URLs for a specific resource using a custom ClassLoader
-ClassLoader customClassLoader = MyCustomClassLoader.getInstance();
-ResourceType resourceType = ResourceType.CLASS;
-String resourceName = "com.example.MyClass.class";
-Set resourceURLs = ClassLoaderUtils.getResources(customClassLoader, resourceType, resourceName);
-System.out.println("Resource URLs: " + resourceURLs);
+<pre>`ClassLoader cl = Thread.currentThread().getContextClassLoader();
+  Class klass = ClassLoaderUtils.doLoadClass(cl, "java.lang.String");
+  System.out.println(klass); // class java.lang.String
+
+  Class primitive = ClassLoaderUtils.doLoadClass(cl, "int");
+  System.out.println(primitive); // int
+
+  Class missing = ClassLoaderUtils.doLoadClass(cl, "  ");
+  System.out.println(missing); // null
 `</pre>
 
-<pre>`// Example 2: Use the default ClassLoader to get URLs for a resource
-ResourceType resourceType = ResourceType.PACKAGE;
-String resourceName = "com.example";
-Set resourceURLs = ClassLoaderUtils.getResources(null, resourceType, resourceName);
-System.out.println("Resource URLs: " + resourceURLs);
-`</pre>
+*Since: 1.0.0*
 
 #### `getResources`
 

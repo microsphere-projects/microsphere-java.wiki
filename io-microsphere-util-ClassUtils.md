@@ -40,6 +40,32 @@ This component is tested and compatible with the following Java versions:
 #### `isArray`
 
 ```java
+boolean isPrimitive = ClassUtils.PRIMITIVE_TYPES.contains(int.class);   // true
+  boolean isNotPrimitive = ClassUtils.PRIMITIVE_TYPES.contains(Integer.class); // false
+  int count = ClassUtils.PRIMITIVE_TYPES.size(); // 9 (includes void)
+```
+
+```java
+boolean isWrapper = ClassUtils.WRAPPER_TYPES.contains(Integer.class); // true
+  boolean isNotWrapper = ClassUtils.WRAPPER_TYPES.contains(int.class);  // false
+  for (Class<?> wrapperType : ClassUtils.WRAPPER_TYPES) {
+      System.out.println(wrapperType.getSimpleName());
+  }
+```
+
+```java
+boolean isPrimArray = ClassUtils.PRIMITIVE_ARRAY_TYPES.contains(int[].class);      // true
+  boolean isNotPrimArray = ClassUtils.PRIMITIVE_ARRAY_TYPES.contains(Integer[].class); // false
+  int count = ClassUtils.PRIMITIVE_ARRAY_TYPES.size(); // 8
+```
+
+```java
+// Internal cache used by isConcreteClass(Class):
+  boolean concrete = ClassUtils.isConcreteClass(String.class); // true, result cached
+  boolean abstractType = ClassUtils.isConcreteClass(Number.class); // false, result cached
+```
+
+```java
 boolean result1 = ClassUtils.isArray(new int[]{1, 2, 3});  // returns true
 boolean result2 = ClassUtils.isArray("Hello");             // returns false
 boolean result3 = ClassUtils.isArray(null);                // returns false

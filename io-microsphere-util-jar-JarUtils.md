@@ -71,6 +71,12 @@ List<JarEntry> filteredEntries = JarUtils.filter(jarFile, classFileFilter);
 #### `findJarEntry`
 
 ```java
+List<JarEntry> entries = // ... obtain jar entries
+  JarEntryFilter filter = entry -> entry.getName().endsWith(".xml");
+  List<JarEntry> filtered = JarUtils.doFilter(entries, filter);
+```
+
+```java
 URL jarURL = new URL("jar:file:/path/to/file.jar!/com/example/resource.txt");
 JarEntry jarEntry = JarUtils.findJarEntry(jarURL);
 System.out.println(jarEntry.getName());  // Output: com/example/resource.txt
@@ -174,7 +180,7 @@ import io.microsphere.util.jar.JarUtils;
 | `resolveRelativePath` | Assert `jarURL` argument is valid , only supported protocols : `ProtocolConstants#JAR_PROTOCOL jar` and |
 | `resolveJarAbsolutePath` | Resolves the absolute path of the JAR file from the provided URL. |
 | `filter` | Filters the entries of a JAR file based on the provided `JarEntryFilter`. |
-| `findJarEntry` | Finds and returns the `JarEntry` from the specified JAR URL. |
+| `findJarEntry` | Filters the given iterable of `JarEntry` instances using the specified `JarEntryFilter`. |
 | `extract` | Extracts the contents of the specified JAR file to the given target directory. |
 | `extract` | Extracts the contents of the specified JAR file to the given target directory, optionally filtering entries. |
 | `extract` | Extracts entries from a JAR file to the specified target directory, optionally filtering which entries to extract. |
@@ -266,21 +272,15 @@ List filteredEntries = JarUtils.filter(jarFile, classFileFilter);
 public static JarEntry findJarEntry(URL jarURL)
 ```
 
-Finds and returns the `JarEntry` from the specified JAR URL.
-
-
-
-
-This method resolves the relative path within the JAR archive from the provided URL and retrieves
-the corresponding entry. If the entry does not exist or if there's an issue accessing the JAR file,
-an exception may be thrown or a null value returned depending on underlying behavior.
-
+Filters the given iterable of `JarEntry` instances using the specified `JarEntryFilter`.
 
 ### Example Usage
-<pre>`URL jarURL = new URL("jar:file:/path/to/file.jar!/com/example/resource.txt");
-JarEntry jarEntry = JarUtils.findJarEntry(jarURL);
-System.out.println(jarEntry.getName());  // Output: com/example/resource.txt
+<pre>`List entries = // ... obtain jar entries
+  JarEntryFilter filter = entry -> entry.getName().endsWith(".xml");
+  List filtered = JarUtils.doFilter(entries, filter);
 `</pre>
+
+*Since: 1.0.0*
 
 #### `extract`
 

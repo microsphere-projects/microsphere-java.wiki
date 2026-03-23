@@ -75,6 +75,14 @@ if (location != null) {
 #### `getBootstrapClassPaths`
 
 ```java
+Set<String> paths = ClassPathUtils.resolveClassPaths(true, () -> "/lib/a.jar:/lib/b.jar");
+  // paths contains ["/lib/a.jar", "/lib/b.jar"]
+
+  Set<String> empty = ClassPathUtils.resolveClassPaths(false, () -> "");
+  // empty set returned when not supported
+```
+
+```java
 Set<String> bootClassPaths = ClassPathUtils.getBootstrapClassPaths();
 for (String path : bootClassPaths) {
     System.out.println("Bootstrap ClassPath: " + path);
@@ -142,7 +150,7 @@ import io.microsphere.util.ClassPathUtils;
 
 | Method | Description |
 |--------|-------------|
-| `getBootstrapClassPaths` | Returns the set of bootstrap class paths. |
+| `getBootstrapClassPaths` | Resolves class paths from the given supplier if class path is supported. |
 | `getClassPaths` | Returns the set of application class paths. |
 | `getRuntimeClassLocation` | Get Class Location URL from specified class name at runtime. |
 | `getRuntimeClassLocation` | Get Class Location URL from specified `Class` at runtime. |
@@ -155,19 +163,17 @@ import io.microsphere.util.ClassPathUtils;
 public static Set<String> getBootstrapClassPaths()
 ```
 
-Returns the set of bootstrap class paths.
-
-
-
-If `RuntimeMXBean#isBootClassPathSupported()` returns `false`,
-this method will return an empty set.
+Resolves class paths from the given supplier if class path is supported.
 
 ### Example Usage
-<pre>`Set bootClassPaths = ClassPathUtils.getBootstrapClassPaths();
-for (String path : bootClassPaths) {
-    System.out.println("Bootstrap ClassPath: " + path);
-`
-}</pre>
+<pre>`Set paths = ClassPathUtils.resolveClassPaths(true, () -> "/lib/a.jar:/lib/b.jar");
+  // paths contains ["/lib/a.jar", "/lib/b.jar"]
+
+  Set empty = ClassPathUtils.resolveClassPaths(false, () -> "");
+  // empty set returned when not supported
+`</pre>
+
+*Since: 1.0.0*
 
 #### `getClassPaths`
 

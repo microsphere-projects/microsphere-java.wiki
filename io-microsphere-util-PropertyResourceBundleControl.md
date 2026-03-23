@@ -64,6 +64,33 @@ ResourceBundle.Control utf8Control = new PropertyResourceBundleControl("UTF-8");
 ResourceBundle bundle = ResourceBundle.getBundle("my.resources.Messages", Locale.US, utf8Control);
 ```
 
+### Method Examples
+
+#### `getFormats`
+
+```java
+PropertyResourceBundleControl control = new PropertyResourceBundleControl();
+  String encoding = control.getEncoding();
+  System.out.println("Default encoding: " + encoding);
+```
+
+```java
+PropertyResourceBundleControl control = PropertyResourceBundleControl.DEFAULT_CONTROL;
+  List<String> formats = control.getFormats("my.resources.Messages");
+  System.out.println("Supported formats: " + formats);
+```
+
+#### `newBundle`
+
+```java
+PropertyResourceBundleControl control = PropertyResourceBundleControl.DEFAULT_CONTROL;
+  ResourceBundle bundle = control.newBundle(
+      "my.resources.Messages", Locale.US, "java.properties",
+      Thread.currentThread().getContextClassLoader(), false
+  );
+  System.out.println(bundle.getString("greeting"));
+```
+
 ## Usage
 
 ### Maven Dependency
@@ -92,15 +119,17 @@ import io.microsphere.util.PropertyResourceBundleControl;
 
 | Method | Description |
 |--------|-------------|
-| `getEncoding` | The suffix of the properties file |
+| `getFormats` | The suffix of the properties file |
+| `newBundle` | Creates a new `ResourceBundle` instance for the given parameters, reading the properties |
+| `getEncoding` | Sets the encoding of properties file. |
 | `newControl` | Creates a new instance of `PropertyResourceBundleControl` if absent. |
 
 ### Method Details
 
-#### `getEncoding`
+#### `getFormats`
 
 ```java
-public String getEncoding()
+public final List<String> getFormats(String baseName)
 ```
 
 The suffix of the properties file
@@ -124,11 +153,36 @@ newControl("UTF-8");
 
 private final String encoding;
 
-protected PropertyResourceBundleControl() throws UnsupportedCharsetException {
-this(DEFAULT_ENCODING);
-}
-
 /**
+Constructs a `PropertyResourceBundleControl` with the default encoding.
+
+### Example Usage
+<pre>`PropertyResourceBundleControl control = new PropertyResourceBundleControl();
+  String encoding = control.getEncoding();
+  System.out.println("Default encoding: " + encoding);
+`</pre>
+
+*Since: 1.0.0*
+
+#### `newBundle`
+
+```java
+public ResourceBundle newBundle(String baseName, Locale locale, String format, final ClassLoader classLoader, final boolean reload)
+```
+
+Creates a new `ResourceBundle` instance for the given parameters, reading the properties
+file with the configured character encoding.
+
+### Example Usage
+<pre>`PropertyResourceBundleControl control = PropertyResourceBundleControl.DEFAULT_CONTROL;
+  ResourceBundle bundle = control.newBundle(
+      "my.resources.Messages", Locale.US, "java.properties",
+      Thread.currentThread().getContextClassLoader(), false
+  );
+  System.out.println(bundle.getString("greeting"));
+`</pre>
+
+*Since: 1.0.0*
 
 #### `newControl`
 

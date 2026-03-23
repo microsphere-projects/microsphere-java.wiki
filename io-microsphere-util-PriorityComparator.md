@@ -61,6 +61,18 @@ list.add(new LowPriorityService());
 Collections.sort(list, PriorityComparator.INSTANCE);
 ```
 
+### Method Examples
+
+#### `compare`
+
+```java
+PriorityComparator comparator = PriorityComparator.INSTANCE;
+  int result = comparator.compare(serviceA, serviceB);
+  if (result < 0) {
+      System.out.println("serviceA has higher priority");
+  }
+```
+
 ## Usage
 
 ### Maven Dependency
@@ -89,7 +101,29 @@ import io.microsphere.util.PriorityComparator;
 
 | Method | Description |
 |--------|-------------|
-| `compare` |  |
+| `compare` | Singleton instance of `PriorityComparator` |
+
+### Method Details
+
+#### `compare`
+
+```java
+public int compare(Object o1, Object o2)
+```
+
+Singleton instance of `PriorityComparator`
+/
+public static final PriorityComparator INSTANCE = new PriorityComparator();
+
+/**
+Compares two objects based on the value of their `javax.annotation.Priority` annotation.
+
+### Example Usage
+<pre>`PriorityComparator comparator = PriorityComparator.INSTANCE;
+  int result = comparator.compare(serviceA, serviceB);
+  if (result
+
+*Since: 1.0.0*
 
 ## See Also
 
