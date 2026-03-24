@@ -59,7 +59,7 @@ public class CompositeSubProtocolURLConnectionFactory implements SubProtocolURLC
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.1.10-SNAPSHOT`
+- **Current Project Version:** `0.2.1-SNAPSHOT`
 
 ## Version Compatibility
 

@@ -1,15 +1,24 @@
-# Microsphere Java - API Documentation
+# Microsphere Java Framework - API Documentation
 
-Welcome to the **Microsphere Java** wiki! This documentation is auto-generated from the project source code and provides detailed information about each Java component.
+Welcome to the **Microsphere Java Framework** wiki! This documentation is auto-generated from the project source code and provides detailed information about each Java component.
 
 ## Project Information
 
-- **Current Version:** `0.1.10-SNAPSHOT`
+- **Current Version:** `0.2.1-SNAPSHOT`
 - **Java Compatibility:** Java 8, Java 11, Java 17, Java 21, Java 25
 - **License:** Apache License 2.0
 - **Repository:** [microsphere-projects/microsphere-java](https://github.com/microsphere-projects/microsphere-java)
 
 ## Modules
+
+### microsphere-annotation-processor
+
+**`io.microsphere.annotation.processor`**
+
+- 📦 [ConfigurationPropertyAnnotationProcessor](io-microsphere-annotation-processor-ConfigurationPropertyAnnotationProcessor) - Class - Since 1.0.0
+- 📦 [ConfigurationPropertyJSONElementVisitor](io-microsphere-annotation-processor-ConfigurationPropertyJSONElementVisitor) - Class - Since 1.0.0
+- 📦 [FilerProcessor](io-microsphere-annotation-processor-FilerProcessor) - Class - Since 1.0.0
+- 📦 [ResourceProcessor](io-microsphere-annotation-processor-ResourceProcessor) - Class - Since 1.0.0
 
 ### microsphere-java-annotations
 
@@ -411,45 +420,6 @@ Welcome to the **Microsphere Java** wiki! This documentation is auto-generated f
 
 - 📦 [JarUtils](io-microsphere-util-jar-JarUtils) - Class - Since 1.0.0
 
-### microsphere-jdk-tools
-
-**`io.microsphere.jdk.tools.compiler`**
-
-- 📦 [Compiler](io-microsphere-jdk-tools-compiler-Compiler) - Class - Since 1.0.0
-
-### microsphere-lang-model
-
-**`io.microsphere.lang.model.element`**
-
-- 📦 [StringAnnotationValue](io-microsphere-lang-model-element-StringAnnotationValue) - Class - Since 1.0.0
-
-**`io.microsphere.lang.model.util`**
-
-- 📦 [AnnotatedElementJSONElementVisitor](io-microsphere-lang-model-util-AnnotatedElementJSONElementVisitor) - Class - Since 1.0.0
-- 🔌 [AnnotationUtils](io-microsphere-lang-model-util-AnnotationUtils) - Interface - Since 1.0.0
-- 🔌 [ClassUtils](io-microsphere-lang-model-util-ClassUtils) - Interface - Since 1.0.0
-- 🔌 [ConstructorUtils](io-microsphere-lang-model-util-ConstructorUtils) - Interface - Since 1.0.0
-- 🔌 [ElementUtils](io-microsphere-lang-model-util-ElementUtils) - Interface - Since 1.0.0
-- 📦 [ExecutableElementComparator](io-microsphere-lang-model-util-ExecutableElementComparator) - Class - Since 1.0.0
-- 🔌 [FieldUtils](io-microsphere-lang-model-util-FieldUtils) - Interface - Since 1.0.0
-- 📦 [JSONAnnotationValueVisitor](io-microsphere-lang-model-util-JSONAnnotationValueVisitor) - Class - Since 1.0.0
-- 📦 [JSONElementVisitor](io-microsphere-lang-model-util-JSONElementVisitor) - Class - Since 1.0.0
-- 🔌 [LoggerUtils](io-microsphere-lang-model-util-LoggerUtils) - Interface - Since 1.0.0
-- 🔌 [MemberUtils](io-microsphere-lang-model-util-MemberUtils) - Interface - Since 1.0.0
-- 🔌 [MessagerUtils](io-microsphere-lang-model-util-MessagerUtils) - Interface - Since 1.0.0
-- 🔌 [MethodUtils](io-microsphere-lang-model-util-MethodUtils) - Interface - Since 1.0.0
-- 📦 [ResolvableAnnotationValueVisitor](io-microsphere-lang-model-util-ResolvableAnnotationValueVisitor) - Class - Since 1.0.0
-- 🔌 [TypeUtils](io-microsphere-lang-model-util-TypeUtils) - Interface - Since 1.0.0
-
-### microsphere-annotation-processor
-
-**`io.microsphere.annotation.processor`**
-
-- 📦 [ConfigurationPropertyAnnotationProcessor](io-microsphere-annotation-processor-ConfigurationPropertyAnnotationProcessor) - Class - Since 1.0.0
-- 📦 [ConfigurationPropertyJSONElementVisitor](io-microsphere-annotation-processor-ConfigurationPropertyJSONElementVisitor) - Class - Since 1.0.0
-- 📦 [FilerProcessor](io-microsphere-annotation-processor-FilerProcessor) - Class - Since 1.0.0
-- 📦 [ResourceProcessor](io-microsphere-annotation-processor-ResourceProcessor) - Class - Since 1.0.0
-
 ### microsphere-java-test
 
 **`io.microsphere.test.annotation`**
@@ -482,6 +452,36 @@ Welcome to the **Microsphere Java** wiki! This documentation is auto-generated f
 - 📦 [GenericTestService](io-microsphere-test-service-GenericTestService) - Class - Since 1.0.0
 - 🔌 [TestService](io-microsphere-test-service-TestService) - Interface - Since 1.0.0
 - 📦 [TestServiceImpl](io-microsphere-test-service-TestServiceImpl) - Class - Since 1.0.0
+
+### microsphere-jdk-tools
+
+**`io.microsphere.jdk.tools.compiler`**
+
+- 📦 [Compiler](io-microsphere-jdk-tools-compiler-Compiler) - Class - Since 1.0.0
+
+### microsphere-lang-model
+
+**`io.microsphere.lang.model.element`**
+
+- 📦 [StringAnnotationValue](io-microsphere-lang-model-element-StringAnnotationValue) - Class - Since 1.0.0
+
+**`io.microsphere.lang.model.util`**
+
+- 📦 [AnnotatedElementJSONElementVisitor](io-microsphere-lang-model-util-AnnotatedElementJSONElementVisitor) - Class - Since 1.0.0
+- 🔌 [AnnotationUtils](io-microsphere-lang-model-util-AnnotationUtils) - Interface - Since 1.0.0
+- 🔌 [ClassUtils](io-microsphere-lang-model-util-ClassUtils) - Interface - Since 1.0.0
+- 🔌 [ConstructorUtils](io-microsphere-lang-model-util-ConstructorUtils) - Interface - Since 1.0.0
+- 🔌 [ElementUtils](io-microsphere-lang-model-util-ElementUtils) - Interface - Since 1.0.0
+- 📦 [ExecutableElementComparator](io-microsphere-lang-model-util-ExecutableElementComparator) - Class - Since 1.0.0
+- 🔌 [FieldUtils](io-microsphere-lang-model-util-FieldUtils) - Interface - Since 1.0.0
+- 📦 [JSONAnnotationValueVisitor](io-microsphere-lang-model-util-JSONAnnotationValueVisitor) - Class - Since 1.0.0
+- 📦 [JSONElementVisitor](io-microsphere-lang-model-util-JSONElementVisitor) - Class - Since 1.0.0
+- 🔌 [LoggerUtils](io-microsphere-lang-model-util-LoggerUtils) - Interface - Since 1.0.0
+- 🔌 [MemberUtils](io-microsphere-lang-model-util-MemberUtils) - Interface - Since 1.0.0
+- 🔌 [MessagerUtils](io-microsphere-lang-model-util-MessagerUtils) - Interface - Since 1.0.0
+- 🔌 [MethodUtils](io-microsphere-lang-model-util-MethodUtils) - Interface - Since 1.0.0
+- 📦 [ResolvableAnnotationValueVisitor](io-microsphere-lang-model-util-ResolvableAnnotationValueVisitor) - Class - Since 1.0.0
+- 🔌 [TypeUtils](io-microsphere-lang-model-util-TypeUtils) - Interface - Since 1.0.0
 
 ## Quick Links
 
