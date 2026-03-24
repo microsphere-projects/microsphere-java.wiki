@@ -38,7 +38,7 @@ public interface Filter<T> extends Predicate<T>
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.1-SNAPSHOT`
+- **Current Project Version:** `0.2.2-SNAPSHOT`
 
 ## Version Compatibility
 
