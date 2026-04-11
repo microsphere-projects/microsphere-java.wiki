@@ -32,9 +32,9 @@ List artifactsExcludingJDK = detector.detect(false);
 You can also provide a custom `ArtifactResourceResolver` implementation like below:
 
 <pre>`public class CustomArtifactResolver implements ArtifactResourceResolver {
-    public Artifact resolve(URL resourceURL) {
-        if (resourceURL.getProtocol().equals("file")) {
-            return new FileArtifact(resourceURL); // hypothetical custom artifact
+    public Artifact resolve(URL classPathURL) {
+        if (classPathURL.getProtocol().equals("file")) {
+            return new FileArtifact(classPathURL); // hypothetical custom artifact
         `
         return null;
     }
@@ -93,9 +93,9 @@ List<Artifact> artifactsExcludingJDK = detector.detect(false);
 
 ```java
 public class CustomArtifactResolver implements ArtifactResourceResolver {
-    public Artifact resolve(URL resourceURL) {
-        if (resourceURL.getProtocol().equals("file")) {
-            return new FileArtifact(resourceURL); // hypothetical custom artifact
+    public Artifact resolve(URL classPathURL) {
+        if (classPathURL.getProtocol().equals("file")) {
+            return new FileArtifact(classPathURL); // hypothetical custom artifact
         }
         return null;
     }
