@@ -46,7 +46,7 @@ public abstract class JSONUtils implements Utils
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.7-SNAPSHOT`
+- **Current Project Version:** `0.2.8-SNAPSHOT`
 
 ## Version Compatibility
 

@@ -24,8 +24,8 @@ public abstract class ReadOnlyIterator<E> implements Iterator<E>
 
 ## Version Information
 
-- **Introduced in:** `0.2.7-SNAPSHOT` (current)
-- **Current Project Version:** `0.2.7-SNAPSHOT`
+- **Introduced in:** `0.2.8-SNAPSHOT` (current)
+- **Current Project Version:** `0.2.8-SNAPSHOT`
 
 ## Version Compatibility
 
