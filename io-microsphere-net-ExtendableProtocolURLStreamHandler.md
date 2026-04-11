@@ -73,7 +73,7 @@ public abstract class ExtendableProtocolURLStreamHandler extends URLStreamHandle
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.2.2-SNAPSHOT`
+- **Current Project Version:** `0.2.7-SNAPSHOT`
 
 ## Version Compatibility
 
