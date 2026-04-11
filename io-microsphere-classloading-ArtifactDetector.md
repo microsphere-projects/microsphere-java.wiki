@@ -136,6 +136,9 @@ import io.microsphere.classloading.ArtifactDetector;
 |--------|-------------|
 | `detect` |  |
 | `detect` |  |
+| `detect` |  |
+| `detect` |  |
+| `detect` |  |
 
 ## See Also
 

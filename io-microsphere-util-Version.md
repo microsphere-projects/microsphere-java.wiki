@@ -210,8 +210,6 @@ Minor and patch are defaulted to 0.
 <pre>`Version v = new Version(1); // 1.0.0
 `</pre>
 
-*Since: 1.0.0*
-
 #### `ge`
 
 ```java
@@ -258,8 +256,6 @@ Versions are compared by major, then minor, then patch, then pre-release.
   Version v2 = Version.of("1.3.0");
   int result = v1.compareTo(v2); // negative (v1
 
-*Since: 1.0.0*
-
 #### `of`
 
 ```java
@@ -271,8 +267,6 @@ Creates a `Version` with only a major version number.
 ### Example Usage
 <pre>`Version v = Version.of(2); // 2.0.0
 `</pre>
-
-*Since: 1.0.0*
 
 #### `of`
 
@@ -286,8 +280,6 @@ Creates a `Version` with major and minor version numbers.
 <pre>`Version v = Version.of(1, 2); // 1.2.0
 `</pre>
 
-*Since: 1.0.0*
-
 #### `of`
 
 ```java
@@ -300,8 +292,6 @@ Creates a `Version` with major, minor, and patch version numbers.
 <pre>`Version v = Version.of(1, 2, 3); // 1.2.3
 `</pre>
 
-*Since: 1.0.0*
-
 #### `of`
 
 ```java
@@ -313,8 +303,6 @@ Creates a `Version` with major, minor, patch, and pre-release components.
 ### Example Usage
 <pre>`Version v = Version.of(1, 0, 0, "beta"); // 1.0.0-beta
 `</pre>
-
-*Since: 1.0.0*
 
 #### `of`
 
@@ -330,8 +318,6 @@ Supports formats: "major", "major.minor", "major.minor.patch", "major.minor.patc
   Version v2 = Version.of("2.0.0-SNAPSHOT"); // 2.0.0-SNAPSHOT
 `</pre>
 
-*Since: 1.0.0*
-
 #### `ofVersion`
 
 ```java
@@ -343,8 +329,6 @@ Creates a `Version` with only a major version number.
 ### Example Usage
 <pre>`Version v = Version.ofVersion(2); // 2.0.0
 `</pre>
-
-*Since: 1.0.0*
 
 ---
 
