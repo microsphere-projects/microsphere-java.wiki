@@ -32,8 +32,8 @@ public class Artifact
 
 ## Version Information
 
-- **Introduced in:** `0.2.8-SNAPSHOT` (current)
-- **Current Project Version:** `0.2.8-SNAPSHOT`
+- **Introduced in:** `0.3.1-SNAPSHOT` (current)
+- **Current Project Version:** `0.3.1-SNAPSHOT`
 
 ## Version Compatibility
 
