@@ -27,8 +27,8 @@ public class DelegatingIterator<E> implements Iterator<E>, DelegatingWrapper
 
 ## Version Information
 
-- **Introduced in:** `0.3.1-SNAPSHOT` (current)
-- **Current Project Version:** `0.3.1-SNAPSHOT`
+- **Introduced in:** `0.3.2-SNAPSHOT` (current)
+- **Current Project Version:** `0.3.2-SNAPSHOT`
 
 ## Version Compatibility
 
