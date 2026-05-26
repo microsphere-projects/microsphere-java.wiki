@@ -19,7 +19,7 @@ public abstract class JarUtils implements Utils
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.3.3-SNAPSHOT`
+- **Current Project Version:** `0.3.4-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -361,7 +361,7 @@ JarUtils.extract(jarFile, outputDir, classFileFilter);
 #### `extract`
 
 ```java
-public static void extract(URL jarResourceURL, File targetDirectory, JarEntryFilter jarEntryFilter)
+public static void extract(@Nonnull URL jarResourceURL, @Nonnull File targetDirectory, @Nullable JarEntryFilter jarEntryFilter)
 ```
 
 Extracts entries from a JAR resource pointed by the given URL to the specified target directory,

@@ -63,8 +63,8 @@ public interface Wrapper
 
 ## Version Information
 
-- **Introduced in:** `0.3.3-SNAPSHOT` (current)
-- **Current Project Version:** `0.3.3-SNAPSHOT`
+- **Introduced in:** `0.3.4-SNAPSHOT` (current)
+- **Current Project Version:** `0.3.4-SNAPSHOT`
 
 ## Version Compatibility
 

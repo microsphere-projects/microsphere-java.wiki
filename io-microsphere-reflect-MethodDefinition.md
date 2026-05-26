@@ -34,7 +34,7 @@ public final class MethodDefinition extends ExecutableDefinition<Method>
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.3.3-SNAPSHOT`
+- **Current Project Version:** `0.3.4-SNAPSHOT`
 
 ## Version Compatibility
 
