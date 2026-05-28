@@ -37,6 +37,20 @@ This component is tested and compatible with the following Java versions:
 
 ### Method Examples
 
+#### `nullSafe`
+
+```java
+String name = ObjectUtils.nullSafe(user, User::getName); // returns user.getName() if user is not null, otherwise null
+Integer length = ObjectUtils.nullSafe(name, String::length); // returns name.length() if name is not null, otherwise null
+```
+
+#### `defaultIfNull`
+
+```java
+String result = ObjectUtils.defaultIfNull(null, () -> "default"); // returns "default"
+String result2 = ObjectUtils.defaultIfNull("value", () -> "default"); // returns "value"
+```
+
 #### `defaultIfNull`
 
 ```java
@@ -72,9 +86,38 @@ import io.microsphere.util.ObjectUtils;
 
 | Method | Description |
 |--------|-------------|
+| `nullSafe` | Applies the given function to the source object if it is non-null, otherwise returns null. |
+| `defaultIfNull` | Returns the given object if it is non-null, otherwise returns the default value supplied by the `Supplier`. |
 | `defaultIfNull` | Returns the given object if it is non-null, otherwise returns the default value. |
 
 ### Method Details
+
+#### `nullSafe`
+
+```java
+public static <S, T> T nullSafe(@Nullable S source, Function<S, T> function)
+```
+
+Applies the given function to the source object if it is non-null, otherwise returns null.
+This method helps to avoid NullPointerException when chaining operations on potentially null objects.
+
+### Example Usage
+<pre>`String name = ObjectUtils.nullSafe(user, User::getName); // returns user.getName() if user is not null, otherwise null
+Integer length = ObjectUtils.nullSafe(name, String::length); // returns name.length() if name is not null, otherwise null
+`</pre>
+
+#### `defaultIfNull`
+
+```java
+public static <T> T defaultIfNull(@Nullable T object, Supplier<T> defaultValueSupplier)
+```
+
+Returns the given object if it is non-null, otherwise returns the default value supplied by the `Supplier`.
+
+### Example Usage
+<pre>`String result = ObjectUtils.defaultIfNull(null, () -> "default"); // returns "default"
+String result2 = ObjectUtils.defaultIfNull("value", () -> "default"); // returns "value"
+`</pre>
 
 #### `defaultIfNull`
 

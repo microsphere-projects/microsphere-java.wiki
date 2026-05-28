@@ -79,6 +79,22 @@ ClassLoaderUtils.setVerbose(true);
 ClassLoaderUtils.setVerbose(false);
 ```
 
+#### `nullSafeClassLoader`
+
+```java
+// Example 1: Handle a potentially null ClassLoader
+ClassLoader contextLoader = Thread.currentThread().getContextClassLoader(); // Might be null
+ClassLoader safeLoader = ClassLoaderUtils.nullSafeClassLoader(contextLoader);
+System.out.println("Safe ClassLoader: " + safeLoader);
+```
+
+```java
+// Example 2: Use with a known non-null ClassLoader
+ClassLoader myLoader = MyClass.class.getClassLoader();
+ClassLoader safeLoader = ClassLoaderUtils.nullSafeClassLoader(myLoader);
+// safeLoader is the same instance as myLoader
+```
+
 #### `getDefaultClassLoader`
 
 ```java
@@ -339,42 +355,6 @@ if (resourceUrl != null) {
 }
 ```
 
-#### `getResource`
-
-```java
-// Example 1: Retrieve a class resource using a specific ClassLoader
-ClassLoader customClassLoader = MyCustomClassLoader.getInstance();
-String className = "com.example.MyClass.class";
-URL resourceUrl = ClassLoaderUtils.getResource(customClassLoader, ResourceType.CLASS, className);
-if (resourceUrl != null) {
-    System.out.println("Resource found at: " + resourceUrl);
-} else {
-    System.out.println("Resource not found.");
-}
-```
-
-```java
-// Example 2: Use the default ClassLoader to retrieve a package resource
-String packageName = "com.example";
-URL resourceUrl = ClassLoaderUtils.getResource(null, ResourceType.PACKAGE, packageName);
-if (resourceUrl != null) {
-    System.out.println("Resource found at: " + resourceUrl);
-} else {
-    System.out.println("Resource not found.");
-}
-```
-
-```java
-// Example 3: Use the default ClassLoader to retrieve a general resource
-String resourceName = "config.properties";
-URL resourceUrl = ClassLoaderUtils.getResource(null, ResourceType.DEFAULT, resourceName);
-if (resourceUrl != null) {
-    System.out.println("Resource found at: " + resourceUrl);
-} else {
-    System.out.println("Resource not found.");
-}
-```
-
 ## Usage
 
 ### Maven Dependency
@@ -408,6 +388,7 @@ import io.microsphere.util.ClassLoaderUtils;
 | `getTotalLoadedClassCount` | Returns the total number of classes that have been loaded since the Java virtual machine has started execution. |
 | `isVerbose` | Checks if the Java virtual machine is currently running with verbose class loading output enabled. |
 | `setVerbose` | Enables or disables the verbose output for the class loading system. |
+| `nullSafeClassLoader` | Returns a non-null `ClassLoader`. If the provided `classLoader` is `null`, |
 | `getDefaultClassLoader` | Retrieves the default ClassLoader to use when none is explicitly provided. |
 | `getClassLoader` | Returns the given `ClassLoader` if it is non-null, otherwise falls back to |
 | `getCallerClassLoader` | Retrieves the `ClassLoader` of the caller class from the call stack. |
@@ -422,7 +403,6 @@ import io.microsphere.util.ClassLoaderUtils;
 | `getResources` | Retrieves a set of URLs representing resources with the specified name using the provided ClassLoader. |
 | `getResource` | Get the resource URL under specified resource name using the default ClassLoader. |
 | `getResource` | Retrieves a resource URL for the specified resource name using the provided ClassLoader. |
-| `getResource` | Retrieves a resource URL for the specified resource name using the provided ClassLoader and resource type. |
 
 ### Method Details
 
@@ -526,6 +506,35 @@ ClassLoaderUtils.setVerbose(true);
 ClassLoaderUtils.setVerbose(false);
 `</pre>
 
+#### `nullSafeClassLoader`
+
+```java
+public static ClassLoader nullSafeClassLoader(@Nullable ClassLoader classLoader)
+```
+
+Returns a non-null `ClassLoader`. If the provided `classLoader` is `null`,
+this method returns the system ClassLoader (`ClassLoader#getSystemClassLoader()`).
+Otherwise, it returns the provided `classLoader` itself.
+
+
+
+This utility method is useful for ensuring that a ClassLoader is always available,
+preventing `NullPointerException` in scenarios where a null ClassLoader might
+represent the bootstrap ClassLoader or an uninitialized state.
+
+### Example Usage
+<pre>`// Example 1: Handle a potentially null ClassLoader
+ClassLoader contextLoader = Thread.currentThread().getContextClassLoader(); // Might be null
+ClassLoader safeLoader = ClassLoaderUtils.nullSafeClassLoader(contextLoader);
+System.out.println("Safe ClassLoader: " + safeLoader);
+`</pre>
+
+<pre>`// Example 2: Use with a known non-null ClassLoader
+ClassLoader myLoader = MyClass.class.getClassLoader();
+ClassLoader safeLoader = ClassLoaderUtils.nullSafeClassLoader(myLoader);
+// safeLoader is the same instance as myLoader
+`</pre>
+
 #### `getDefaultClassLoader`
 
 ```java
@@ -564,8 +573,6 @@ classLoader typically indicates the bootstrap ClassLoader.
   ClassLoader effective = ClassLoaderUtils.getDefaultClassLoader(cl);
   // If cl is null (bootstrap), effective will be the system ClassLoader
 `</pre>
-
-*Since: 1.0.0*
 
 #### `getCallerClassLoader`
 
@@ -906,52 +913,6 @@ if (resourceUrl != null) {
 <pre>`// Example 2: Use the default ClassLoader to retrieve a resource URL
 String resourceName = "com.example.SomeResource.txt";
 URL resourceUrl = ClassLoaderUtils.getResource(null, resourceName);
-if (resourceUrl != null) {
-    System.out.println("Resource found at: " + resourceUrl);
-` else {
-    System.out.println("Resource not found.");
-}
-}</pre>
-
-#### `getResource`
-
-```java
-public static URL getResource(@Nullable ClassLoader classLoader, ResourceType resourceType, String resourceName)
-```
-
-Retrieves a resource URL for the specified resource name using the provided ClassLoader and resource type.
-
-
-
-This method attempts to locate a resource by resolving the resourceName according to the given `ResourceType`.
-If the ClassLoader is null, it uses the default ClassLoader determined by `#getDefaultClassLoader()`.
-The resolved resource name is normalized and searched through the provided ClassLoader's `ClassLoader#getResource(String)` method.
-
-### Example Usage
-<pre>`// Example 1: Retrieve a class resource using a specific ClassLoader
-ClassLoader customClassLoader = MyCustomClassLoader.getInstance();
-String className = "com.example.MyClass.class";
-URL resourceUrl = ClassLoaderUtils.getResource(customClassLoader, ResourceType.CLASS, className);
-if (resourceUrl != null) {
-    System.out.println("Resource found at: " + resourceUrl);
-` else {
-    System.out.println("Resource not found.");
-}
-}</pre>
-
-<pre>`// Example 2: Use the default ClassLoader to retrieve a package resource
-String packageName = "com.example";
-URL resourceUrl = ClassLoaderUtils.getResource(null, ResourceType.PACKAGE, packageName);
-if (resourceUrl != null) {
-    System.out.println("Resource found at: " + resourceUrl);
-` else {
-    System.out.println("Resource not found.");
-}
-}</pre>
-
-<pre>`// Example 3: Use the default ClassLoader to retrieve a general resource
-String resourceName = "config.properties";
-URL resourceUrl = ClassLoaderUtils.getResource(null, ResourceType.DEFAULT, resourceName);
 if (resourceUrl != null) {
     System.out.println("Resource found at: " + resourceUrl);
 ` else {
