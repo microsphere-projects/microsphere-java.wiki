@@ -94,8 +94,6 @@ until a throwable with no cause is found.
   System.out.println(result.getMessage()); // "root"
 `</pre>
 
-*Since: 1.0.0*
-
 ## See Also
 
 - `Throwable`

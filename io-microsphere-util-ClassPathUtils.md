@@ -173,8 +173,6 @@ Resolves class paths from the given supplier if class path is supported.
   // empty set returned when not supported
 `</pre>
 
-*Since: 1.0.0*
-
 #### `getClassPaths`
 
 ```java

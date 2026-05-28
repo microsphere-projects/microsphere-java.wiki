@@ -104,7 +104,32 @@ Use the `#ASCENT` or `#DESCENT` singletons for standard usage.
   HierarchicalClassComparator custom = new HierarchicalClassComparator() {`;
 }</pre>
 
-*Since: 1.0.0*
+/
+protected HierarchicalClassComparator() {
+}
+
+/**
+Compares two classes based on their hierarchical relationship.
+
+
+
+The comparison follows these rules:
+
+  - If both classes are the same, returns 0.
+  - If `o1` is a superclass or interface of `o2`, returns -1 (in ascending order).
+  - If `o2` is a superclass or interface of `o1`, returns 1 (in ascending order).
+
+
+
+
+
+Examples (using ASCENT comparator):
+<pre>
+compare(Object.class, String.class)  => -1  // Object is superclass of String
+compare(String.class, Object.class)  =>  1  // String is subclass of Object
+compare(String.class, Integer.class) =>  1  // No direct relation, but returns positive
+compare(String.class, String.class)  =>  0  // Same class
+</pre>
 
 ## See Also
 

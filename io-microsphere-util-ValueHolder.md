@@ -160,7 +160,17 @@ Constructs an empty `ValueHolder` with a `null` initial value.
   System.out.println(holder.getValue()); // Output: null
 `</pre>
 
-*Since: 1.0.0*
+/
+public ValueHolder() {
+}
+
+/**
+Constructs a `ValueHolder` with the specified initial value.
+
+### Example Usage
+<pre>`ValueHolder holder = new ValueHolder<>(42);
+  System.out.println(holder.getValue()); // Output: 42
+`</pre>
 
 #### `setValue`
 
@@ -176,8 +186,6 @@ Sets the held value to the specified value.
   System.out.println(holder.getValue()); // Output: 3.14
 `</pre>
 
-*Since: 1.0.0*
-
 #### `reset`
 
 ```java
@@ -192,8 +200,6 @@ Resets the held value to `null`.
   System.out.println(holder.getValue()); // Output: null
 `</pre>
 
-*Since: 1.0.0*
-
 #### `of`
 
 ```java
@@ -206,8 +212,6 @@ Creates a new `ValueHolder` containing the specified value.
 <pre>`ValueHolder holder = ValueHolder.of("Hello World");
   System.out.println(holder.getValue()); // Output: Hello World
 `</pre>
-
-*Since: 1.0.0*
 
 ---
 

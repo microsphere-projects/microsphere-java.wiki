@@ -114,8 +114,6 @@ Null values are considered less than non-null values. Two null values are consid
   int nullFirst = CharSequenceComparator.INSTANCE.compare(null, "text");   // negative
 `</pre>
 
-*Since: 1.0.0*
-
 ---
 
 *This documentation was auto-generated from the source code of [microsphere-java](https://github.com/microsphere-projects/microsphere-java).*

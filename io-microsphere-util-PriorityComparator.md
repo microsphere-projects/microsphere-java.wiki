@@ -123,8 +123,6 @@ Compares two objects based on the value of their `javax.annotation.Priority` ann
   int result = comparator.compare(serviceA, serviceB);
   if (result
 
-*Since: 1.0.0*
-
 ## See Also
 
 - `javax.annotation.Priority`

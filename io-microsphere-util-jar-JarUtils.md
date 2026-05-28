@@ -280,8 +280,6 @@ Filters the given iterable of `JarEntry` instances using the specified `JarEntry
   List filtered = JarUtils.doFilter(entries, filter);
 `</pre>
 
-*Since: 1.0.0*
-
 #### `extract`
 
 ```java

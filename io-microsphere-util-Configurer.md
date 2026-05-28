@@ -294,8 +294,6 @@ The value can be set later using `#value(Object)` or `#value(Supplier)`.
   configurer.value(30).apply(val -> System.out.println("Timeout: " + val));
 `</pre>
 
-*Since: 1.0.0*
-
 #### `value`
 
 ```java
@@ -310,8 +308,6 @@ from the given `Supplier`, replacing the current configuration value.
             .value(() -> System.getProperty("service.url", "http://localhost:8080"))
             .apply(url -> System.out.println("Service URL: " + url));
 `</pre>
-
-*Since: 1.0.0*
 
 #### `compare`
 
@@ -328,8 +324,6 @@ to indicate that no change has occurred.
             .compare(() -> loadPreviousMaxConnections())
             .apply(val -> updateConnectionPool(val));
 `</pre>
-
-*Since: 1.0.0*
 
 #### `compare`
 
@@ -348,8 +342,6 @@ This is useful for avoiding unnecessary updates when the value has not changed.
   // Nothing is printed because the value has not changed
 `</pre>
 
-*Since: 1.0.0*
-
 #### `on`
 
 ```java
@@ -364,8 +356,6 @@ operations in the chain will be skipped.
 <pre>`Configurer.configure("timeout", 30)
             .on(val -> val > 0 && val  System.out.println("Valid timeout: " + val));
 `</pre>
-
-*Since: 1.0.0*
 
 #### `as`
 
@@ -384,8 +374,6 @@ the resulting configurer will hold a `null` value.
             .apply(ms -> httpClient.setReadTimeout(ms));
 `</pre>
 
-*Since: 1.0.0*
-
 #### `apply`
 
 ```java
@@ -403,8 +391,6 @@ operation, the consumer is not invoked. This method always logs the outcome.
             .apply(val -> dataSource.setMaxPoolSize(val));
 `</pre>
 
-*Since: 1.0.0*
-
 #### `configure`
 
 ```java
@@ -421,8 +407,6 @@ The value can be set later using `#value(Object)` or `#value(Supplier)`.
             .apply(val -> client.setConnectionTimeout(val));
 `</pre>
 
-*Since: 1.0.0*
-
 #### `configure`
 
 ```java
@@ -436,8 +420,6 @@ Creates a new `Configurer` with the specified name and initial value.
             .compare(previousRetryCount)
             .on(val -> val >= 0 && val  retryPolicy.setMaxRetries(val));
 `</pre>
-
-*Since: 1.0.0*
 
 #### `configure`
 
@@ -454,8 +436,6 @@ from the given `Supplier`.
             .apply(size -> cacheManager.resize(size));
 `</pre>
 
-*Since: 1.0.0*
-
 #### `configure`
 
 ```java
@@ -469,8 +449,6 @@ Creates a new unnamed `Configurer` with the specified value.
             .as(Duration::toMillis)
             .apply(ms -> httpClient.setReadTimeout(ms));
 `</pre>
-
-*Since: 1.0.0*
 
 #### `configure`
 
@@ -486,8 +464,6 @@ Creates a new unnamed `Configurer` with a value eagerly resolved from the given
             .on(level -> level != null && !level.isEmpty())
             .apply(level -> loggerConfig.setLevel(level));
 `</pre>
-
-*Since: 1.0.0*
 
 ---
 

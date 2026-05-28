@@ -441,12 +441,6 @@ System.out.println(getDeclaredAnnotations(B.class)); // Outputs: [ @DataAccess ,
 #### `findAllDeclaredAnnotations`
 
 ```java
-List<Annotation> all = AnnotationUtils.findAllDeclaredAnnotations(
-      MyClass.class, annotation -> true);
-  System.out.println(all); // all declared annotations on MyClass and its superclasses
-```
-
-```java
 @Target(TYPE)
 @Retention(RUNTIME)
 @Inherited
@@ -788,7 +782,7 @@ import io.microsphere.util.AnnotationUtils;
 | `isMetaAnnotation` | Checks whether the specified annotation type is a meta-annotation, which means it's used to annotate other annotations. |
 | `getAllDeclaredAnnotations` | Retrieves all declared annotations from the specified `AnnotatedElement`, including those from its hierarchy, |
 | `getDeclaredAnnotations` | Retrieves the annotations that are *directly declared* on the specified `AnnotatedElement`. |
-| `findAllDeclaredAnnotations` | Retrieves all declared annotations from the specified `AnnotatedElement`, including those |
+| `findAllDeclaredAnnotations` | Retrieves all declared annotations from the specified `AnnotatedElement`, including those from its hierarchy, |
 | `findAllDeclaredAnnotations` | Retrieves all declared annotations from the specified `Class`, including those from its hierarchy, |
 | `findDeclaredAnnotations` | Retrieves the annotations that are *directly declared* on the specified `AnnotatedElement`. |
 | `filterAnnotations` | Filters the given array of annotations based on the provided predicates. |
@@ -1013,16 +1007,16 @@ public static List<Annotation> findAllDeclaredAnnotations(AnnotatedElement annot
                                                               Predicate<? super Annotation>... annotationsToFilter)
 ```
 
-Retrieves all declared annotations from the specified `AnnotatedElement`, including those
-from its hierarchy, but excluding meta-annotations, applying the given filters.
+Retrieves all declared annotations from the specified `AnnotatedElement`, including those from its hierarchy,
+but excluding meta-annotations (annotations on annotations).
+
+
+
+This method is particularly useful when you need to inspect all annotations directly applied
+to a class, method, or field, including those inherited from superclasses.
 
 ### Example Usage
-<pre>`List all = AnnotationUtils.findAllDeclaredAnnotations(
-      MyClass.class, annotation -> true);
-  System.out.println(all); // all declared annotations on MyClass and its superclasses
-`</pre>
-
-*Since: 1.0.0*
+<pre>{@code
 
 #### `findAllDeclaredAnnotations`
 
@@ -1141,8 +1135,6 @@ and their return values are obtained by invoking them on the provided annotation
 
 ### Example Usage
 <pre>{@code
-
-*Since: 1.0.0*
 
 ---
 

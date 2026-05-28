@@ -271,8 +271,6 @@ Constructs a new `TypeFinder` with the specified type and configuration options.
   );
 `</pre>
 
-*Since: 1.0.0*
-
 #### `findTypes`
 
 ```java
@@ -287,8 +285,6 @@ Finds related types that match all the specified filters.
   // interfaces contains Map, Cloneable, Serializable, ...
 `</pre>
 
-*Since: 1.0.0*
-
 #### `classFinder`
 
 ```java
@@ -302,8 +298,6 @@ Performs the actual type finding logic by collecting related types and applying 
   TypeFinder> finder = TypeFinder.classFinder(LinkedList.class, TypeFinder.Include.HIERARCHICAL);
   List> types = finder.findTypes(t -> t != Object.class);
 `</pre>
-
-*Since: 1.0.0*
 
 #### `classFinder`
 
@@ -325,8 +319,6 @@ Creates a `TypeFinder` for `Class` types with explicit boolean configuration.
   // types contains HashMap, AbstractMap, Object
 `</pre>
 
-*Since: 1.0.0*
-
 #### `genericTypeFinder`
 
 ```java
@@ -343,8 +335,6 @@ generic interface types.
   List types = finder.getTypes();
   // types contains generic types such as AbstractList, List, Collection, Iterable, ...
 `</pre>
-
-*Since: 1.0.0*
 
 #### `genericTypeFinder`
 
@@ -367,8 +357,6 @@ generic superclass and generic interface types.
   List types = finder.getTypes();
   // types contains HashMap, AbstractMap, Map, Cloneable, Serializable
 `</pre>
-
-*Since: 1.0.0*
 
 ## See Also
 

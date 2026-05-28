@@ -342,8 +342,6 @@ Constructs a new `StopWatch` with the given identifier.
 <pre>`StopWatch stopWatch = new StopWatch("serviceTimer");
 `</pre>
 
-*Since: 1.0.0*
-
 #### `start`
 
 ```java
@@ -365,8 +363,6 @@ running, an `IllegalStateException` is thrown.
   stopWatch.stop();
 `</pre>
 
-*Since: 1.0.0*
-
 #### `stop`
 
 ```java
@@ -384,8 +380,6 @@ and moves it to the completed tasks list.
   long elapsed = stopWatch.getTotalTimeNanos();
 `</pre>
 
-*Since: 1.0.0*
-
 #### `getCurrentTask`
 
 ```java
@@ -400,8 +394,6 @@ Returns the most recently started running task without removing it from the runn
   Task current = stopWatch.getCurrentTask();
   System.out.println(current.getTaskName()); // "indexing"
 `</pre>
-
-*Since: 1.0.0*
 
 #### `getId`
 
@@ -419,8 +411,6 @@ Returns the most recently started running task, optionally removing it from the 
   System.out.println(task.getTaskName()); // "processing"
 `</pre>
 
-*Since: 1.0.0*
-
 #### `getRunningTasks`
 
 ```java
@@ -436,8 +426,6 @@ Returns an unmodifiable list of tasks that are currently running.
   List running = stopWatch.getRunningTasks();
   System.out.println(running.size()); // 2
 `</pre>
-
-*Since: 1.0.0*
 
 #### `getCompletedTasks`
 
@@ -455,8 +443,6 @@ Returns an unmodifiable list of tasks that have been completed.
   System.out.println(completed.get(0).getTaskName()); // "init"
 `</pre>
 
-*Since: 1.0.0*
-
 #### `getTotalTimeNanos`
 
 ```java
@@ -473,8 +459,6 @@ Returns the total elapsed time of all completed tasks in nanoseconds.
   System.out.println("Total time: " + nanos + " ns");
 `</pre>
 
-*Since: 1.0.0*
-
 #### `getTotalTime`
 
 ```java
@@ -490,8 +474,6 @@ Returns the total elapsed time of all completed tasks, converted to the specifie
   long millis = stopWatch.getTotalTime(TimeUnit.MILLISECONDS);
   System.out.println("Total time: " + millis + " ms");
 `</pre>
-
-*Since: 1.0.0*
 
 #### `start`
 
@@ -531,8 +513,6 @@ Creates and starts a new task with the given name and reentrancy setting.
   System.out.println(task.isReentrant()); // true
 `</pre>
 
-*Since: 1.0.0*
-
 #### `stop`
 
 ```java
@@ -548,8 +528,6 @@ Stops this task and records the elapsed time since it was started.
   System.out.println("Elapsed: " + task.getElapsedNanos() + " ns");
 `</pre>
 
-*Since: 1.0.0*
-
 #### `getTaskName`
 
 ```java
@@ -562,8 +540,6 @@ Returns the name of this task.
 <pre>`StopWatch.Task task = StopWatch.Task.start("sorting");
   String name = task.getTaskName(); // "sorting"
 `</pre>
-
-*Since: 1.0.0*
 
 #### `isReentrant`
 
@@ -578,8 +554,6 @@ Returns whether this task allows reentrant starts.
   boolean reentrant = task.isReentrant(); // true
 `</pre>
 
-*Since: 1.0.0*
-
 #### `getStartTimeNanos`
 
 ```java
@@ -592,8 +566,6 @@ Returns the start time of this task in nanoseconds, as reported by `System#nanoT
 <pre>`StopWatch.Task task = StopWatch.Task.start("lookup");
   long startNanos = task.getStartTimeNanos();
 `</pre>
-
-*Since: 1.0.0*
 
 #### `getElapsedNanos`
 
@@ -611,8 +583,6 @@ This value is zero until `#stop()` has been called.
   long elapsed = task.getElapsedNanos();
   System.out.println("Render took " + elapsed + " ns");
 `</pre>
-
-*Since: 1.0.0*
 
 ---
 

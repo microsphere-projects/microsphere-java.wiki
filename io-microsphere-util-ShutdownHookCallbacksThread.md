@@ -116,7 +116,19 @@ derived from the class simple name.
   // thread.getName(); // "ShutdownHookCallbacksThread"
 `</pre>
 
-*Since: 1.0.0*
+/
+ShutdownHookCallbacksThread() {
+setName(getClass().getSimpleName());
+}
+
+/**
+Executes all registered shutdown hook callbacks and then clears the callback registry.
+
+### Example Usage
+<pre>`// This method is invoked automatically by the JVM during shutdown:
+  // Runtime.getRuntime().addShutdownHook(ShutdownHookCallbacksThread.INSTANCE);
+  // All registered callbacks in ShutdownHookUtils.shutdownHookCallbacks will be executed.
+`</pre>
 
 ## See Also
 

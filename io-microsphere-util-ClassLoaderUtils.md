@@ -829,8 +829,6 @@ attempts to resolve it as a primitive type before returning `null`.
   System.out.println(missing); // null
 `</pre>
 
-*Since: 1.0.0*
-
 #### `getResources`
 
 ```java

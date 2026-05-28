@@ -201,8 +201,6 @@ Constructs a new `Functional` instance with the given name and value.
   Functional func = new Functional<>("greeting", "Hello, World!");
 `</pre>
 
-*Since: 1.0.0*
-
 #### `as`
 
 ```java
@@ -219,8 +217,6 @@ is skipped and this instance is returned as-is.
       .as(String::length);
 `</pre>
 
-*Since: 1.0.0*
-
 #### `apply`
 
 ```java
@@ -235,8 +231,6 @@ If the previous `#on(Predicate)` did not match, the consumer is not invoked.
       .on(n -> n > 50)
       .apply(n -> System.out.println("Large number: " + n));
 `</pre>
-
-*Since: 1.0.0*
 
 #### `value`
 
@@ -253,8 +247,6 @@ Creates an unnamed `Functional` instance whose value is obtained from the given
       .apply(t -> System.out.println("Current time: " + t));
 `</pre>
 
-*Since: 1.0.0*
-
 #### `value`
 
 ```java
@@ -269,8 +261,6 @@ Creates an unnamed `Functional` instance wrapping the given value.
       .as(String::toUpperCase)
       .apply(s -> System.out.println(s));
 `</pre>
-
-*Since: 1.0.0*
 
 #### `of`
 
@@ -288,8 +278,6 @@ debugging and identification in `#toString()`.
       .apply(list -> System.out.println("Items count: " + list.size()));
 `</pre>
 
-*Since: 1.0.0*
-
 #### `of`
 
 ```java
@@ -305,8 +293,6 @@ for debugging and identification in `#toString()`.
       .as(String::toLowerCase)
       .apply(email -> sendNotification(email));
 `</pre>
-
-*Since: 1.0.0*
 
 ---
 

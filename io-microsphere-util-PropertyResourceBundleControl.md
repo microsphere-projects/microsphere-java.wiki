@@ -162,8 +162,6 @@ Constructs a `PropertyResourceBundleControl` with the default encoding.
   System.out.println("Default encoding: " + encoding);
 `</pre>
 
-*Since: 1.0.0*
-
 #### `newBundle`
 
 ```java
@@ -181,8 +179,6 @@ file with the configured character encoding.
   );
   System.out.println(bundle.getString("greeting"));
 `</pre>
-
-*Since: 1.0.0*
 
 #### `newControl`
 
