@@ -116,6 +116,81 @@ List<MyService> services = ServiceLoaderUtils.loadServicesList(MyService.class, 
 
 ### Method Examples
 
+#### `getServiceClasses`
+
+```java
+Set<Class<MyService>> classes = ServiceLoaderUtils.getServiceClasses(MyService.class);
+for (Class<MyService> clazz : classes) {
+    System.out.println("Found service implementation class: " + clazz.getName());
+}
+```
+
+#### `getServiceClasses`
+
+```java
+// Fail fast if a class cannot be loaded or is not assignable
+Set<Class<MyService>> classes = ServiceLoaderUtils.getServiceClasses(MyService.class, true);
+for (Class<MyService> clazz : classes) {
+    System.out.println("Found service implementation class: " + clazz.getName());
+}
+
+// Lenient mode: skip invalid classes
+Set<Class<MyService>> lenientClasses = ServiceLoaderUtils.getServiceClasses(MyService.class, false);
+```
+
+#### `getServiceClasses`
+
+```java
+ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
+Set<Class<MyService>> classes = ServiceLoaderUtils.getServiceClasses(MyService.class, classLoader);
+for (Class<MyService> clazz : classes) {
+    System.out.println("Found service implementation class: " + clazz.getName());
+}
+```
+
+#### `getServiceClasses`
+
+```java
+ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
+// Fail fast if a class cannot be loaded or is not assignable
+Set<Class<MyService>> classes = ServiceLoaderUtils.getServiceClasses(MyService.class, classLoader, true);
+for (Class<MyService> clazz : classes) {
+    System.out.println("Found service implementation class: " + clazz.getName());
+}
+
+// Lenient mode: skip invalid classes
+Set<Class<MyService>> lenientClasses = ServiceLoaderUtils.getServiceClasses(MyService.class, classLoader, false);
+```
+
+#### `getServiceClassNames`
+
+```java
+Set<String> classNames = ServiceLoaderUtils.getServiceClassNames(MyService.class);
+for (String className : classNames) {
+    System.out.println("Found service implementation: " + className);
+}
+```
+
+#### `getServiceClassNames`
+
+```java
+ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
+Set<String> classNames = ServiceLoaderUtils.getServiceClassNames(MyService.class, classLoader);
+for (String className : classNames) {
+    System.out.println("Found service implementation: " + className);
+}
+```
+
+#### `getServiceResoources`
+
+```java
+ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
+Set<URL> resources = ServiceLoaderUtils.getServiceResources(MyService.class, classLoader);
+for (URL url : resources) {
+    System.out.println("Found service config at: " + url);
+}
+```
+
 #### `loadServicesList`
 
 ```java
@@ -239,35 +314,6 @@ if (service != null) {
 }
 ```
 
-#### `loadLastService`
-
-```java
-MyService service = ServiceLoaderUtils.loadLastService(MyService.class, true);
-if (service != null) {
-    service.initialize();
-}
-```
-
-#### `loadLastService`
-
-```java
-ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
-MyService service = ServiceLoaderUtils.loadLastService(MyService.class, classLoader);
-if (service != null) {
-    service.execute();
-}
-```
-
-#### `loadLastService`
-
-```java
-ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
-MyService service = ServiceLoaderUtils.loadLastService(MyService.class, classLoader, true);
-if (service != null) {
-    service.initialize();
-}
-```
-
 ## Usage
 
 ### Maven Dependency
@@ -296,7 +342,14 @@ import io.microsphere.util.ServiceLoaderUtils;
 
 | Method | Description |
 |--------|-------------|
-| `loadServicesList` | The default value of the `#SERVICE_LOADER_CACHED` property : `"false"` |
+| `getServiceClasses` | The default value of the `#SERVICE_LOADER_CACHED` property : `"false"` |
+| `getServiceClasses` | Retrieves the implementation classes of all service providers for the specified service type using the context class ... |
+| `getServiceClasses` | Retrieves the implementation classes of all service providers for the specified service type using the provided `Clas... |
+| `getServiceClasses` | Retrieves the implementation classes of all service providers for the specified service type. |
+| `getServiceClassNames` | Retrieves the class names of all service providers for the specified service type using the context class loader. |
+| `getServiceClassNames` | Retrieves the class names of all service providers for the specified service type. |
+| `getServiceResoources` | Retrieves the URLs of the service provider configuration files for the specified service type. |
+| `loadServicesList` | Loads all implementation instances of the specified `ServiceLoader` service type using the context class loader. |
 | `loadServicesList` | Loads all implementation instances of the specified `ServiceLoader` service type using the provided `ClassLoader`. |
 | `loadServicesList` | Loads all implementation instances of the specified `ServiceLoader` service type using the context class loader, |
 | `loadServicesList` | Loads all implementation instances of the specified `ServiceLoader` service type using the provided `ClassLoader`, |
@@ -309,16 +362,13 @@ import io.microsphere.util.ServiceLoaderUtils;
 | `loadFirstService` | Loads the first instance of the specified `ServiceLoader` service type using the provided `ClassLoader`. |
 | `loadFirstService` | Loads the first instance of the specified `ServiceLoader` service type using the provided `ClassLoader`, |
 | `loadLastService` | Loads the last instance of the specified `ServiceLoader` service type using the context class loader. |
-| `loadLastService` | Loads the last instance of the specified `ServiceLoader` service type using the context class loader, |
-| `loadLastService` | Loads the last instance of the specified `ServiceLoader` service type using the provided `ClassLoader`. |
-| `loadLastService` | Loads the last instance of the specified `ServiceLoader` service type using the provided `ClassLoader`, |
 
 ### Method Details
 
-#### `loadServicesList`
+#### `getServiceClasses`
 
 ```java
-public static <S> List<S> loadServicesList(Class<S> serviceType)
+public static <T> Set<Class<T>> getServiceClasses(Class<T> serviceType)
 ```
 
 The default value of the `#SERVICE_LOADER_CACHED` property : `"false"`
@@ -331,8 +381,169 @@ The name of the `#SERVICE_LOADER_CACHED` property : `"microsphere.service-loader
 public static final String SERVICE_LOADER_CACHED_PROPERTY_NAME = MICROSPHERE_PROPERTY_NAME_PREFIX + "service-loader.cached";
 
 /**
-Whether to cache the loaded services
-/
+The location of service provider configuration files : "META-INF/services/".
+
+#### `getServiceClasses`
+
+```java
+public static <T> Set<Class<T>> getServiceClasses(Class<T> serviceType, boolean failFast)
+```
+
+Retrieves the implementation classes of all service providers for the specified service type using the context class loader.
+
+
+
+This method searches for service provider configuration files located at
+`META-INF/services/` using the context class loader associated with the service type.
+It loads the classes defined in these configuration files and verifies their assignability
+to the service type.
+
+### Example Usage
+<pre>`// Fail fast if a class cannot be loaded or is not assignable
+Set> classes = ServiceLoaderUtils.getServiceClasses(MyService.class, true);
+for (Class clazz : classes) {
+    System.out.println("Found service implementation class: " + clazz.getName());
+`
+
+// Lenient mode: skip invalid classes
+Set> lenientClasses = ServiceLoaderUtils.getServiceClasses(MyService.class, false);
+}</pre>
+
+#### `getServiceClasses`
+
+```java
+public static <T> Set<Class<T>> getServiceClasses(Class<T> serviceType, @Nullable ClassLoader classLoader)
+```
+
+Retrieves the implementation classes of all service providers for the specified service type using the provided `ClassLoader`.
+
+
+
+This method searches for service provider configuration files located at
+`META-INF/services/` using the provided `ClassLoader`.
+It loads the classes defined in these configuration files and verifies their assignability
+to the service type. This method uses the default fail-fast behavior (`true`).
+
+### Example Usage
+<pre>`ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
+Set> classes = ServiceLoaderUtils.getServiceClasses(MyService.class, classLoader);
+for (Class clazz : classes) {
+    System.out.println("Found service implementation class: " + clazz.getName());
+`
+}</pre>
+
+#### `getServiceClasses`
+
+```java
+public static <T> Set<Class<T>> getServiceClasses(Class<T> serviceType, @Nullable ClassLoader classLoader, boolean failFast)
+```
+
+Retrieves the implementation classes of all service providers for the specified service type.
+
+
+
+This method searches for service provider configuration files located at
+`META-INF/services/` using the provided `ClassLoader`.
+It loads the classes defined in these configuration files and verifies their assignability
+to the service type.
+
+### Example Usage
+<pre>`ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
+// Fail fast if a class cannot be loaded or is not assignable
+Set> classes = ServiceLoaderUtils.getServiceClasses(MyService.class, classLoader, true);
+for (Class clazz : classes) {
+    System.out.println("Found service implementation class: " + clazz.getName());
+`
+
+// Lenient mode: skip invalid classes
+Set> lenientClasses = ServiceLoaderUtils.getServiceClasses(MyService.class, classLoader, false);
+}</pre>
+
+#### `getServiceClassNames`
+
+```java
+public static Set<String> getServiceClassNames(Class<?> serviceType)
+```
+
+Retrieves the class names of all service providers for the specified service type using the context class loader.
+
+
+
+This method searches for service provider configuration files located at
+`META-INF/services/` using the context class loader associated with the service type.
+It reads the fully qualified class names defined in these configuration files.
+
+### Example Usage
+<pre>`Set classNames = ServiceLoaderUtils.getServiceClassNames(MyService.class);
+for (String className : classNames) {
+    System.out.println("Found service implementation: " + className);
+`
+}</pre>
+
+#### `getServiceClassNames`
+
+```java
+public static Set<String> getServiceClassNames(Class<?> serviceType, @Nullable ClassLoader classLoader)
+```
+
+Retrieves the class names of all service providers for the specified service type.
+
+
+
+This method searches for service provider configuration files located at
+`META-INF/services/` using the provided `ClassLoader`.
+It reads the fully qualified class names defined in these configuration files.
+
+### Example Usage
+<pre>`ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
+Set classNames = ServiceLoaderUtils.getServiceClassNames(MyService.class, classLoader);
+for (String className : classNames) {
+    System.out.println("Found service implementation: " + className);
+`
+}</pre>
+
+#### `getServiceResoources`
+
+```java
+public static Set<URL> getServiceResoources(Class<?> serviceType, @Nullable ClassLoader classLoader)
+```
+
+Retrieves the URLs of the service provider configuration files for the specified service type.
+
+
+
+This method searches for configuration files located at `META-INF/services/`
+using the provided `ClassLoader`. It traverses the class loader hierarchy to find all
+matching resources.
+
+### Example Usage
+<pre>`ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
+Set resources = ServiceLoaderUtils.getServiceResources(MyService.class, classLoader);
+for (URL url : resources) {
+    System.out.println("Found service config at: " + url);
+`
+}</pre>
+
+#### `loadServicesList`
+
+```java
+public static <S> List<S> loadServicesList(Class<S> serviceType)
+```
+
+Loads all implementation instances of the specified `ServiceLoader` service type using the context class loader.
+
+
+
+This method traverses the hierarchy of `ClassLoader` to load the service configuration file located at
+`/META-INF/services/`. The returned list contains all discovered implementations in the order they were found,
+sorted by their priority if they implement the `io.microsphere.lang.Prioritized` interface.
+
+### Example Usage
+<pre>`List services = ServiceLoaderUtils.loadServicesList(MyService.class);
+for (MyService service : services) {
+    service.execute();
+`
+}</pre>
 
 #### `loadServicesList`
 
@@ -607,76 +818,6 @@ and services implementing the `io.microsphere.lang.Prioritized` interface are so
 <pre>`MyService service = ServiceLoaderUtils.loadLastService(MyService.class);
 if (service != null) {
     service.execute();
-`
-}</pre>
-
-#### `loadLastService`
-
-```java
-public static <S> S loadLastService(Class<S> serviceType, boolean cached)
-```
-
-Loads the last instance of the specified `ServiceLoader` service type using the context class loader,
-with an option to enable or disable caching of the loaded services.
-
-
-
-This method retrieves the list of service implementations using
-`#loadServicesList(Class, ClassLoader, boolean)`, and returns the last element from the list.
-The order of service instances is determined by their declaration in the configuration files,
-and services implementing the `io.microsphere.lang.Prioritized` interface are sorted by priority.
-
-### Example Usage
-<pre>`MyService service = ServiceLoaderUtils.loadLastService(MyService.class, true);
-if (service != null) {
-    service.initialize();
-`
-}</pre>
-
-#### `loadLastService`
-
-```java
-public static <S> S loadLastService(Class<S> serviceType, @Nullable ClassLoader classLoader)
-```
-
-Loads the last instance of the specified `ServiceLoader` service type using the provided `ClassLoader`.
-
-
-
-This method retrieves the list of service implementations using
-`#loadServicesList(Class, ClassLoader)`, and returns the last element from the list.
-The order of service instances is determined by their declaration in the configuration files,
-and services implementing the `io.microsphere.lang.Prioritized` interface are sorted by priority.
-
-### Example Usage
-<pre>`ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
-MyService service = ServiceLoaderUtils.loadLastService(MyService.class, classLoader);
-if (service != null) {
-    service.execute();
-`
-}</pre>
-
-#### `loadLastService`
-
-```java
-public static <S> S loadLastService(Class<S> serviceType, @Nullable ClassLoader classLoader, boolean cached)
-```
-
-Loads the last instance of the specified `ServiceLoader` service type using the provided `ClassLoader`,
-with an option to enable or disable caching of the loaded services.
-
-
-
-This method retrieves the list of service implementations using
-`#loadServicesList(Class, ClassLoader, boolean)`, and returns the last element from the list.
-The order of service instances is determined by their declaration in the configuration files,
-and services implementing the `io.microsphere.lang.Prioritized` interface are sorted by priority.
-
-### Example Usage
-<pre>`ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
-MyService service = ServiceLoaderUtils.loadLastService(MyService.class, classLoader, true);
-if (service != null) {
-    service.initialize();
 `
 }</pre>
 
