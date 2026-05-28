@@ -16,8 +16,8 @@ public @interface Nonnull
 
 ## Version Information
 
-- **Introduced in:** `0.3.4-SNAPSHOT` (current)
-- **Current Project Version:** `0.3.4-SNAPSHOT`
+- **Introduced in:** `0.3.5-SNAPSHOT` (current)
+- **Current Project Version:** `0.3.5-SNAPSHOT`
 
 ## Version Compatibility
 

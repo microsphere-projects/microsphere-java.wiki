@@ -4,7 +4,7 @@ Welcome to the **Microsphere Java Framework** wiki! This documentation is auto-g
 
 ## Project Information
 
-- **Current Version:** `0.3.4-SNAPSHOT`
+- **Current Version:** `0.3.5-SNAPSHOT`
 - **Java Compatibility:** Java 8, Java 11, Java 17, Java 21, Java 25
 - **License:** Apache License 2.0
 - **Repository:** [microsphere-projects/microsphere-java](https://github.com/microsphere-projects/microsphere-java)
@@ -399,6 +399,7 @@ Welcome to the **Microsphere Java Framework** wiki! This documentation is auto-g
 - 📦 [HierarchicalClassComparator](io-microsphere-util-HierarchicalClassComparator) - Class - Since 1.0.0
 - 📦 [IterableUtils](io-microsphere-util-IterableUtils) - Class - Since 1.0.0
 - 📦 [NumberUtils](io-microsphere-util-NumberUtils) - Class - Since 1.0.0
+- 📦 [ObjectUtils](io-microsphere-util-ObjectUtils) - Class - Since 1.0.0
 - 📦 [PriorityComparator](io-microsphere-util-PriorityComparator) - Class - Since 1.0.0
 - 📦 [PropertyResourceBundleControl](io-microsphere-util-PropertyResourceBundleControl) - Class - Since 1.0.0
 - 📦 [PropertyResourceBundleUtils](io-microsphere-util-PropertyResourceBundleUtils) - Class - Since 1.0.0

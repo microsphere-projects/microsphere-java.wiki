@@ -19,7 +19,7 @@ public abstract class IOUtils implements Utils
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.3.4-SNAPSHOT`
+- **Current Project Version:** `0.3.5-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -37,12 +37,55 @@ This component is tested and compatible with the following Java versions:
 
 ### Method Examples
 
-#### `toByteArray`
+#### `readLines`
 
 ```java
 // Set the custom buffer size property
 System.setProperty(IOUtils.BUFFER_SIZE_PROPERTY_NAME, "4096");
 ```
+
+```java
+InputStream inputStream = getClass().getResourceAsStream("/example.txt");
+try {
+    String[] lines = IOUtils.readLines(inputStream);
+    for (String line : lines) {
+        System.out.println(line);
+    }
+} finally {
+    IOUtils.closeQuietly(inputStream);
+}
+```
+
+#### `readLines`
+
+```java
+InputStream inputStream = getClass().getResourceAsStream("/example.txt");
+try {
+    String[] lines = IOUtils.readLines(inputStream, "UTF-8");
+    for (String line : lines) {
+        System.out.println(line);
+    }
+} finally {
+    IOUtils.closeQuietly(inputStream);
+}
+```
+
+#### `readLines`
+
+```java
+InputStream inputStream = getClass().getResourceAsStream("/example.txt");
+try {
+    Charset charset = StandardCharsets.UTF_8;
+    String[] lines = IOUtils.readLines(inputStream, charset);
+    for (String line : lines) {
+        System.out.println(line);
+    }
+} finally {
+    IOUtils.closeQuietly(inputStream);
+}
+```
+
+#### `toByteArray`
 
 ```java
 InputStream inputStream = new FileInputStream("example.txt");
@@ -152,7 +195,10 @@ import io.microsphere.io.IOUtils;
 
 | Method | Description |
 |--------|-------------|
-| `toByteArray` | The default buffer size for I/O |
+| `readLines` | The default buffer size for I/O |
+| `readLines` | Reads all lines from the given `InputStream` and returns them as an array of strings, |
+| `readLines` | Reads all lines from the given `InputStream` and returns them as an array of strings, |
+| `toByteArray` | Copies the content of the given `InputStream` into a new byte array. |
 | `copyToString` | Copies the contents of the given `InputStream` into a new `String` using the specified character encoding. |
 | `copyToString` | Converts the content of the provided `InputStream` into a new `String` |
 | `copyToString` | Converts the content of the provided `InputStream` into a new `String` |
@@ -163,10 +209,10 @@ import io.microsphere.io.IOUtils;
 
 ### Method Details
 
-#### `toByteArray`
+#### `readLines`
 
 ```java
-public static byte[] toByteArray(InputStream in)
+public static String[] readLines(InputStream in)
 ```
 
 The default buffer size for I/O
@@ -191,6 +237,83 @@ public static final String BUFFER_SIZE_PROPERTY_NAME = MICROSPHERE_PROPERTY_NAME
 /**
 The buffer size for I/O
 /
+
+#### `readLines`
+
+```java
+public static String[] readLines(InputStream in, String encoding)
+```
+
+Reads all lines from the given `InputStream` and returns them as an array of strings,
+using the specified character encoding for decoding.
+
+
+
+This method reads the entire content of the input stream, converts it to a string using
+the provided encoding, and then splits the string into lines based on the system line separator.
+The input stream is left open after this operation.
+
+### Example Usage
+<pre>`InputStream inputStream = getClass().getResourceAsStream("/example.txt");
+try {
+    String[] lines = IOUtils.readLines(inputStream, "UTF-8");
+    for (String line : lines) {
+        System.out.println(line);
+    `
+} finally {
+    IOUtils.closeQuietly(inputStream);
+}
+}</pre>
+
+#### `readLines`
+
+```java
+public static String[] readLines(InputStream in, Charset charset)
+```
+
+Reads all lines from the given `InputStream` and returns them as an array of strings,
+using the specified character set for decoding.
+
+
+
+This method reads the entire content of the input stream, converts it to a string using
+the provided charset, and then splits the string into lines based on the system line separator.
+The input stream is left open after this operation.
+
+### Example Usage
+<pre>`InputStream inputStream = getClass().getResourceAsStream("/example.txt");
+try {
+    Charset charset = StandardCharsets.UTF_8;
+    String[] lines = IOUtils.readLines(inputStream, charset);
+    for (String line : lines) {
+        System.out.println(line);
+    `
+} finally {
+    IOUtils.closeQuietly(inputStream);
+}
+}</pre>
+
+#### `toByteArray`
+
+```java
+public static byte[] toByteArray(InputStream in)
+```
+
+Copies the content of the given `InputStream` into a new byte array.
+
+
+
+This method leaves the input stream open after copying is done.
+
+
+### Example Usage
+<pre>`InputStream inputStream = new FileInputStream("example.txt");
+try {
+    byte[] byteArray = IOUtils.toByteArray(inputStream);
+` finally {
+    IOUtils.closeQuietly(inputStream);
+}
+}</pre>
 
 #### `copyToString`
 

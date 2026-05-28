@@ -201,6 +201,7 @@
 - [ObjectToOptionalConverter](io-microsphere-convert-ObjectToOptionalConverter)
 - [ObjectToShortConverter](io-microsphere-convert-ObjectToShortConverter)
 - [ObjectToStringConverter](io-microsphere-convert-ObjectToStringConverter)
+- [ObjectUtils](io-microsphere-util-ObjectUtils)
 - [PackageNameClassFilter](io-microsphere-filter-PackageNameClassFilter)
 - [PackageNameClassNameFilter](io-microsphere-filter-PackageNameClassNameFilter)
 - [ParallelEventDispatcher](io-microsphere-event-ParallelEventDispatcher)

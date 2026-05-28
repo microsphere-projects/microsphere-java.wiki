@@ -54,7 +54,7 @@ public interface Logger
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.3.4-SNAPSHOT`
+- **Current Project Version:** `0.3.5-SNAPSHOT`
 
 ## Version Compatibility
 
