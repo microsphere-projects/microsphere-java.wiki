@@ -195,17 +195,6 @@ List<String> fruits = Arrays.asList("apple", "banana", "cherry");
     System.out.println(numbers); // Output: []
 ```
 
-#### `newArrayList`
-
-```java
-Set<String> fruits = new HashSet<>(Arrays.asList("apple", "banana", "cherry"));
-    List<String> listCopy = ListUtils.newArrayList(fruits);
-    System.out.println(listCopy.size()); // Output: 3
-
-    List<String> emptyList = ListUtils.newArrayList(Collections.emptyList());
-    System.out.println(emptyList.isEmpty()); // Output: true
-```
-
 #### `newLinkedList`
 
 ```java
@@ -264,6 +253,21 @@ Set<String> fruits = new HashSet<>(Arrays.asList("apple", "banana", "cherry"));
     System.out.println(emptyList.isEmpty()); // Output: true
 ```
 
+#### `ofArrayList`
+
+```java
+String[] fruits = {"apple", "banana", "cherry"};
+    List<String> fruitList = ListUtils.ofArrayList(fruits);
+    System.out.println(fruitList); // Output: [apple, banana, cherry]
+    fruitList.add("orange");       // return true
+    System.out.println(fruitList); // Output: [apple, banana, cherry, orange]
+
+    Integer[] numbers = {};
+    List<Integer> numberList = ListUtils.ofArrayList(numbers); // throws IllegalArgumentException
+
+    List<Integer> emptyList = ListUtils.ofLinkedList((Integer[]) null); // throws IllegalArgumentException
+```
+
 ## Usage
 
 ### Maven Dependency
@@ -306,12 +310,12 @@ import io.microsphere.collection.ListUtils;
 | `newArrayList` | Creates a new `LinkedList` instance from the specified `Enumeration`. |
 | `newArrayList` | Creates a new `ArrayList` instance containing all elements from the specified `Iterable`. |
 | `newArrayList` | Creates a new `ArrayList` instance containing all elements from the specified `Iterator`. |
-| `newArrayList` | Creates a new `ArrayList` instance containing all elements from the specified `Collection`. |
 | `newLinkedList` | Creates a new empty `LinkedList` instance. |
 | `newLinkedList` | Creates a new `LinkedList` instance from the specified `Enumeration`. |
 | `newLinkedList` | Creates a new `LinkedList` instance containing all elements from the specified `Iterable`. |
 | `newLinkedList` | Creates a new `LinkedList` instance containing all elements from the specified `Iterator`. |
 | `newLinkedList` | Creates a new `LinkedList` instance containing all elements from the specified `Collection`. |
+| `ofArrayList` | Creates a new `ArrayList` containing all elements from the specified array. |
 
 ### Method Details
 
@@ -614,29 +618,6 @@ Otherwise, the elements will be iterated and added to a new array list.
     System.out.println(numbers); // Output: []
 `</pre>
 
-#### `newArrayList`
-
-```java
-public static <E> ArrayList<E> newArrayList(Collection<? extends E> elements)
-```
-
-Creates a new `ArrayList` instance containing all elements from the specified `Collection`.
-
-
-
-This method delegates to the `ArrayList` constructor that accepts a collection,
-ensuring all elements from the input collection are included in the resulting list.
-The returned list is modifiable and allows null elements.
-
-### Example Usage
-<pre>`Set fruits = new HashSet<>(Arrays.asList("apple", "banana", "cherry"));
-    List listCopy = ListUtils.newArrayList(fruits);
-    System.out.println(listCopy.size()); // Output: 3
-
-    List emptyList = ListUtils.newArrayList(Collections.emptyList());
-    System.out.println(emptyList.isEmpty()); // Output: true
-`</pre>
-
 #### `newLinkedList`
 
 ```java
@@ -752,6 +733,33 @@ The returned list is modifiable and allows null elements.
     List emptyList = ListUtils.newLinkedList(Collections.emptyList());
     System.out.println(emptyList.isEmpty()); // Output: true
 `</pre>
+
+#### `ofArrayList`
+
+```java
+public static <E> ArrayList<E> ofArrayList(E... array)
+```
+
+Creates a new `ArrayList` containing all elements from the specified array.
+The resulting list is modifiable, allowing for further additions or modifications after creation.
+
+
+
+If the given array is empty, the `IllegalArgumentException` will be thrown
+
+### Example Usage
+<pre>`String[] fruits = {"apple", "banana", "cherry"`;
+    List fruitList = ListUtils.ofArrayList(fruits);
+    System.out.println(fruitList); // Output: [apple, banana, cherry]
+    fruitList.add("orange");       // return true
+    System.out.println(fruitList); // Output: [apple, banana, cherry, orange]
+
+    Integer[] numbers = {};
+    List numberList = ListUtils.ofArrayList(numbers); // throws IllegalArgumentException
+
+    List emptyList = ListUtils.ofLinkedList((Integer[]) null); // throws IllegalArgumentException
+
+}</pre>
 
 ## See Also
 
