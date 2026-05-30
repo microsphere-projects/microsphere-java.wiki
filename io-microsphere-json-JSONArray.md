@@ -147,7 +147,7 @@ public int length()
 Creates a `JSONArray` with no values.
 /
 public JSONArray() {
-this.values = new ArrayList<>();
+this.values = newArrayList();
 }
 
 #### `put`

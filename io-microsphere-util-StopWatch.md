@@ -323,12 +323,12 @@ private final String id;
 /**
 Running tasks(FIFO)
 /
-private final List runningTasks = new LinkedList<>();
+private final List runningTasks = newLinkedList();
 
 /**
 Completed tasks(FILO)
 /
-private final List completedTasks = new LinkedList<>();
+private final List completedTasks = newLinkedList();
 
 /**
 Total running time.
