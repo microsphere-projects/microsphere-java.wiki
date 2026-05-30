@@ -493,7 +493,7 @@ Set emptySet = SetUtils.ofSet(Collections.emptyList(), (String[]) null);
 #### `newHashSet`
 
 ```java
-public static <E> Set<E> newHashSet(Iterable<E> elements)
+public static <E> HashSet<E> newHashSet(Iterable<E> elements)
 ```
 
 Creates a new `HashSet` containing all elements from the provided `Iterable`.
@@ -515,7 +515,7 @@ Set emptySet = SetUtils.newHashSet(null);
 #### `newHashSet`
 
 ```java
-public static <E> Set<E> newHashSet(Collection<E> elements)
+public static <E> HashSet<E> newHashSet(Collection<E> elements)
 ```
 
 Creates a new `HashSet` containing all elements from the provided `Collection`.
@@ -538,7 +538,7 @@ Set emptySet = SetUtils.newHashSet(Collections.emptyList());
 #### `newHashSet`
 
 ```java
-public static <E> Set<E> newHashSet(E... elements)
+public static <E> HashSet<E> newHashSet(E... elements)
 ```
 
 Creates a new `HashSet` containing all elements from the provided varargs array.
@@ -564,7 +564,7 @@ Set emptySet = SetUtils.newHashSet();
 #### `newHashSet`
 
 ```java
-public static <E> Set<E> newHashSet()
+public static <E> HashSet<E> newHashSet()
 ```
 
 Creates a new, empty `HashSet` with the default initial capacity and load factor.
@@ -582,7 +582,7 @@ The returned set is not thread-safe and allows null elements.
 #### `newHashSet`
 
 ```java
-public static <E> Set<E> newHashSet(int initialCapacity)
+public static <E> HashSet<E> newHashSet(int initialCapacity)
 ```
 
 Creates a new, empty `HashSet` with the specified initial capacity and default load factor.
@@ -600,7 +600,7 @@ with the given initial capacity. The returned set is not thread-safe and allows 
 #### `newHashSet`
 
 ```java
-public static <E> Set<E> newHashSet(int initialCapacity, float loadFactor)
+public static <E> HashSet<E> newHashSet(int initialCapacity, float loadFactor)
 ```
 
 Creates a new, empty `HashSet` with the specified initial capacity and load factor.
@@ -618,7 +618,7 @@ with the given initial capacity and load factor. The returned set is not thread-
 #### `newLinkedHashSet`
 
 ```java
-public static <E> Set<E> newLinkedHashSet(Iterable<E> elements)
+public static <E> LinkedHashSet<E> newLinkedHashSet(Iterable<E> elements)
 ```
 
 Creates a new `LinkedHashSet` containing all elements from the provided `Iterable`.
@@ -640,7 +640,7 @@ Set emptySet = SetUtils.newLinkedHashSet(null);
 #### `newLinkedHashSet`
 
 ```java
-public static <E> Set<E> newLinkedHashSet(Iterator<E> elements)
+public static <E> LinkedHashSet<E> newLinkedHashSet(Iterator<E> elements)
 ```
 
 Creates a new `LinkedHashSet` containing all elements from the provided `Iterator`.
@@ -654,7 +654,7 @@ will still be returned.
 #### `newLinkedHashSet`
 
 ```java
-public static <E> Set<E> newLinkedHashSet(Collection<E> elements)
+public static <E> LinkedHashSet<E> newLinkedHashSet(Collection<E> elements)
 ```
 
 Creates a new `LinkedHashSet` containing all elements from the provided `Collection`.
@@ -677,7 +677,7 @@ Set emptySet = SetUtils.newLinkedHashSet(Collections.emptyList());
 #### `newLinkedHashSet`
 
 ```java
-public static <E> Set<E> newLinkedHashSet(E... elements)
+public static <E> LinkedHashSet<E> newLinkedHashSet(E... elements)
 ```
 
 Creates a new `LinkedHashSet` containing all elements from the provided varargs array.
@@ -703,7 +703,7 @@ Set emptySet = SetUtils.newLinkedHashSet();
 #### `newLinkedHashSet`
 
 ```java
-public static <E> Set<E> newLinkedHashSet()
+public static <E> LinkedHashSet<E> newLinkedHashSet()
 ```
 
 Creates a new, empty `LinkedHashSet` with the default initial capacity and load factor.
@@ -721,7 +721,7 @@ The returned set is not thread-safe and allows null elements.
 #### `newLinkedHashSet`
 
 ```java
-public static <E> Set<E> newLinkedHashSet(int initialCapacity)
+public static <E> LinkedHashSet<E> newLinkedHashSet(int initialCapacity)
 ```
 
 Creates a new, empty `LinkedHashSet` with the specified initial capacity and default load factor.
