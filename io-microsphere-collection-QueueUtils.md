@@ -177,6 +177,21 @@ ArrayDeque<Integer> emptyDeque = newArrayDeque();
 System.out.println(emptyDeque); // prints []
 ```
 
+#### `newArrayDeque`
+
+```java
+List<String> list = Arrays.asList("Hello", "World");
+    ArrayDeque<String> deque = QueueUtils.newArrayDeque(list);
+    System.out.println(deque); // prints [Hello, World]
+
+    Set<Integer> set = new HashSet<>(Arrays.asList(1, 2, 3));
+    ArrayDeque<Integer> intDeque = QueueUtils.newArrayDeque(set);
+    System.out.println(intDeque.size()); // prints 3
+
+    ArrayDeque<String> emptyDeque = QueueUtils.newArrayDeque(Collections.emptyList());
+    System.out.println(emptyDeque.isEmpty()); // prints true
+```
+
 ## Usage
 
 ### Maven Dependency
@@ -219,6 +234,7 @@ import io.microsphere.collection.QueueUtils;
 | `newArrayDeque` | Creates a new empty `ArrayDeque` instance. |
 | `newArrayDeque` | Creates a new `ArrayDeque` instance with the specified initial capacity. |
 | `newArrayDeque` | Creates a new `ArrayDeque` instance containing the specified elements. |
+| `newArrayDeque` | Creates a new `ArrayDeque` instance containing all elements from the specified `Collection`. |
 
 ### Method Details
 
@@ -489,6 +505,33 @@ System.out.println(deque); // prints [Hello, World]
 
 ArrayDeque emptyDeque = newArrayDeque();
 System.out.println(emptyDeque); // prints []
+`</pre>
+
+#### `newArrayDeque`
+
+```java
+public static <E> ArrayDeque<E> newArrayDeque(Collection<? extends E> elements)
+```
+
+Creates a new `ArrayDeque` instance containing all elements from the specified `Collection`.
+
+
+
+This method delegates to the `ArrayDeque` constructor that accepts a collection,
+ensuring all elements from the input collection are included in the resulting deque.
+The returned deque is modifiable and allows null elements.
+
+### Example Usage
+<pre>`List list = Arrays.asList("Hello", "World");
+    ArrayDeque deque = QueueUtils.newArrayDeque(list);
+    System.out.println(deque); // prints [Hello, World]
+
+    Set set = new HashSet<>(Arrays.asList(1, 2, 3));
+    ArrayDeque intDeque = QueueUtils.newArrayDeque(set);
+    System.out.println(intDeque.size()); // prints 3
+
+    ArrayDeque emptyDeque = QueueUtils.newArrayDeque(Collections.emptyList());
+    System.out.println(emptyDeque.isEmpty()); // prints true
 `</pre>
 
 ## See Also
