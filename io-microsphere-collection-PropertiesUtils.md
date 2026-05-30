@@ -33,6 +33,49 @@ This component is tested and compatible with the following Java versions:
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
 
+## Examples
+
+### Method Examples
+
+#### `newProperties`
+
+```java
+{
+  "a": "1",
+  "b": {
+    "c": "2",
+    "d": {
+      "e": "3"
+    }
+  }
+}
+```
+
+```java
+{
+  "a": "1",
+  "b.c": "2",
+  "b.d.e": "3"
+}
+```
+
+```java
+Properties props = PropertiesUtils.newProperties();
+    System.out.println(props.isEmpty()); // Output: true
+
+    props.setProperty("key", "value");
+    System.out.println(props); // Output: {key=value}
+```
+
+#### `newProperties`
+
+```java
+Properties defaults = new Properties();
+    defaults.setProperty("default.key", "default.value");
+    Properties props = PropertiesUtils.newProperties(defaults);
+    System.out.println(props.getProperty("default.key")); // Output: default.value
+```
+
 ## Usage
 
 ### Maven Dependency
@@ -54,6 +97,69 @@ Add the following dependency to your `pom.xml`:
 ```java
 import io.microsphere.collection.PropertiesUtils;
 ```
+
+## API Reference
+
+### Public Methods
+
+| Method | Description |
+|--------|-------------|
+| `newProperties` | Flattens a nested map of properties into a single-level map. |
+| `newProperties` | Creates a new `Properties` instance with the specified defaults. |
+
+### Method Details
+
+#### `newProperties`
+
+```java
+public static Properties newProperties()
+```
+
+Flattens a nested map of properties into a single-level map.
+
+
+
+If the input map is empty or null, the same map instance is returned.
+
+
+
+For example, given the following input:
+<pre>`{
+  "a": "1",
+  "b": {
+    "c": "2",
+    "d": {
+      "e": "3"
+    `
+  }
+}
+}</pre>
+The resulting flattened map would be:
+<pre>`{
+  "a": "1",
+  "b.c": "2",
+  "b.d.e": "3"
+`
+}</pre>
+
+#### `newProperties`
+
+```java
+public static Properties newProperties(Properties defaults)
+```
+
+Creates a new `Properties` instance with the specified defaults.
+
+
+
+This method provides a convenient way to create a properties object with default properties.
+
+### Example Usage
+<pre>`Properties defaults = new Properties();
+    defaults.setProperty("default.key", "default.value");
+    Properties props = PropertiesUtils.newProperties(defaults);
+    System.out.println(props.getProperty("default.key")); // Output: default.value
+`</pre>
 
 ---
 

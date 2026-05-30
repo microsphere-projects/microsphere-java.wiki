@@ -192,6 +192,53 @@ List<String> list = Arrays.asList("Hello", "World");
     System.out.println(emptyDeque.isEmpty()); // prints true
 ```
 
+#### `newPriorityQueue`
+
+```java
+Queue<Integer> queue = QueueUtils.newPriorityQueue();
+    System.out.println(queue.isEmpty()); // Output: true
+
+    queue.add(3);
+    queue.add(1);
+    queue.add(2);
+    System.out.println(queue.poll()); // Output: 1
+```
+
+#### `newPriorityQueue`
+
+```java
+Queue<Integer> queue = QueueUtils.newPriorityQueue(10);
+    System.out.println(queue.isEmpty()); // Output: true
+```
+
+#### `newPriorityQueue`
+
+```java
+Queue<Integer> queue = QueueUtils.newPriorityQueue(Comparator.reverseOrder());
+    queue.add(1);
+    queue.add(3);
+    queue.add(2);
+    System.out.println(queue.poll()); // Output: 3
+```
+
+#### `newPriorityQueue`
+
+```java
+Collection<Integer> original = Arrays.asList(3, 1, 2);
+    Queue<Integer> queue = QueueUtils.newPriorityQueue(original);
+    System.out.println(queue.poll()); // Output: 1
+```
+
+#### `newConcurrentLinkedQueue`
+
+```java
+Queue<String> queue = QueueUtils.newConcurrentLinkedQueue();
+    System.out.println(queue.isEmpty()); // Output: true
+
+    queue.add("Hello");
+    System.out.println(queue.poll()); // Output: Hello
+```
+
 ## Usage
 
 ### Maven Dependency
@@ -235,6 +282,11 @@ import io.microsphere.collection.QueueUtils;
 | `newArrayDeque` | Creates a new `ArrayDeque` instance with the specified initial capacity. |
 | `newArrayDeque` | Creates a new `ArrayDeque` instance containing the specified elements. |
 | `newArrayDeque` | Creates a new `ArrayDeque` instance containing all elements from the specified `Collection`. |
+| `newPriorityQueue` | Creates a new empty `PriorityQueue` instance. |
+| `newPriorityQueue` | Creates a new `PriorityQueue` instance with the specified initial capacity. |
+| `newPriorityQueue` | Creates a new `PriorityQueue` instance with the specified comparator. |
+| `newPriorityQueue` | Creates a new `PriorityQueue` instance from the specified `Collection`. |
+| `newConcurrentLinkedQueue` | Creates a new empty `ConcurrentLinkedQueue` instance. |
 
 ### Method Details
 
@@ -532,6 +584,105 @@ The returned deque is modifiable and allows null elements.
 
     ArrayDeque emptyDeque = QueueUtils.newArrayDeque(Collections.emptyList());
     System.out.println(emptyDeque.isEmpty()); // prints true
+`</pre>
+
+#### `newPriorityQueue`
+
+```java
+public static <E> PriorityQueue<E> newPriorityQueue()
+```
+
+Creates a new empty `PriorityQueue` instance.
+
+
+
+This method provides a convenient way to create an empty priority queue.
+The returned queue orders elements according to their natural ordering.
+
+### Example Usage
+<pre>`Queue queue = QueueUtils.newPriorityQueue();
+    System.out.println(queue.isEmpty()); // Output: true
+
+    queue.add(3);
+    queue.add(1);
+    queue.add(2);
+    System.out.println(queue.poll()); // Output: 1
+`</pre>
+
+#### `newPriorityQueue`
+
+```java
+public static <E> PriorityQueue<E> newPriorityQueue(int initialCapacity)
+```
+
+Creates a new `PriorityQueue` instance with the specified initial capacity.
+
+
+
+This method provides a convenient way to create a priority queue with a predefined initial size.
+
+### Example Usage
+<pre>`Queue queue = QueueUtils.newPriorityQueue(10);
+    System.out.println(queue.isEmpty()); // Output: true
+`</pre>
+
+#### `newPriorityQueue`
+
+```java
+public static <E> PriorityQueue<E> newPriorityQueue(Comparator<? super E> comparator)
+```
+
+Creates a new `PriorityQueue` instance with the specified comparator.
+
+
+
+This method provides a convenient way to create a priority queue with a custom comparator.
+
+### Example Usage
+<pre>`Queue queue = QueueUtils.newPriorityQueue(Comparator.reverseOrder());
+    queue.add(1);
+    queue.add(3);
+    queue.add(2);
+    System.out.println(queue.poll()); // Output: 3
+`</pre>
+
+#### `newPriorityQueue`
+
+```java
+public static <E> PriorityQueue<E> newPriorityQueue(Collection<? extends E> elements)
+```
+
+Creates a new `PriorityQueue` instance from the specified `Collection`.
+
+
+
+This method converts the given `Collection` into a `PriorityQueue`.
+
+### Example Usage
+<pre>`Collection original = Arrays.asList(3, 1, 2);
+    Queue queue = QueueUtils.newPriorityQueue(original);
+    System.out.println(queue.poll()); // Output: 1
+`</pre>
+
+#### `newConcurrentLinkedQueue`
+
+```java
+public static <E> ConcurrentLinkedQueue<E> newConcurrentLinkedQueue()
+```
+
+Creates a new empty `ConcurrentLinkedQueue` instance.
+
+
+
+This method provides a convenient way to create an empty concurrent linked queue.
+The returned queue is thread-safe and allows for safe concurrent operations.
+
+### Example Usage
+<pre>`Queue queue = QueueUtils.newConcurrentLinkedQueue();
+    System.out.println(queue.isEmpty()); // Output: true
+
+    queue.add("Hello");
+    System.out.println(queue.poll()); // Output: Hello
 `</pre>
 
 ## See Also
