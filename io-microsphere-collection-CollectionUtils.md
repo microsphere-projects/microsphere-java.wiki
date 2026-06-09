@@ -18,8 +18,8 @@ public abstract class CollectionUtils implements Utils
 
 ## Version Information
 
-- **Introduced in:** `0.3.6-SNAPSHOT` (current)
-- **Current Project Version:** `0.3.6-SNAPSHOT`
+- **Introduced in:** `0.3.8-SNAPSHOT` (current)
+- **Current Project Version:** `0.3.8-SNAPSHOT`
 
 ## Version Compatibility
 
