@@ -76,6 +76,22 @@ Properties defaults = new Properties();
     System.out.println(props.getProperty("default.key")); // Output: default.value
 ```
 
+#### `loadProperties`
+
+```java
+// Load properties from multiple lines
+    Properties props = PropertiesUtils.loadProperties(
+        "key1=value1",
+        "key2=value2"
+    );
+    System.out.println(props.getProperty("key1")); // Output: value1
+    System.out.println(props.getProperty("key2")); // Output: value2
+
+    // Load empty properties if no arguments are provided
+    Properties emptyProps = PropertiesUtils.loadProperties();
+    System.out.println(emptyProps.isEmpty()); // Output: true
+```
+
 ## Usage
 
 ### Maven Dependency
@@ -106,6 +122,7 @@ import io.microsphere.collection.PropertiesUtils;
 |--------|-------------|
 | `newProperties` | Flattens a nested map of properties into a single-level map. |
 | `newProperties` | Creates a new `Properties` instance with the specified defaults. |
+| `loadProperties` | Loads properties from the given string values. |
 
 ### Method Details
 
@@ -159,6 +176,33 @@ This method provides a convenient way to create a properties object with default
     defaults.setProperty("default.key", "default.value");
     Properties props = PropertiesUtils.newProperties(defaults);
     System.out.println(props.getProperty("default.key")); // Output: default.value
+`</pre>
+
+#### `loadProperties`
+
+```java
+public static Properties loadProperties(String... propertiesValue)
+```
+
+Loads properties from the given string values.
+
+
+
+The provided string values are joined using the system file separator to form a single content string,
+which is then parsed as a standard Java properties format.
+
+### Example Usage
+<pre>`// Load properties from multiple lines
+    Properties props = PropertiesUtils.loadProperties(
+        "key1=value1",
+        "key2=value2"
+    );
+    System.out.println(props.getProperty("key1")); // Output: value1
+    System.out.println(props.getProperty("key2")); // Output: value2
+
+    // Load empty properties if no arguments are provided
+    Properties emptyProps = PropertiesUtils.loadProperties();
+    System.out.println(emptyProps.isEmpty()); // Output: true
 `</pre>
 
 ---
