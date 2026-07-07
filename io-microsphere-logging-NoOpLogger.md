@@ -35,8 +35,8 @@ final class NoOpLogger extends AbstractLogger
 
 ## Version Information
 
-- **Introduced in:** `0.3.8-SNAPSHOT` (current)
-- **Current Project Version:** `0.3.8-SNAPSHOT`
+- **Introduced in:** `0.3.15-SNAPSHOT` (current)
+- **Current Project Version:** `0.3.15-SNAPSHOT`
 
 ## Version Compatibility
 
