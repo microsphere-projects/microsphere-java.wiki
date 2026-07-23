@@ -17,7 +17,7 @@ public class StringToCharacterConverter extends AbstractConverter<String, Charac
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.3.15-SNAPSHOT`
+- **Current Project Version:** `0.3.16-SNAPSHOT`
 
 ## Version Compatibility
 
