@@ -6,7 +6,7 @@
 
 ## Overview
 
-Utilities class providing convenient methods for working with `MethodHandles.Lookup`.
+Utilities class providing convenient methods for working with `Lookup`.
 
 
 
@@ -92,7 +92,7 @@ import io.microsphere.invoke.MethodHandlesLookupUtils;
 | Method | Description |
 |--------|-------------|
 | `findPublicVirtual` | `MethodHandle` for Not-Found |
-| `findPublicStatic` | The convenient method to find `MethodHandles.Lookup#findStatic(Class, String, MethodType)` for public static method |
+| `findPublicStatic` | The convenient method to find `Lookup#findStatic(Class, String, MethodType)` for public static method |
 
 ### Method Details
 
@@ -107,12 +107,12 @@ public static MethodHandle findPublicVirtual(Class<?> requestedClass, String met
 public static final MethodHandle NOT_FOUND_METHOD_HANDLE = null;
 
 /**
-The `MethodHandles.Lookup` for `MethodHandles#publicLookup()`
+The `Lookup` for `MethodHandles#publicLookup()`
 /
-public static final MethodHandles.Lookup PUBLIC_LOOKUP = publicLookup();
+public static final Lookup PUBLIC_LOOKUP = publicLookup();
 
 /**
-The convenient method to find `MethodHandles.Lookup#findVirtual(Class, String, MethodType)` for public method
+The convenient method to find `Lookup#findVirtual(Class, String, MethodType)` for public method
 
 #### `findPublicStatic`
 
@@ -120,7 +120,7 @@ The convenient method to find `MethodHandles.Lookup#findVirtual(Class, String, M
 public static MethodHandle findPublicStatic(Class<?> requestedClass, String methodName, Class... parameterTypes)
 ```
 
-The convenient method to find `MethodHandles.Lookup#findStatic(Class, String, MethodType)` for public static method
+The convenient method to find `Lookup#findStatic(Class, String, MethodType)` for public static method
 
 ## See Also
 
