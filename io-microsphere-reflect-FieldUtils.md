@@ -104,10 +104,26 @@ if (field != null) {
 ```java
 class Example {
     private static String testField = "Hello, World!";
+
+    void someMethod() {
+       String value = FieldUtils.getStaticFieldValue(Example.class, "testField");
+       System.out.println("Field value: " + value);  // Output: Field value: Hello, World!
+    }
 }
 
 String value = FieldUtils.getStaticFieldValue(Example.class, "testField");
 System.out.println("Field value: " + value);  // Output: Field value: Hello, World!
+```
+
+#### `getStaticFieldValue`
+
+```java
+class Example {
+    private static String SECRET = "Hidden";
+}
+
+String value = FieldUtils.getStaticFieldValue(Example.class, "SECRET", true);
+System.out.println(value);  // Output: Hidden
 ```
 
 #### `getStaticFieldValue`
@@ -120,6 +136,18 @@ class Example {
 Field field = FieldUtils.findField(Example.class, "testField");
 String value = FieldUtils.getStaticFieldValue(field);
 System.out.println("Field value: " + value);  // Output: Field value: Static Value
+```
+
+#### `getStaticFieldValue`
+
+```java
+class Example {
+    private static int PORT = 8080;
+}
+
+Field portField = FieldUtils.findField(Example.class, "PORT");
+Integer port = FieldUtils.getStaticFieldValue(portField, true);
+System.out.println(port);  // Output: 8080
 ```
 
 #### `setStaticFieldValue`
@@ -135,6 +163,18 @@ FieldUtils.setStaticFieldValue(Example.class, "testField", "New Value");
 // Verify the change
 String value = FieldUtils.getStaticFieldValue(Example.class, "testField");
 System.out.println("Updated field value: " + value);  // Output: Updated field value: New Value
+```
+
+#### `setStaticFieldValue`
+
+```java
+class Example {
+    private static String MODE = "DEV";
+}
+
+String previous = FieldUtils.setStaticFieldValue(Example.class, "MODE", "PROD", true);
+System.out.println(previous); // Output: DEV
+System.out.println(FieldUtils.getStaticFieldValue(Example.class, "MODE", true)); // Output: PROD
 ```
 
 #### `findAllFields`
@@ -193,121 +233,121 @@ if (field != null) {
 
 ```java
 class Example {
-    private String exampleField = "Hello, Reflection!";
+    private String message = "Hello";
 }
 
 Example instance = new Example();
-String value = FieldUtils.getFieldValue(instance, "exampleField");
-System.out.println("Field value: " + value);  // Output: Field value: Hello, Reflection!
+String value = FieldUtils.getFieldValue(instance, "message");
+System.out.println(value); // May require forceAccess=true for private fields
 ```
 
 #### `getFieldValue`
 
 ```java
 class Example {
-    private String exampleField;
+    private String secret = "Hidden";
 }
 
 Example instance = new Example();
-String value = FieldUtils.getFieldValue(instance, "exampleField", "default");
-System.out.println("Field value: " + value);  // Output: Field value: default
+String value = FieldUtils.getFieldValue(instance, "secret", true);
+System.out.println(value);  // Output: Hidden
 ```
 
 #### `getFieldValue`
 
 ```java
 class Example {
-    private String exampleField = "Typed Value";
+    private String label;
 }
 
 Example instance = new Example();
-String value = FieldUtils.getFieldValue(instance, "exampleField", String.class);
-System.out.println("Field value: " + value);  // Output: Field value: Typed Value
+String value = FieldUtils.getFieldValue(instance, "label", "N/A");
+System.out.println(value);  // Output: N/A
+```
+
+```java
+class Example {
+    private String label = "Microsphere";
+}
+
+Example instance = new Example();
+String value = FieldUtils.getFieldValue(instance, "label", "N/A");
+System.out.println(value);  // Output: Microsphere
 ```
 
 #### `getFieldValue`
 
 ```java
 class Example {
-    private String exampleField = "Reflection Value";
+    private String name;
 }
 
 Example instance = new Example();
-Field field = FieldUtils.findField(instance, "exampleField");
+String value = FieldUtils.getFieldValue(instance, "name", "Unknown", true);
+System.out.println(value);  // Output: Unknown
+```
+
+```java
+class Example {
+    private String name = "Microsphere";
+}
+
+Example instance = new Example();
+String value = FieldUtils.getFieldValue(instance, "name", "Unknown", true);
+System.out.println(value);  // Output: Microsphere
+```
+
+#### `getFieldValue`
+
+```java
+class Example {
+    public String name = "Microsphere";
+}
+
+Example instance = new Example();
+String value = FieldUtils.getFieldValue(instance, "name", String.class);
+System.out.println(value);  // Output: Microsphere
+```
+
+```java
+class Example {
+    public String name = "Microsphere";
+}
+
+Example instance = new Example();
+Integer value = FieldUtils.getFieldValue(instance, "name", Integer.class);
+System.out.println(value);  // Output: null (field type does not match)
+```
+
+#### `getFieldValue`
+
+```java
+class Example {
+    private String secret = "typed";
+}
+
+Example instance = new Example();
+String value = FieldUtils.getFieldValue(instance, "secret", String.class, true);
+System.out.println(value);  // Output: typed
+```
+
+#### `getFieldValue`
+
+```java
+class Example {
+    public String name = "Microsphere";
+}
+
+Example instance = new Example();
+Field field = FieldUtils.findField(instance, "name");
 String value = FieldUtils.getFieldValue(instance, field);
-System.out.println("Field value: " + value);  // Output: Field value: Reflection Value
+System.out.println(value);  // Output: Microsphere
 ```
 
 ```java
-Field nullField = null;
-String value = FieldUtils.getFieldValue(instance, nullField);
-System.out.println("Field value: " + value);  // Output: Field value: null
-```
-
-#### `setFieldValue`
-
-```java
-class Example {
-    private String exampleField = "Original Value";
-}
-
 Example instance = new Example();
-// Get the original value
-String originalValue = FieldUtils.getFieldValue(instance, "exampleField");
-System.out.println("Original value: " + originalValue);  // Output: Original value: Original Value
-
-// Set a new value using setFieldValue
-String previousValue = FieldUtils.setFieldValue(instance, "exampleField", "New Value");
-System.out.println("Previous value: " + previousValue);  // Output: Previous value: Original Value
-System.out.println("Updated value: " + FieldUtils.getFieldValue(instance, "exampleField"));
-// Output: Updated value: New Value
-```
-
-#### `setFieldValue`
-
-```java
-class Example {
-    private String exampleField = "Initial Value";
-}
-
-Example instance = new Example();
-Field field = FieldUtils.findField(instance, "exampleField");
-
-// Get the original value
-String originalValue = FieldUtils.getFieldValue(instance, field);
-System.out.println("Original value: " + originalValue);  // Output: Original value: Initial Value
-
-// Set a new value using setFieldValue
-String previousValue = FieldUtils.setFieldValue(instance, field, "Updated Value");
-System.out.println("Previous value: " + previousValue);  // Output: Previous value: Initial Value
-System.out.println("New value: " + FieldUtils.getFieldValue(instance, field));  // Output: New value: Updated Value
-```
-
-```java
-Field nullField = null;
-String previousValue = FieldUtils.setFieldValue(instance, nullField, "New Value");
-System.out.println("Previous value: " + previousValue);  // Output: Previous value: null
-```
-
-#### `assertFieldMatchType`
-
-```java
-class Example {
-    private String testField;
-}
-
-Example instance = new Example();
-FieldUtils.assertFieldMatchType(instance, "testField", CharSequence.class);
-// This will pass because String is a subclass of CharSequence
-```
-
-```java
-try {
-    FieldUtils.assertFieldMatchType(instance, "testField", Integer.class);
-} catch (IllegalArgumentException e) {
-    System.out.println("Caught exception: " + e.getMessage());
-    // Output: Caught exception: The type['java.lang.String'] of field['testField'] in Class['Example'] can't match expected type['java.lang.Integer']
-}
+String value = FieldUtils.getFieldValue(instance, (Field) null);
+System.out.println(value);  // Output: null
 ```
 
 ## Usage
@@ -343,25 +383,28 @@ import io.microsphere.reflect.FieldUtils;
 | `findField` | Find the declared `Field` by its name and type. |
 | `findField` | Find the declared `Field` by its name and apply additional filtering conditions. |
 | `getStaticFieldValue` | Retrieves the value of a static field from the specified class. |
+| `getStaticFieldValue` | Retrieves the value of a static field from the specified class, optionally forcing accessibility. |
 | `getStaticFieldValue` | Retrieves the value of a static field. |
+| `getStaticFieldValue` | Retrieves the value of a static field, optionally forcing accessibility. |
 | `setStaticFieldValue` | Sets the value of a static field in the specified class. |
+| `setStaticFieldValue` | Sets the value of a static field in the specified class, optionally forcing accessibility. |
 | `findAllFields` | Find and return all accessible fields in the class hierarchy, optionally filtered by one or more predicates. |
 | `findAllDeclaredFields` | Find and return all declared fields in the class hierarchy, optionally filtered by one or more predicates. |
 | `getDeclaredField` | Retrieves the declared field with the specified name from the given class. |
-| `getFieldValue` | Retrieves the value of a field with the specified name from the given object instance. |
-| `getFieldValue` | Retrieves the value of a field with the specified name from the given object instance, |
-| `getFieldValue` | Retrieves the value of a field with the specified name and type from the given object instance. |
+| `getFieldValue` | Retrieves the value of a field by name from the given object instance. |
+| `getFieldValue` | Retrieves the value of a field by name from the given object instance, with optional forced accessibility. |
+| `getFieldValue` | Retrieves the value of a field by name and returns a fallback when the field value is `null`. |
+| `getFieldValue` | Retrieves the value of a field by name and returns a fallback when the resolved value is `null`, |
+| `getFieldValue` | Retrieves the value of a field by name and expected type from the given object instance. |
+| `getFieldValue` | Retrieves the value of a field with the specified name and type from the given object instance, |
 | `getFieldValue` | Retrieves the value of the specified `Field` from the given object instance. |
-| `setFieldValue` | Sets the value of a field with the specified name in the given object instance. |
-| `setFieldValue` | Sets the value of the specified `Field` in the given object instance. |
-| `assertFieldMatchType` | Asserts that the type of the specified field in the given object or class matches or is a subtype of the expected type. |
 
 ### Method Details
 
 #### `findField`
 
 ```java
-public static Field findField(Object object, String fieldName)
+public static Field findField(@Nonnull Object object, @Nonnull String fieldName)
 ```
 
 Find the specified object's declared `Field` by its name.
@@ -383,7 +426,7 @@ if (field != null) {
 #### `findField`
 
 ```java
-public static Field findField(Class<?> klass, String fieldName)
+public static Field findField(@Nonnull Class<?> klass, @Nonnull String fieldName)
 ```
 
 Finds a `Field` in the specified class by its name.
@@ -409,7 +452,7 @@ if (field != null) {
 #### `findField`
 
 ```java
-public static Field findField(Class<?> klass, String fieldName, Class<?> fieldType)
+public static Field findField(@Nonnull Class<?> klass, @Nonnull String fieldName, @Nonnull Class<?> fieldType)
 ```
 
 Find the declared `Field` by its name and type.
@@ -435,7 +478,7 @@ if (field != null) {
 #### `findField`
 
 ```java
-public static Field findField(Class<?> klass, String fieldName, Predicate<? super Field>... predicates)
+public static Field findField(@Nonnull Class<?> klass, @Nonnull String fieldName, @Nonnull Predicate<? super Field>... predicates)
 ```
 
 Find the declared `Field` by its name and apply additional filtering conditions.
@@ -463,7 +506,7 @@ if (field != null) {
 #### `getStaticFieldValue`
 
 ```java
-public static <T> T getStaticFieldValue(Class<?> klass, String fieldName)
+public static <T> T getStaticFieldValue(@Nonnull Class<?> klass, @Nonnull String fieldName)
 ```
 
 Retrieves the value of a static field from the specified class.
@@ -476,7 +519,12 @@ If the field is not found or is not accessible, an appropriate exception may be 
 ### Example Usage
 <pre>`class Example {
     private static String testField = "Hello, World!";
-`
+
+    void someMethod() {
+       String value = FieldUtils.getStaticFieldValue(Example.class, "testField");
+       System.out.println("Field value: " + value);  // Output: Field value: Hello, World!
+    `
+}
 
 String value = FieldUtils.getStaticFieldValue(Example.class, "testField");
 System.out.println("Field value: " + value);  // Output: Field value: Hello, World!
@@ -485,7 +533,29 @@ System.out.println("Field value: " + value);  // Output: Field value: Hello, Wor
 #### `getStaticFieldValue`
 
 ```java
-public static <T> T getStaticFieldValue(Field field)
+public static <T> T getStaticFieldValue(@Nonnull Class<?> klass, @Nonnull String fieldName, boolean forceAccess)
+```
+
+Retrieves the value of a static field from the specified class, optionally forcing accessibility.
+
+
+
+When `forceAccess` is `true`, this method attempts to make the field accessible
+before reading its value. This is useful for private or protected static fields.
+
+### Example Usage
+<pre>`class Example {
+    private static String SECRET = "Hidden";
+`
+
+String value = FieldUtils.getStaticFieldValue(Example.class, "SECRET", true);
+System.out.println(value);  // Output: Hidden
+}</pre>
+
+#### `getStaticFieldValue`
+
+```java
+public static <T> T getStaticFieldValue(@Nullable Field field)
 ```
 
 Retrieves the value of a static field.
@@ -505,10 +575,33 @@ String value = FieldUtils.getStaticFieldValue(field);
 System.out.println("Field value: " + value);  // Output: Field value: Static Value
 }</pre>
 
+#### `getStaticFieldValue`
+
+```java
+public static <T> T getStaticFieldValue(@Nullable Field field, boolean forceAccess)
+```
+
+Retrieves the value of a static field, optionally forcing accessibility.
+
+
+
+If `forceAccess` is enabled, this method tries to make the field accessible before
+reading the value. Passing `null` for `field` returns `null`.
+
+### Example Usage
+<pre>`class Example {
+    private static int PORT = 8080;
+`
+
+Field portField = FieldUtils.findField(Example.class, "PORT");
+Integer port = FieldUtils.getStaticFieldValue(portField, true);
+System.out.println(port);  // Output: 8080
+}</pre>
+
 #### `setStaticFieldValue`
 
 ```java
-public static <V> V setStaticFieldValue(Class<?> klass, String fieldName, V fieldValue)
+public static <V> V setStaticFieldValue(@Nonnull Class<?> klass, @Nonnull String fieldName, @Nullable V fieldValue)
 ```
 
 Sets the value of a static field in the specified class.
@@ -531,10 +624,33 @@ String value = FieldUtils.getStaticFieldValue(Example.class, "testField");
 System.out.println("Updated field value: " + value);  // Output: Updated field value: New Value
 }</pre>
 
+#### `setStaticFieldValue`
+
+```java
+public static <V> V setStaticFieldValue(@Nonnull Class<?> klass, @Nonnull String fieldName, @Nullable V fieldValue, boolean forceAccess)
+```
+
+Sets the value of a static field in the specified class, optionally forcing accessibility.
+
+
+
+When `forceAccess` is `true`, this method attempts to make the field accessible
+before reading and updating it. The previous field value is returned.
+
+### Example Usage
+<pre>`class Example {
+    private static String MODE = "DEV";
+`
+
+String previous = FieldUtils.setStaticFieldValue(Example.class, "MODE", "PROD", true);
+System.out.println(previous); // Output: DEV
+System.out.println(FieldUtils.getStaticFieldValue(Example.class, "MODE", true)); // Output: PROD
+}</pre>
+
 #### `findAllFields`
 
 ```java
-public static Set<Field> findAllFields(Class<?> declaredClass, Predicate<? super Field>... fieldFilters)
+public static Set<Field> findAllFields(@Nonnull Class<?> declaredClass, @Nonnull Predicate<? super Field>... fieldFilters)
 ```
 
 Find and return all accessible fields in the class hierarchy, optionally filtered by one or more predicates.
@@ -564,7 +680,7 @@ for (Field field : fields) {
 #### `findAllDeclaredFields`
 
 ```java
-public static Set<Field> findAllDeclaredFields(Class<?> declaredClass, Predicate<? super Field>... fieldFilters)
+public static Set<Field> findAllDeclaredFields(@Nonnull Class<?> declaredClass, @Nonnull Predicate<? super Field>... fieldFilters)
 ```
 
 Find and return all declared fields in the class hierarchy, optionally filtered by one or more predicates.
@@ -595,7 +711,7 @@ for (Field field : fields) {
 #### `getDeclaredField`
 
 ```java
-public static Field getDeclaredField(Class<?> declaredClass, String fieldName)
+public static Field getDeclaredField(@Nonnull Class<?> declaredClass, @Nonnull String fieldName)
 ```
 
 Retrieves the declared field with the specified name from the given class.
@@ -621,204 +737,211 @@ if (field != null) {
 #### `getFieldValue`
 
 ```java
-public static <V> V getFieldValue(Object instance, String fieldName)
+public static <V> V getFieldValue(@Nonnull Object instance, @Nonnull String fieldName)
 ```
 
-Retrieves the value of a field with the specified name from the given object instance.
+Retrieves the value of a field by name from the given object instance.
 
 
 
-This method finds the declared field by its name in the class of the provided instance and retrieves its value.
-If the field is not found or cannot be accessed, an appropriate exception will be thrown.
+This is a convenience overload of `#getFieldValue(Object, String, boolean)`
+with `forceAccess=false`. It will read public fields directly and may throw an
+access-related exception for non-public fields.
 
 ### Example Usage
 <pre>`class Example {
-    private String exampleField = "Hello, Reflection!";
+    private String message = "Hello";
 `
 
 Example instance = new Example();
-String value = FieldUtils.getFieldValue(instance, "exampleField");
-System.out.println("Field value: " + value);  // Output: Field value: Hello, Reflection!
+String value = FieldUtils.getFieldValue(instance, "message");
+System.out.println(value); // May require forceAccess=true for private fields
 }</pre>
 
 #### `getFieldValue`
 
 ```java
-public static <V> V getFieldValue(Object instance, String fieldName, V defaultValue)
+public static <V> V getFieldValue(@Nonnull Object instance, @Nonnull String fieldName, boolean forceAccess)
 ```
 
-Retrieves the value of a field with the specified name from the given object instance,
-returning the provided default value if the field is not found or its value is `null`.
+Retrieves the value of a field by name from the given object instance, with optional forced accessibility.
 
 
 
-This method finds the declared field by its name in the class of the provided instance and retrieves its value.
-If the field is not found or cannot be accessed, an appropriate exception will be thrown.
+When `forceAccess` is `true`, this method attempts to make the target field accessible
+before reading its value, which is useful for private or protected fields.
 
 ### Example Usage
 <pre>`class Example {
-    private String exampleField;
+    private String secret = "Hidden";
 `
 
 Example instance = new Example();
-String value = FieldUtils.getFieldValue(instance, "exampleField", "default");
-System.out.println("Field value: " + value);  // Output: Field value: default
+String value = FieldUtils.getFieldValue(instance, "secret", true);
+System.out.println(value);  // Output: Hidden
 }</pre>
 
 #### `getFieldValue`
 
 ```java
-public static <V> V getFieldValue(Object instance, String fieldName, Class<V> fieldType)
+public static <V> V getFieldValue(@Nonnull Object instance, @Nonnull String fieldName, @Nullable V defaultValue)
 ```
 
-Retrieves the value of a field with the specified name and type from the given object instance.
+Retrieves the value of a field by name and returns a fallback when the field value is `null`.
 
 
 
-This method finds the declared field by its name and ensures it matches the provided field type.
-If the field is not found or its type does not match, `null` is returned.
+This method first delegates to `#getFieldValue(Object, String)`. If the resolved field value
+is `null`, it returns the provided `defaultValue` instead.
 
 ### Example Usage
 <pre>`class Example {
-    private String exampleField = "Typed Value";
+    private String label;
 `
 
 Example instance = new Example();
-String value = FieldUtils.getFieldValue(instance, "exampleField", String.class);
-System.out.println("Field value: " + value);  // Output: Field value: Typed Value
+String value = FieldUtils.getFieldValue(instance, "label", "N/A");
+System.out.println(value);  // Output: N/A
+}</pre>
+
+#### When Field Value Exists
+
+<pre>`class Example {
+    private String label = "Microsphere";
+`
+
+Example instance = new Example();
+String value = FieldUtils.getFieldValue(instance, "label", "N/A");
+System.out.println(value);  // Output: Microsphere
 }</pre>
 
 #### `getFieldValue`
 
 ```java
-public static <V> V getFieldValue(Object instance, Field field)
+public static <V> V getFieldValue(@Nonnull Object instance, @Nonnull String fieldName, @Nullable V defaultValue,
+                                      boolean forceAccess)
+```
+
+Retrieves the value of a field by name and returns a fallback when the resolved value is `null`,
+optionally forcing accessibility.
+
+
+
+This method is useful when the target field may be private or protected and you want a single call
+that both reads the field and substitutes a default value when the actual field value is `null`.
+
+### Example Usage
+<pre>`class Example {
+    private String name;
+`
+
+Example instance = new Example();
+String value = FieldUtils.getFieldValue(instance, "name", "Unknown", true);
+System.out.println(value);  // Output: Unknown
+}</pre>
+
+#### When Field Value Exists
+
+<pre>`class Example {
+    private String name = "Microsphere";
+`
+
+Example instance = new Example();
+String value = FieldUtils.getFieldValue(instance, "name", "Unknown", true);
+System.out.println(value);  // Output: Microsphere
+}</pre>
+
+#### `getFieldValue`
+
+```java
+public static <V> V getFieldValue(@Nonnull Object instance, @Nonnull String fieldName, @Nonnull Class<V> fieldType)
+```
+
+Retrieves the value of a field by name and expected type from the given object instance.
+
+
+
+This is a convenience overload of `#getFieldValue(Object, String, Class, boolean)`
+with `forceAccess=false`. Use this method when the target field is accessible and you
+want a type-safe lookup by field name and declared type.
+
+### Example Usage
+<pre>`class Example {
+    public String name = "Microsphere";
+`
+
+Example instance = new Example();
+String value = FieldUtils.getFieldValue(instance, "name", String.class);
+System.out.println(value);  // Output: Microsphere
+}</pre>
+
+#### Type Mismatch Example
+
+<pre>`class Example {
+    public String name = "Microsphere";
+`
+
+Example instance = new Example();
+Integer value = FieldUtils.getFieldValue(instance, "name", Integer.class);
+System.out.println(value);  // Output: null (field type does not match)
+}</pre>
+
+#### `getFieldValue`
+
+```java
+public static <V> V getFieldValue(@Nonnull Object instance, @Nonnull String fieldName, @Nonnull Class<V> fieldType,
+                                      boolean forceAccess)
+```
+
+Retrieves the value of a field with the specified name and type from the given object instance,
+optionally forcing accessibility.
+
+
+
+This variant is useful when the field may be non-public and you want to verify the field type
+before reading its value.
+
+### Example Usage
+<pre>`class Example {
+    private String secret = "typed";
+`
+
+Example instance = new Example();
+String value = FieldUtils.getFieldValue(instance, "secret", String.class, true);
+System.out.println(value);  // Output: typed
+}</pre>
+
+#### `getFieldValue`
+
+```java
+public static <V> V getFieldValue(@Nullable Object instance, @Nullable Field field)
 ```
 
 Retrieves the value of the specified `Field` from the given object instance.
 
 
 
-This method accesses the field's value using reflection. If the field is not accessible,
-an attempt will be made to make it accessible. If access fails, an exception will be thrown.
+This is a convenience overload of `#getFieldValue(Object, Field, boolean)`
+with `forceAccess=false`. Use this method when the field is already accessible,
+or when you are reading public members.
 
 ### Example Usage
 <pre>`class Example {
-    private String exampleField = "Reflection Value";
+    public String name = "Microsphere";
 `
 
 Example instance = new Example();
-Field field = FieldUtils.findField(instance, "exampleField");
+Field field = FieldUtils.findField(instance, "name");
 String value = FieldUtils.getFieldValue(instance, field);
-System.out.println("Field value: " + value);  // Output: Field value: Reflection Value
+System.out.println(value);  // Output: Microsphere
 }</pre>
 
-#### Handling Null Fields
+#### Null Field Handling
 
-<pre>`Field nullField = null;
-String value = FieldUtils.getFieldValue(instance, nullField);
-System.out.println("Field value: " + value);  // Output: Field value: null
+<pre>`Example instance = new Example();
+String value = FieldUtils.getFieldValue(instance, (Field) null);
+System.out.println(value);  // Output: null
 `</pre>
-
-#### `setFieldValue`
-
-```java
-public static <V> V setFieldValue(Object instance, String fieldName, V value)
-```
-
-Sets the value of a field with the specified name in the given object instance.
-
-
-
-This method finds the declared field by its name in the class of the provided instance and sets its value
-to the provided value. If the field is not found or cannot be accessed, an appropriate exception will be thrown.
-
-### Example Usage
-<pre>`class Example {
-    private String exampleField = "Original Value";
-`
-
-Example instance = new Example();
-// Get the original value
-String originalValue = FieldUtils.getFieldValue(instance, "exampleField");
-System.out.println("Original value: " + originalValue);  // Output: Original value: Original Value
-
-// Set a new value using setFieldValue
-String previousValue = FieldUtils.setFieldValue(instance, "exampleField", "New Value");
-System.out.println("Previous value: " + previousValue);  // Output: Previous value: Original Value
-System.out.println("Updated value: " + FieldUtils.getFieldValue(instance, "exampleField"));
-// Output: Updated value: New Value
-}</pre>
-
-#### `setFieldValue`
-
-```java
-public static <V> V setFieldValue(Object instance, Field field, V value)
-```
-
-Sets the value of the specified `Field` in the given object instance.
-
-
-
-This method accesses and modifies the field's value using reflection. If the field is not accessible,
-an attempt will be made to make it accessible. If access fails, an exception will be thrown.
-
-### Example Usage
-<pre>`class Example {
-    private String exampleField = "Initial Value";
-`
-
-Example instance = new Example();
-Field field = FieldUtils.findField(instance, "exampleField");
-
-// Get the original value
-String originalValue = FieldUtils.getFieldValue(instance, field);
-System.out.println("Original value: " + originalValue);  // Output: Original value: Initial Value
-
-// Set a new value using setFieldValue
-String previousValue = FieldUtils.setFieldValue(instance, field, "Updated Value");
-System.out.println("Previous value: " + previousValue);  // Output: Previous value: Initial Value
-System.out.println("New value: " + FieldUtils.getFieldValue(instance, field));  // Output: New value: Updated Value
-}</pre>
-
-#### Handling Null Fields
-
-<pre>`Field nullField = null;
-String previousValue = FieldUtils.setFieldValue(instance, nullField, "New Value");
-System.out.println("Previous value: " + previousValue);  // Output: Previous value: null
-`</pre>
-
-#### `assertFieldMatchType`
-
-```java
-public static void assertFieldMatchType(Object instance, String fieldName, Class<?> expectedType)
-```
-
-Asserts that the type of the specified field in the given object or class matches or is a subtype of the expected type.
-
-
-
-This method is useful when validating field types at runtime, especially when working with reflection-based operations,
-such as injection frameworks, dynamic proxies, or generic utilities.
-
-### Example Usage
-<pre>`class Example {
-    private String testField;
-`
-
-Example instance = new Example();
-FieldUtils.assertFieldMatchType(instance, "testField", CharSequence.class);
-// This will pass because String is a subclass of CharSequence
-}</pre>
-
-#### Failure Case
-
-<pre>`try {
-    FieldUtils.assertFieldMatchType(instance, "testField", Integer.class);
-` catch (IllegalArgumentException e) {
-    System.out.println("Caught exception: " + e.getMessage());
-    // Output: Caught exception: The type['java.lang.String'] of field['testField'] in Class['Example'] can't match expected type['java.lang.Integer']
-}
-}</pre>
 
 ---
 

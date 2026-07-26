@@ -127,12 +127,8 @@ if `trySetAccessibleMethod == null`, it indicates the version of JDK is less tha
 private static final Method trySetAccessibleMethod = findMethod(AccessibleObject.class, trySetAccessibleMethodName);
 
 static {
-if (canAccessMethod != null) {
 setAccessible(canAccessMethod);
-}
-if (trySetAccessibleMethod != null) {
 setAccessible(trySetAccessibleMethod);
-}
 }
 
 /**
