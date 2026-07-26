@@ -115,21 +115,16 @@ The method name of `AccessibleObject#trySetAccessible()` since JDK 9
 private static final String trySetAccessibleMethodName = "trySetAccessible";
 
 /**
-The `Method` of `AccessibleObject#canAccess(Object)` since JDK 9
-if `canAccessMethod == null`, it indicates the version of JDK is less than 9
+The `MethodHandle` of `AccessibleObject#canAccess(Object)` since JDK 9
+if `canAccessMethodHandle == null`, it indicates the version of JDK is less than 9
 /
-private static final Method canAccessMethod = findMethod(AccessibleObject.class, canAccessMethodName, Object.class);
+private static final MethodHandle canAccessMethodHandle = findVirtual(AccessibleObject.class, canAccessMethodName, Object.class);
 
 /**
-The `Method` of `AccessibleObject#trySetAccessible()` since JDK 9
-if `trySetAccessibleMethod == null`, it indicates the version of JDK is less than 9
+The `MethodHandle` of `AccessibleObject#trySetAccessible()` since JDK 9
+if `canAccessMethodHandle == null`, it indicates the version of JDK is less than 9
 /
-private static final Method trySetAccessibleMethod = findMethod(AccessibleObject.class, trySetAccessibleMethodName);
-
-static {
-setAccessible(canAccessMethod);
-setAccessible(trySetAccessibleMethod);
-}
+private static final MethodHandle trySetAccessibleMethodHandle = findVirtual(AccessibleObject.class, trySetAccessibleMethodName);
 
 /**
 Attempts to set the accessibility of the given `AccessibleObject`.
