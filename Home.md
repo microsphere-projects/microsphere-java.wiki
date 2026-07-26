@@ -316,6 +316,10 @@ Welcome to the **Microsphere Java Framework** wiki! This documentation is auto-g
 - 📦 [MetadataResourceConfigurationPropertyLoader](io-microsphere-metadata-MetadataResourceConfigurationPropertyLoader) - Class - Since 1.0.0
 - 📦 [ReflectiveConfigurationPropertyGenerator](io-microsphere-metadata-ReflectiveConfigurationPropertyGenerator) - Class - Since 1.0.0
 
+**`io.microsphere.misc`**
+
+- 📦 [UnsafeUtils](io-microsphere-misc-UnsafeUtils) - Class - Since 1.0.0
+
 **`io.microsphere.net`**
 
 - 📦 [CompositeSubProtocolURLConnectionFactory](io-microsphere-net-CompositeSubProtocolURLConnectionFactory) - Class - Since 1.0.0

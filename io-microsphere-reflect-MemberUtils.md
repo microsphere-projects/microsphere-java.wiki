@@ -267,6 +267,7 @@ import io.microsphere.reflect.MemberUtils;
 | `isPublic` | Checks whether the specified `Member` is declared as `public`. |
 | `isNonPrivate` | check the specified `Member member` is non-private or not ? |
 | `asMember` | Attempts to cast the provided object to an instance of `Member`. |
+| `isInvalidDeclaringClass` | Checks whether the specified declaring class is invalid, which means it is either `null` or a primitive type. |
 
 ### Method Details
 
@@ -506,6 +507,14 @@ String notAMember = "This is not a Member";
 Member member3 = MemberUtils.asMember(notAMember);
 System.out.println(member3 == null); // true
 `</pre>
+
+#### `isInvalidDeclaringClass`
+
+```java
+public static boolean isInvalidDeclaringClass(@Nullable Class<?> declaredClass)
+```
+
+Checks whether the specified declaring class is invalid, which means it is either `null` or a primitive type.
 
 ---
 

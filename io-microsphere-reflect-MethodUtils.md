@@ -77,17 +77,6 @@ Method method = MethodUtils.findMethod(String.class, "substring", int.class, int
 // method will be null
 ```
 
-#### `clearBannedMethods`
-
-```java
-// Clear all banned methods
-MethodUtils.clearBannedMethods();
-
-// After this call, findMethod will return previously banned methods
-Method method = MethodUtils.findMethod(String.class, "substring", int.class, int.class);
-// method may now be non-null if it was previously banned
-```
-
 #### `getDeclaredMethods`
 
 ```java
@@ -255,35 +244,18 @@ String result = MethodUtils.invokeMethod(myInstance, "greet", "World");
 System.out.println(result);  // Output: Hello, World
 ```
 
-#### `invokeStaticMethod`
+#### `invokeMethod`
 
 ```java
-public class ExampleClass {
-    public static int add(int a, int b) {
-        return a + b;
+class User {
+    private String secret() {
+        return "hidden";
     }
 }
 
-// Invoke the static method "add"
-Integer result = MethodUtils.invokeStaticMethod(ExampleClass.class, "add", 2, 3);
-System.out.println(result);  // Output: 5
-```
-
-#### `invokeStaticMethod`
-
-```java
-public class ExampleClass {
-    public static int multiply(int a, int b) {
-        return a * b;
-    }
-}
-
-// Retrieve the method using reflection
-Method method = ExampleClass.class.getMethod("multiply", int.class, int.class);
-
-// Invoke the static method
-Integer result = MethodUtils.invokeStaticMethod(method, 5, 3);
-System.out.println(result);  // Output: 15
+User user = new User();
+String value = MethodUtils.invokeMethod(true, user, "secret");
+System.out.println(value); // Output: hidden
 ```
 
 #### `invokeMethod`
@@ -306,24 +278,42 @@ System.out.println(result);  // Output: Hello, World
 #### `invokeMethod`
 
 ```java
-public class ExampleClass {
-    public String greet(String name) {
-        return "Hello, " + name;
+class BaseService {
+    protected String ping(String name) {
+        return "pong " + name;
     }
+}
 
+BaseService service = new BaseService();
+String result = MethodUtils.invokeMethod(service, true, BaseService.class, "ping", "Microsphere");
+System.out.println(result); // Output: pong Microsphere
+```
+
+#### `invokeStaticMethod`
+
+```java
+public class ExampleClass {
     public static int add(int a, int b) {
         return a + b;
     }
 }
 
-// Instance method example
-ExampleClass instance = new ExampleClass();
-String result = MethodUtils.invokeMethod(instance, ExampleClass.class.getMethod("greet", String.class), "World");
-System.out.println(result); // Output: Hello, World
+// Invoke the static method "add"
+Integer result = MethodUtils.invokeStaticMethod(ExampleClass.class, "add", 2, 3);
+System.out.println(result);  // Output: 5
+```
 
-// Static method example
-Integer sum = MethodUtils.invokeMethod(null, ExampleClass.class.getMethod("add", int.class, int.class), 2, 3);
-System.out.println(sum); // Output: 5
+#### `invokeStaticMethod`
+
+```java
+class SecretMath {
+    private static int sum(int a, int b) {
+        return a + b;
+    }
+}
+
+Integer value = MethodUtils.invokeStaticMethod(true, SecretMath.class, "sum", 1, 2);
+System.out.println(value); // Output: 3
 ```
 
 ## Usage
@@ -356,7 +346,6 @@ import io.microsphere.reflect.MethodUtils;
 |--------|-------------|
 | `initBannedMethods` | The prefix of the "GETTER" method name : "get" |
 | `banMethod` | Bans method to the cache based on the provided class, method name, and parameter types. |
-| `clearBannedMethods` | Clears the cache of banned methods. |
 | `getDeclaredMethods` | Creates a `Predicate` that excludes methods declared by the specified class. |
 | `getMethods` | Get all public `Method methods` of the target class, excluding the inherited methods. |
 | `getAllDeclaredMethods` | Get all declared `Method methods` of the target class, including the inherited methods. |
@@ -370,10 +359,11 @@ import io.microsphere.reflect.MethodUtils;
 | `findMethod` | Find the `Method` by the specified type (including inherited types), method name, and parameter types. |
 | `findDeclaredMethod` | Finds a declared method in the specified class, including its superclasses and interfaces. |
 | `invokeMethod` | Invokes a method with the specified name on the given object, using the provided arguments. |
-| `invokeStaticMethod` | Invokes a static method of the specified target class with the given method name and arguments. |
-| `invokeStaticMethod` | Invokes the specified static method represented by the given `Method` object. |
+| `invokeMethod` | Invokes a method with the specified name on the given object, optionally forcing accessibility. |
 | `invokeMethod` | Invokes a method with the specified name on the given class type, using the provided arguments. |
-| `invokeMethod` | Invokes the underlying method represented by this `Method` |
+| `invokeMethod` | Invokes a method by name on the specified type, optionally forcing accessibility. |
+| `invokeStaticMethod` | Invokes a static method of the specified target class with the given method name and arguments. |
+| `invokeStaticMethod` | Invokes a static method of the specified class by name, with optional forced accessibility. |
 
 ### Method Details
 
@@ -406,16 +396,11 @@ method = MethodUtils.findMethod(String.class, "substring"); // returns null
 method = MethodUtils.findMethod(String.class, "substring", int.class); // returns non-null
 `</pre>
 /
-public static final String BANNED_METHODS_PROPERTY_NAME = MICROSPHERE_PROPERTY_NAME_PREFIX + "reflect.banned-methods";
-
-/**
-The public methods of `Object`
-/
 
 #### `banMethod`
 
 ```java
-public static Method banMethod(Class<?> declaredClass, String methodName, Class<?>... parameterTypes)
+public static Method banMethod(@Nonnull Class<?> declaredClass, @Nonnull String methodName, @Nonnull Class<?>... parameterTypes)
 ```
 
 Bans method to the cache based on the provided class, method name, and parameter types.
@@ -436,32 +421,10 @@ Method method = MethodUtils.findMethod(String.class, "substring", int.class, int
 // method will be null
 `</pre>
 
-#### `clearBannedMethods`
-
-```java
-public static void clearBannedMethods()
-```
-
-Clears the cache of banned methods.
-
-
-
-This method removes all entries from the `#bannedMethodsCache`, effectively
-allowing all previously banned methods to be discoverable again by `#findMethod(Class, String, Class[])`.
-
-### Example Usage
-<pre>`// Clear all banned methods
-MethodUtils.clearBannedMethods();
-
-// After this call, findMethod will return previously banned methods
-Method method = MethodUtils.findMethod(String.class, "substring", int.class, int.class);
-// method may now be non-null if it was previously banned
-`</pre>
-
 #### `getDeclaredMethods`
 
 ```java
-public static List<Method> getDeclaredMethods(Class<?> targetClass)
+public static List<Method> getDeclaredMethods(@Nullable Class<?> targetClass)
 ```
 
 Creates a `Predicate` that excludes methods declared by the specified class.
@@ -480,7 +443,7 @@ List filteredMethods = MethodUtils.findMethods(MyClass.class,
 #### `getMethods`
 
 ```java
-public static List<Method> getMethods(Class<?> targetClass)
+public static List<Method> getMethods(@Nullable Class<?> targetClass)
 ```
 
 Get all public `Method methods` of the target class, excluding the inherited methods.
@@ -498,7 +461,7 @@ List publicMethods = MethodUtils.getMethods(MyClass.class);
 #### `getAllDeclaredMethods`
 
 ```java
-public static List<Method> getAllDeclaredMethods(Class<?> targetClass)
+public static List<Method> getAllDeclaredMethods(@Nullable Class<?> targetClass)
 ```
 
 Get all declared `Method methods` of the target class, including the inherited methods.
@@ -516,7 +479,7 @@ List allDeclaredMethods = MethodUtils.getAllDeclaredMethods(MyClass.class);
 #### `getAllMethods`
 
 ```java
-public static List<Method> getAllMethods(Class<?> targetClass)
+public static List<Method> getAllMethods(@Nullable Class<?> targetClass)
 ```
 
 Get all public `Method methods` of the target class, including the inherited methods.
@@ -539,7 +502,7 @@ consider using `#getMethods(Class)` instead.
 #### `findDeclaredMethods`
 
 ```java
-public static List<Method> findDeclaredMethods(Class<?> targetClass, Predicate<? super Method>... methodsToFilter)
+public static List<Method> findDeclaredMethods(@Nullable Class<?> targetClass, @Nullable Predicate<? super Method>... methodsToFilter)
 ```
 
 Find all declared `Method methods` of the target class, excluding the inherited methods.
@@ -563,7 +526,7 @@ List nonPrivateMethods = MethodUtils.findDeclaredMethods(MyClass.class,
 #### `findMethods`
 
 ```java
-public static List<Method> findMethods(Class<?> targetClass, Predicate<? super Method>... methodsToFilter)
+public static List<Method> findMethods(@Nullable Class<?> targetClass, @Nullable Predicate<? super Method>... methodsToFilter)
 ```
 
 Find all public methods directly declared in the specified class, without including inherited methods.
@@ -588,7 +551,7 @@ List nonStaticPublicMethods = MethodUtils.findMethods(MyClass.class,
 #### `findAllDeclaredMethods`
 
 ```java
-public static List<Method> findAllDeclaredMethods(Class<?> targetClass, Predicate<? super Method>... methodsToFilter)
+public static List<Method> findAllDeclaredMethods(@Nullable Class<?> targetClass, @Nullable Predicate<? super Method>... methodsToFilter)
 ```
 
 Retrieves all declared methods directly defined in the specified class, excluding inherited methods.
@@ -613,7 +576,7 @@ List nonPrivateMethods = MethodUtils.findAllDeclaredMethods(MyClass.class,
 #### `findAllMethods`
 
 ```java
-public static List<Method> findAllMethods(Class<?> targetClass, Predicate<? super Method>... methodsToFilter)
+public static List<Method> findAllMethods(@Nullable Class<?> targetClass, @Nullable Predicate<? super Method>... methodsToFilter)
 ```
 
 Get all public `Method methods` of the target class, including the inherited methods.
@@ -638,8 +601,8 @@ List nonStaticPublicMethods = MethodUtils.findAllMethods(MyClass.class,
 #### `findMethods`
 
 ```java
-public static List<Method> findMethods(Class<?> targetClass, boolean includeInheritedTypes, boolean publicOnly,
-                                           Predicate<? super Method>... methodsToFilter)
+public static List<Method> findMethods(@Nullable Class<?> targetClass, boolean includeInheritedTypes, boolean publicOnly,
+                                           @Nullable Predicate<? super Method>... methodsToFilter)
 ```
 
 Find all `Method methods` of the target class by the specified criteria.
@@ -671,7 +634,7 @@ List filteredMethods = MethodUtils.findMethods(MyClass.class, true, false,
 #### `findMethod`
 
 ```java
-public static Method findMethod(Class targetClass, String methodName)
+public static Method findMethod(@Nullable Class targetClass, @Nullable String methodName)
 ```
 
 Find the `Method` by the specified type (including inherited types) and method name without the
@@ -695,7 +658,7 @@ if (method != null) {
 #### `findMethod`
 
 ```java
-public static Method findMethod(Class targetClass, String methodName, Class<?>... parameterTypes)
+public static Method findMethod(@Nullable Class targetClass, @Nullable String methodName, @Nullable Class<?>... parameterTypes)
 ```
 
 Find the `Method` by the specified type (including inherited types), method name, and parameter types.
@@ -726,7 +689,7 @@ if (method != null) {
 #### `findDeclaredMethod`
 
 ```java
-public static Method findDeclaredMethod(Class<?> targetClass, String methodName, Class<?>... parameterTypes)
+public static Method findDeclaredMethod(@Nullable Class<?> targetClass, @Nullable String methodName, @Nullable Class<?>... parameterTypes)
 ```
 
 Finds a declared method in the specified class, including its superclasses and interfaces.
@@ -749,7 +712,7 @@ Method method2 = MethodUtils.findDeclaredMethod(MyClass.class, "exampleMethod", 
 #### `invokeMethod`
 
 ```java
-public static <R> R invokeMethod(Object object, String methodName, Object... arguments)
+public static <R> R invokeMethod(@Nonnull Object object, @Nonnull String methodName, @Nonnull Object... arguments)
 ```
 
 Invokes a method with the specified name on the given object, using the provided arguments.
@@ -780,64 +743,35 @@ System.out.println(result);  // Output: Hello, World
 **Note:** This method internally uses reflection to find and invoke the matching method,
 which may throw exceptions if the method cannot be found or invoked properly.
 
-#### `invokeStaticMethod`
+#### `invokeMethod`
 
 ```java
-public static <R> R invokeStaticMethod(Class<?> targetClass, String methodName, Object... arguments)
+public static <R> R invokeMethod(boolean forceAccess, @Nonnull Object object, @Nonnull String methodName, @Nonnull Object... arguments)
 ```
 
-Invokes a static method of the specified target class with the given method name and arguments.
+Invokes a method with the specified name on the given object, optionally forcing accessibility.
 
 
 
-This utility method simplifies the process of invoking a static method using reflection by internally
-calling `#invokeMethod(Object, Class, String, Object...)` with a null instance to indicate that
-the method is static.
+When `forceAccess` is `true`, this method allows invocation of non-public methods by
+setting accessible flag before invoking.
 
 ### Example Usage
-<pre>`public class ExampleClass {
-    public static int add(int a, int b) {
-        return a + b;
+<pre>`class User {
+    private String secret() {
+        return "hidden";
     `
 }
 
-// Invoke the static method "add"
-Integer result = MethodUtils.invokeStaticMethod(ExampleClass.class, "add", 2, 3);
-System.out.println(result);  // Output: 5
-}</pre>
-
-#### `invokeStaticMethod`
-
-```java
-public static <R> R invokeStaticMethod(Method method, Object... arguments)
-```
-
-Invokes the specified static method represented by the given `Method` object.
-
-
-
-This method is specifically designed to invoke static methods. If the provided method is not static,
-it may result in an exception during invocation.
-
-### Example Usage
-<pre>`public class ExampleClass {
-    public static int multiply(int a, int b) {
-        return a * b;
-    `
-}
-
-// Retrieve the method using reflection
-Method method = ExampleClass.class.getMethod("multiply", int.class, int.class);
-
-// Invoke the static method
-Integer result = MethodUtils.invokeStaticMethod(method, 5, 3);
-System.out.println(result);  // Output: 15
+User user = new User();
+String value = MethodUtils.invokeMethod(true, user, "secret");
+System.out.println(value); // Output: hidden
 }</pre>
 
 #### `invokeMethod`
 
 ```java
-public static <R> R invokeMethod(Object instance, Class<?> type, String methodName, Object... arguments)
+public static <R> R invokeMethod(@Nonnull Object object, @Nonnull Class<?> type, @Nonnull String methodName, @Nonnull Object... arguments)
 ```
 
 Invokes a method with the specified name on the given class type, using the provided arguments.
@@ -870,68 +804,76 @@ which may throw exceptions if the method cannot be found or invoked properly.
 #### `invokeMethod`
 
 ```java
-public static <R> R invokeMethod(@Nullable Object instance, Method method, Object... arguments)
+public static <R> R invokeMethod(@Nonnull Object object, boolean forceAccess, @Nonnull Class<?> type, @Nonnull String methodName, @Nonnull Object... arguments)
 ```
 
-Invokes the underlying method represented by this `Method`
-object, on the specified object with the specified parameters.
-Individual parameters are automatically unwrapped to match
-primitive formal parameters, and both primitive and reference
-parameters are subject to method invocation conversions as
-necessary.
+Invokes a method by name on the specified type, optionally forcing accessibility.
 
 
 
-If the underlying method is static, then the specified `instance`
-argument is ignored. It may be null.
+This overload is useful when the invocation target is represented by a super type or interface,
+or when private/protected methods need to be accessed via reflection.
+
+### Example Usage
+<pre>`class BaseService {
+    protected String ping(String name) {
+        return "pong " + name;
+    `
+}
+
+BaseService service = new BaseService();
+String result = MethodUtils.invokeMethod(service, true, BaseService.class, "ping", "Microsphere");
+System.out.println(result); // Output: pong Microsphere
+}</pre>
+
+#### `invokeStaticMethod`
+
+```java
+public static <R> R invokeStaticMethod(@Nonnull Class<?> targetClass, @Nonnull String methodName, @Nonnull Object... arguments)
+```
+
+Invokes a static method of the specified target class with the given method name and arguments.
 
 
 
-If the number of formal parameters required by the underlying method is
-0, the supplied `args` array may be of length 0 or null.
-
-
-
-If the underlying method is an instance method, it is invoked
-using dynamic method lookup as documented in The Java Language
-Specification, section {@jls 15.12.4.4}; in particular,
-overriding based on the runtime type of the target object may occur.
-
-
-
-If the underlying method is static, the class that declared
-the method is initialized if it has not already been initialized.
-
-
-
-If the method completes normally, the value it returns is
-returned to the caller of invoke; if the value has a primitive
-type, it is first appropriately wrapped in an object. However,
-if the value has the type of an array of a primitive type, the
-elements of the array are *not* wrapped in objects; in
-other words, an array of primitive type is returned.  If the
-underlying method return type is void, the invocation returns
-null.
+This utility method simplifies the process of invoking a static method using reflection by internally
+calling `#invokeMethod(Object, Class, String, Object...)` with a null instance to indicate that
+the method is static.
 
 ### Example Usage
 <pre>`public class ExampleClass {
-    public String greet(String name) {
-        return "Hello, " + name;
-    `
-
     public static int add(int a, int b) {
         return a + b;
-    }
+    `
 }
 
-// Instance method example
-ExampleClass instance = new ExampleClass();
-String result = MethodUtils.invokeMethod(instance, ExampleClass.class.getMethod("greet", String.class), "World");
-System.out.println(result); // Output: Hello, World
+// Invoke the static method "add"
+Integer result = MethodUtils.invokeStaticMethod(ExampleClass.class, "add", 2, 3);
+System.out.println(result);  // Output: 5
+}</pre>
 
-// Static method example
-Integer sum = MethodUtils.invokeMethod(null, ExampleClass.class.getMethod("add", int.class, int.class), 2, 3);
-System.out.println(sum); // Output: 5
+#### `invokeStaticMethod`
+
+```java
+public static <R> R invokeStaticMethod(boolean forceAccess, @Nonnull Class<?> targetClass, @Nonnull String methodName, @Nonnull Object... arguments)
+```
+
+Invokes a static method of the specified class by name, with optional forced accessibility.
+
+
+
+When `forceAccess` is `true`, this method attempts to make the target method
+accessible before invocation, allowing reflective access to non-public static methods.
+
+### Example Usage
+<pre>`class SecretMath {
+    private static int sum(int a, int b) {
+        return a + b;
+    `
+}
+
+Integer value = MethodUtils.invokeStaticMethod(true, SecretMath.class, "sum", 1, 2);
+System.out.println(value); // Output: 3
 }</pre>
 
 ---

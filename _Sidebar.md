@@ -305,6 +305,7 @@
 - [UnmodifiableDeque](io-microsphere-collection-UnmodifiableDeque)
 - [UnmodifiableIterator](io-microsphere-collection-UnmodifiableIterator)
 - [UnmodifiableQueue](io-microsphere-collection-UnmodifiableQueue)
+- [UnsafeUtils](io-microsphere-misc-UnsafeUtils)
 - [Utils](io-microsphere-util-Utils)
 - [ValueHolder](io-microsphere-util-ValueHolder)
 - [Version](io-microsphere-util-Version)
