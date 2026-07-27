@@ -122,7 +122,7 @@ class Example {
     private static String SECRET = "Hidden";
 }
 
-String value = FieldUtils.getStaticFieldValue(Example.class, "SECRET", true);
+String value = FieldUtils.getStaticFieldValue(true, Example.class, "SECRET");
 System.out.println(value);  // Output: Hidden
 ```
 
@@ -146,7 +146,7 @@ class Example {
 }
 
 Field portField = FieldUtils.findField(Example.class, "PORT");
-Integer port = FieldUtils.getStaticFieldValue(portField, true);
+Integer port = FieldUtils.getStaticFieldValue(true, portField);
 System.out.println(port);  // Output: 8080
 ```
 
@@ -172,9 +172,9 @@ class Example {
     private static String MODE = "DEV";
 }
 
-String previous = FieldUtils.setStaticFieldValue(Example.class, "MODE", "PROD", true);
+String previous = FieldUtils.setStaticFieldValue(true, Example.class, "MODE", "PROD");
 System.out.println(previous); // Output: DEV
-System.out.println(FieldUtils.getStaticFieldValue(Example.class, "MODE", true)); // Output: PROD
+System.out.println(FieldUtils.getStaticFieldValue(true, Example.class, "MODE")); // Output: PROD
 ```
 
 #### `findAllFields`
@@ -249,7 +249,7 @@ class Example {
 }
 
 Example instance = new Example();
-String value = FieldUtils.getFieldValue(instance, "secret", true);
+String value = FieldUtils.getFieldValue(true, instance, "secret");
 System.out.println(value);  // Output: Hidden
 ```
 
@@ -283,7 +283,7 @@ class Example {
 }
 
 Example instance = new Example();
-String value = FieldUtils.getFieldValue(instance, "name", "Unknown", true);
+String value = FieldUtils.getFieldValue(true, instance, "name", "Unknown");
 System.out.println(value);  // Output: Unknown
 ```
 
@@ -293,7 +293,7 @@ class Example {
 }
 
 Example instance = new Example();
-String value = FieldUtils.getFieldValue(instance, "name", "Unknown", true);
+String value = FieldUtils.getFieldValue(true, instance, "name", "Unknown");
 System.out.println(value);  // Output: Microsphere
 ```
 
@@ -327,7 +327,7 @@ class Example {
 }
 
 Example instance = new Example();
-String value = FieldUtils.getFieldValue(instance, "secret", String.class, true);
+String value = FieldUtils.getFieldValue(true, instance, "secret", String.class);
 System.out.println(value);  // Output: typed
 ```
 
@@ -533,7 +533,7 @@ System.out.println("Field value: " + value);  // Output: Field value: Hello, Wor
 #### `getStaticFieldValue`
 
 ```java
-public static <T> T getStaticFieldValue(@Nonnull Class<?> klass, @Nonnull String fieldName, boolean forceAccess)
+public static <T> T getStaticFieldValue(boolean forceAccess, @Nonnull Class<?> klass, @Nonnull String fieldName)
 ```
 
 Retrieves the value of a static field from the specified class, optionally forcing accessibility.
@@ -548,7 +548,7 @@ before reading its value. This is useful for private or protected static fields.
     private static String SECRET = "Hidden";
 `
 
-String value = FieldUtils.getStaticFieldValue(Example.class, "SECRET", true);
+String value = FieldUtils.getStaticFieldValue(true, Example.class, "SECRET");
 System.out.println(value);  // Output: Hidden
 }</pre>
 
@@ -578,7 +578,7 @@ System.out.println("Field value: " + value);  // Output: Field value: Static Val
 #### `getStaticFieldValue`
 
 ```java
-public static <T> T getStaticFieldValue(@Nullable Field field, boolean forceAccess)
+public static <T> T getStaticFieldValue(boolean forceAccess, @Nullable Field field)
 ```
 
 Retrieves the value of a static field, optionally forcing accessibility.
@@ -594,7 +594,7 @@ reading the value. Passing `null` for `field` returns `null`.
 `
 
 Field portField = FieldUtils.findField(Example.class, "PORT");
-Integer port = FieldUtils.getStaticFieldValue(portField, true);
+Integer port = FieldUtils.getStaticFieldValue(true, portField);
 System.out.println(port);  // Output: 8080
 }</pre>
 
@@ -627,7 +627,7 @@ System.out.println("Updated field value: " + value);  // Output: Updated field v
 #### `setStaticFieldValue`
 
 ```java
-public static <V> V setStaticFieldValue(@Nonnull Class<?> klass, @Nonnull String fieldName, @Nullable V fieldValue, boolean forceAccess)
+public static <V> V setStaticFieldValue(boolean forceAccess, @Nonnull Class<?> klass, @Nonnull String fieldName, @Nullable V fieldValue)
 ```
 
 Sets the value of a static field in the specified class, optionally forcing accessibility.
@@ -642,9 +642,9 @@ before reading and updating it. The previous field value is returned.
     private static String MODE = "DEV";
 `
 
-String previous = FieldUtils.setStaticFieldValue(Example.class, "MODE", "PROD", true);
+String previous = FieldUtils.setStaticFieldValue(true, Example.class, "MODE", "PROD");
 System.out.println(previous); // Output: DEV
-System.out.println(FieldUtils.getStaticFieldValue(Example.class, "MODE", true)); // Output: PROD
+System.out.println(FieldUtils.getStaticFieldValue(true, Example.class, "MODE")); // Output: PROD
 }</pre>
 
 #### `findAllFields`
@@ -744,7 +744,7 @@ Retrieves the value of a field by name from the given object instance.
 
 
 
-This is a convenience overload of `#getFieldValue(Object, String, boolean)`
+This is a convenience overload of `#getFieldValue(boolean, Object, String)`
 with `forceAccess=false`. It will read public fields directly and may throw an
 access-related exception for non-public fields.
 
@@ -761,7 +761,7 @@ System.out.println(value); // May require forceAccess=true for private fields
 #### `getFieldValue`
 
 ```java
-public static <V> V getFieldValue(@Nonnull Object instance, @Nonnull String fieldName, boolean forceAccess)
+public static <V> V getFieldValue(boolean forceAccess, @Nonnull Object instance, @Nonnull String fieldName)
 ```
 
 Retrieves the value of a field by name from the given object instance, with optional forced accessibility.
@@ -777,7 +777,7 @@ before reading its value, which is useful for private or protected fields.
 `
 
 Example instance = new Example();
-String value = FieldUtils.getFieldValue(instance, "secret", true);
+String value = FieldUtils.getFieldValue(true, instance, "secret");
 System.out.println(value);  // Output: Hidden
 }</pre>
 
@@ -818,8 +818,7 @@ System.out.println(value);  // Output: Microsphere
 #### `getFieldValue`
 
 ```java
-public static <V> V getFieldValue(@Nonnull Object instance, @Nonnull String fieldName, @Nullable V defaultValue,
-                                      boolean forceAccess)
+public static <V> V getFieldValue(boolean forceAccess, @Nonnull Object instance, @Nonnull String fieldName, @Nullable V defaultValue)
 ```
 
 Retrieves the value of a field by name and returns a fallback when the resolved value is `null`,
@@ -836,7 +835,7 @@ that both reads the field and substitutes a default value when the actual field 
 `
 
 Example instance = new Example();
-String value = FieldUtils.getFieldValue(instance, "name", "Unknown", true);
+String value = FieldUtils.getFieldValue(true, instance, "name", "Unknown");
 System.out.println(value);  // Output: Unknown
 }</pre>
 
@@ -847,7 +846,7 @@ System.out.println(value);  // Output: Unknown
 `
 
 Example instance = new Example();
-String value = FieldUtils.getFieldValue(instance, "name", "Unknown", true);
+String value = FieldUtils.getFieldValue(true, instance, "name", "Unknown");
 System.out.println(value);  // Output: Microsphere
 }</pre>
 
@@ -861,7 +860,7 @@ Retrieves the value of a field by name and expected type from the given object i
 
 
 
-This is a convenience overload of `#getFieldValue(Object, String, Class, boolean)`
+This is a convenience overload of `#getFieldValue(boolean, Object, String, Class)`
 with `forceAccess=false`. Use this method when the target field is accessible and you
 want a type-safe lookup by field name and declared type.
 
@@ -889,8 +888,7 @@ System.out.println(value);  // Output: null (field type does not match)
 #### `getFieldValue`
 
 ```java
-public static <V> V getFieldValue(@Nonnull Object instance, @Nonnull String fieldName, @Nonnull Class<V> fieldType,
-                                      boolean forceAccess)
+public static <V> V getFieldValue(boolean forceAccess, @Nonnull Object instance, @Nonnull String fieldName, @Nonnull Class<V> fieldType)
 ```
 
 Retrieves the value of a field with the specified name and type from the given object instance,
@@ -907,7 +905,7 @@ before reading its value.
 `
 
 Example instance = new Example();
-String value = FieldUtils.getFieldValue(instance, "secret", String.class, true);
+String value = FieldUtils.getFieldValue(true, instance, "secret", String.class);
 System.out.println(value);  // Output: typed
 }</pre>
 
@@ -921,7 +919,7 @@ Retrieves the value of the specified `Field` from the given object instance.
 
 
 
-This is a convenience overload of `#getFieldValue(Object, Field, boolean)`
+This is a convenience overload of `#getFieldValue(boolean, Object, Field)`
 with `forceAccess=false`. Use this method when the field is already accessible,
 or when you are reading public members.
 
