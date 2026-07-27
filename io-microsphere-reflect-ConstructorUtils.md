@@ -113,13 +113,36 @@ if (constructor == null) {
 #### `newInstance`
 
 ```java
+Person person = newInstance(Person.class, "Mercy", 18);
+```
+
+#### `newInstance`
+
+```java
+User user = newInstance(false, User.class, "Alice");
+```
+
+```java
+Singleton singleton = newInstance(true, Singleton.class);
+```
+
+#### `newInstance`
+
+```java
 Constructor<MyClass> constructor = MyClass.class.getConstructor(String.class, int.class);
 MyClass instance = newInstance(constructor, "hello", 42);
 ```
 
+#### `newInstance`
+
 ```java
-Constructor<SingletonClass> privateConstructor = SingletonClass.class.getDeclaredConstructor();
-SingletonClass instance = newInstance(privateConstructor); // Accesses private constructor
+Constructor<MyClass> constructor = MyClass.class.getConstructor(String.class);
+MyClass instance = newInstance(false, constructor, "hello");
+```
+
+```java
+Constructor<SingletonClass> constructor = SingletonClass.class.getDeclaredConstructor();
+SingletonClass instance = newInstance(true, constructor);
 ```
 
 ## Usage
@@ -157,7 +180,10 @@ import io.microsphere.reflect.ConstructorUtils;
 | `getConstructor` | Retrieves the public constructor of the specified class that matches the given parameter types. |
 | `getDeclaredConstructor` | Retrieves the declared constructor (including private, protected, and package-private) |
 | `findConstructor` | Finds a constructor in the specified class that matches the given parameter types. |
+| `newInstance` | Creates a new instance of the specified class by inferring constructor parameter types |
+| `newInstance` | Creates a new instance of the specified class by locating a declared constructor |
 | `newInstance` | Creates a new instance by invoking the specified `Constructor` with the provided arguments. |
+| `newInstance` | Creates a new instance by invoking the specified `Constructor` with optional forced access. |
 
 ### Method Details
 
@@ -340,6 +366,51 @@ if (constructor == null) {
 #### `newInstance`
 
 ```java
+public static <T> T newInstance(Class<T> type, Object... args)
+```
+
+Creates a new instance of the specified class by inferring constructor parameter types
+from the runtime types of `args`.
+
+
+
+
+This method delegates to `#newInstance(boolean, Class, Object...)` with
+`forceAccess = false`, so normal Java access checks apply.
+
+
+### Example Usage
+<pre>`Person person = newInstance(Person.class, "Mercy", 18);
+`</pre>
+
+#### `newInstance`
+
+```java
+public static <T> T newInstance(boolean forceAccess, Class<T> type, Object... args)
+```
+
+Creates a new instance of the specified class by locating a declared constructor
+that matches the runtime argument types and invoking it.
+
+
+
+
+When `forceAccess` is `true`, this method attempts to make the resolved
+constructor accessible before invocation, which allows use of non-public constructors.
+
+
+### Example Usage
+#### Invoke Public Constructor
+<pre>`User user = newInstance(false, User.class, "Alice");
+`</pre>
+
+#### Invoke Private Constructor
+<pre>`Singleton singleton = newInstance(true, Singleton.class);
+`</pre>
+
+#### `newInstance`
+
+```java
 public static <T> T newInstance(Constructor<T> constructor, Object... args)
 ```
 
@@ -348,20 +419,40 @@ Creates a new instance by invoking the specified `Constructor` with the provided
 
 
 
-This method makes the constructor accessible (if it is not already) using
-`AccessibleObjectUtils#trySetAccessible(AccessibleObject)` and then invokes it using
-the utility method from `ExecutableUtils#execute(Executable, ThrowableSupplier)` to handle exceptions uniformly.
+This method uses normal Java access checks and delegates to
+`#newInstance(boolean, Constructor, Object...)` with `forceAccess = false`.
 
 
 ### Example Usage
-#### Basic Instantiation
 <pre>`Constructor constructor = MyClass.class.getConstructor(String.class, int.class);
 MyClass instance = newInstance(constructor, "hello", 42);
 `</pre>
 
-#### Using a Private Constructor
-<pre>`Constructor privateConstructor = SingletonClass.class.getDeclaredConstructor();
-SingletonClass instance = newInstance(privateConstructor); // Accesses private constructor
+#### `newInstance`
+
+```java
+public static <T> T newInstance(boolean forceAccess, Constructor<T> constructor, Object... args)
+```
+
+Creates a new instance by invoking the specified `Constructor` with optional forced access.
+
+
+
+
+When `forceAccess` is `true`, this method attempts to make the constructor accessible first,
+allowing invocation of non-public constructors. When `forceAccess` is `false`, normal Java
+access checks apply.
+
+
+### Example Usage
+#### Invoke a Public Constructor Without Forcing Access
+<pre>`Constructor constructor = MyClass.class.getConstructor(String.class);
+MyClass instance = newInstance(false, constructor, "hello");
+`</pre>
+
+#### Invoke a Private Constructor by Forcing Access
+<pre>`Constructor constructor = SingletonClass.class.getDeclaredConstructor();
+SingletonClass instance = newInstance(true, constructor);
 `</pre>
 
 ---
