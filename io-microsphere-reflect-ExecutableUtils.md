@@ -131,6 +131,7 @@ import io.microsphere.reflect.ExecutableUtils;
 | `execute` | Executes the given `Executable` object using the provided callback. |
 | `execute` | Executes the given `Executable` object using a `ThrowableSupplier`. |
 | `execute` | Executes the provided `Executable` using the given callback function. |
+| `matchParameterTypes` | Matches the parameter types of the given `Executable` with the provided arguments. |
 
 ### Method Details
 
@@ -241,6 +242,14 @@ If an exception occurs during execution:
     System.err.println("Execution failed: " + e.getMessage());
 }
 }</pre>
+
+#### `matchParameterTypes`
+
+```java
+public static boolean matchParameterTypes(@Nonnull Executable executable, @Nonnull Object... args)
+```
+
+Matches the parameter types of the given `Executable` with the provided arguments.
 
 ## See Also
 
