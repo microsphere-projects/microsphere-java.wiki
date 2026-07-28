@@ -14,7 +14,7 @@ JVM
 ### Declaration
 
 ```java
-public abstract class UnsafeUtils extends BaseUtils
+public abstract class UnsafeUtils implements Utils
 ```
 
 **Author:** Mercy
