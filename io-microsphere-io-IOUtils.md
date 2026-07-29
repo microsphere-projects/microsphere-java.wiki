@@ -235,6 +235,11 @@ System.setProperty(IOUtils.BUFFER_SIZE_PROPERTY_NAME, "4096");
 public static final String BUFFER_SIZE_PROPERTY_NAME = MICROSPHERE_PROPERTY_NAME_PREFIX + "io.buffer.size";
 
 /**
+The size in bytes of an unbounded type.
+/
+public static final int UNBOUND_BYTES_SIZE = -1;
+
+/**
 The size in bytes of `boolean` type.
 /
 public static final int BOOLEAN_BYTES_SIZE = 1;

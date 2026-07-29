@@ -1,8 +1,8 @@
 # Serializers
 
-**Type:** `Class` | **Module:** `microsphere-java-core` | **Package:** `io.microsphere.io` | **Since:** `1.0.0`
+**Type:** `Class` | **Module:** `microsphere-java-core` | **Package:** `io.microsphere.io.serializer` | **Since:** `1.0.0`
 
-> **Source:** [`microsphere-java-core/src/main/java/io/microsphere/io/Serializers.java`](https://github.com/microsphere-projects/microsphere-java/blob/main/microsphere-java-core/src/main/java/io/microsphere/io/Serializers.java)
+> **Source:** [`microsphere-java-core/src/main/java/io/microsphere/io/serializer/Serializers.java`](https://github.com/microsphere-projects/microsphere-java/blob/main/microsphere-java-core/src/main/java/io/microsphere/io/serializer/Serializers.java)
 
 ## Overview
 
@@ -88,7 +88,7 @@ Add the following dependency to your `pom.xml`:
 ### Import
 
 ```java
-import io.microsphere.io.Serializers;
+import io.microsphere.io.serializer.Serializers;
 ```
 
 ## API Reference

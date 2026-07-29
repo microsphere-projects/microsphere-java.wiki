@@ -1,8 +1,8 @@
 # DefaultSerializer
 
-**Type:** `Class` | **Module:** `microsphere-java-core` | **Package:** `io.microsphere.io` | **Since:** `1.0.0`
+**Type:** `Class` | **Module:** `microsphere-java-core` | **Package:** `io.microsphere.io.serializer` | **Since:** `1.0.0`
 
-> **Source:** [`microsphere-java-core/src/main/java/io/microsphere/io/DefaultSerializer.java`](https://github.com/microsphere-projects/microsphere-java/blob/main/microsphere-java-core/src/main/java/io/microsphere/io/DefaultSerializer.java)
+> **Source:** [`microsphere-java-core/src/main/java/io/microsphere/io/serializer/DefaultSerializer.java`](https://github.com/microsphere-projects/microsphere-java/blob/main/microsphere-java-core/src/main/java/io/microsphere/io/serializer/DefaultSerializer.java)
 
 ## Overview
 
@@ -79,7 +79,7 @@ Add the following dependency to your `pom.xml`:
 ### Import
 
 ```java
-import io.microsphere.io.DefaultSerializer;
+import io.microsphere.io.serializer.DefaultSerializer;
 ```
 
 ## API Reference
@@ -89,6 +89,7 @@ import io.microsphere.io.DefaultSerializer;
 | Method | Description |
 |--------|-------------|
 | `serialize` |  |
+| `getTargetType` |  |
 
 ---
 

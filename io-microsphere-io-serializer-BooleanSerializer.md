@@ -1,28 +1,17 @@
-# Deserializer
+# BooleanSerializer
 
-**Type:** `Interface` | **Module:** `microsphere-java-core` | **Package:** `io.microsphere.io` | **Since:** `1.0.0`
+**Type:** `Class` | **Module:** `microsphere-java-core` | **Package:** `io.microsphere.io.serializer` | **Since:** `1.0.0`
 
-> **Source:** [`microsphere-java-core/src/main/java/io/microsphere/io/Deserializer.java`](https://github.com/microsphere-projects/microsphere-java/blob/main/microsphere-java-core/src/main/java/io/microsphere/io/Deserializer.java)
+> **Source:** [`microsphere-java-core/src/main/java/io/microsphere/io/serializer/BooleanSerializer.java`](https://github.com/microsphere-projects/microsphere-java/blob/main/microsphere-java-core/src/main/java/io/microsphere/io/serializer/BooleanSerializer.java)
 
 ## Overview
 
-A functional interface for deserializing byte arrays into objects of type `T`.
-
-
-
-Implementations of this interface must be thread-safe.
-
-
-### Example Usage
-<pre>`Deserializer deserializer = bytes -> new String(bytes, StandardCharsets.UTF_8);
-String data = deserializer.deserialize("Hello, World!".getBytes(StandardCharsets.UTF_8));
-System.out.println(data); // Output: Hello, World!
-`</pre>
+Java `boolean` or `Boolean` type `Serializer` and `Deserializer` Class
 
 ### Declaration
 
 ```java
-public interface Deserializer<T>
+public final class BooleanSerializer extends AbstractSerializer<Boolean>
 ```
 
 **Author:** Mercy
@@ -44,14 +33,6 @@ This component is tested and compatible with the following Java versions:
 | Java 21 | ✅ Compatible |
 | Java 25 | ✅ Compatible |
 
-## Examples
-
-```java
-Deserializer<String> deserializer = bytes -> new String(bytes, StandardCharsets.UTF_8);
-String data = deserializer.deserialize("Hello, World!".getBytes(StandardCharsets.UTF_8));
-System.out.println(data); // Output: Hello, World!
-```
-
 ## Usage
 
 ### Maven Dependency
@@ -71,12 +52,12 @@ Add the following dependency to your `pom.xml`:
 ### Import
 
 ```java
-import io.microsphere.io.Deserializer;
+import io.microsphere.io.serializer.BooleanSerializer;
 ```
 
 ## See Also
 
-- `Serializer`
+- `AbstractSerializer`
 
 ---
 

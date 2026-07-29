@@ -207,21 +207,13 @@ Welcome to the **Microsphere Java Framework** wiki! This documentation is auto-g
 
 **`io.microsphere.io`**
 
-- 📦 [DefaultDeserializer](io-microsphere-io-DefaultDeserializer) - Class - Since 1.0.0
-- 📦 [DefaultSerializer](io-microsphere-io-DefaultSerializer) - Class - Since 1.0.0
-- 🔌 [Deserializer](io-microsphere-io-Deserializer) - Interface - Since 1.0.0
-- 📦 [Deserializers](io-microsphere-io-Deserializers) - Class - Since 1.0.0
 - 📦 [FastByteArrayInputStream](io-microsphere-io-FastByteArrayInputStream) - Class - Since 1.0.0
 - 📦 [FastByteArrayOutputStream](io-microsphere-io-FastByteArrayOutputStream) - Class - Since 1.0.0
 - 📦 [FileUtils](io-microsphere-io-FileUtils) - Class - Since 1.0.0
 - 🔌 [FileWatchService](io-microsphere-io-FileWatchService) - Interface - Since 1.0.0
 - 📦 [IOUtils](io-microsphere-io-IOUtils) - Class - Since 1.0.0
-- 🔌 [Serializer](io-microsphere-io-Serializer) - Interface - Since 1.0.0
-- 📦 [Serializers](io-microsphere-io-Serializers) - Class - Since 1.0.0
 - 📦 [StandardFileWatchService](io-microsphere-io-StandardFileWatchService) - Class - Since 1.0.0
 - 📦 [StringBuilderWriter](io-microsphere-io-StringBuilderWriter) - Class
-- 📦 [StringDeserializer](io-microsphere-io-StringDeserializer) - Class - Since 1.0.0
-- 📦 [StringSerializer](io-microsphere-io-StringSerializer) - Class - Since 1.0.0
 
 **`io.microsphere.io.event`**
 
@@ -243,6 +235,25 @@ Welcome to the **Microsphere Java Framework** wiki! This documentation is auto-g
 - 📦 [SimpleClassScanner](io-microsphere-io-scanner-SimpleClassScanner) - Class - Since 1.0.0
 - 📦 [SimpleFileScanner](io-microsphere-io-scanner-SimpleFileScanner) - Class - Since 1.0.0
 - 📦 [SimpleJarEntryScanner](io-microsphere-io-scanner-SimpleJarEntryScanner) - Class - Since 1.0.0
+
+**`io.microsphere.io.serializer`**
+
+- 📦 [AbstractSerializer](io-microsphere-io-serializer-AbstractSerializer) - Class - Since 1.0.0
+- 📦 [BooleanSerializer](io-microsphere-io-serializer-BooleanSerializer) - Class - Since 1.0.0
+- 📦 [ByteArraySerializer](io-microsphere-io-serializer-ByteArraySerializer) - Class - Since 1.0.0
+- 📦 [DefaultDeserializer](io-microsphere-io-serializer-DefaultDeserializer) - Class - Since 1.0.0
+- 📦 [DefaultSerializer](io-microsphere-io-serializer-DefaultSerializer) - Class - Since 1.0.0
+- 🔌 [Deserializer](io-microsphere-io-serializer-Deserializer) - Interface - Since 1.0.0
+- 📦 [Deserializers](io-microsphere-io-serializer-Deserializers) - Class - Since 1.0.0
+- 📦 [DoubleSerializer](io-microsphere-io-serializer-DoubleSerializer) - Class - Since 1.0.0
+- 📦 [EnumSerializer](io-microsphere-io-serializer-EnumSerializer) - Class - Since 1.0.0
+- 📦 [IntegerSerializer](io-microsphere-io-serializer-IntegerSerializer) - Class - Since 1.0.0
+- 📦 [LongSerializer](io-microsphere-io-serializer-LongSerializer) - Class - Since 1.0.0
+- 🔌 [Serializer](io-microsphere-io-serializer-Serializer) - Interface - Since 1.0.0
+- 📦 [Serializers](io-microsphere-io-serializer-Serializers) - Class - Since 1.0.0
+- 📦 [ShortSerializer](io-microsphere-io-serializer-ShortSerializer) - Class - Since 1.0.0
+- 📦 [StringDeserializer](io-microsphere-io-serializer-StringDeserializer) - Class - Since 1.0.0
+- 📦 [StringSerializer](io-microsphere-io-serializer-StringSerializer) - Class - Since 1.0.0
 
 **`io.microsphere.json`**
 
