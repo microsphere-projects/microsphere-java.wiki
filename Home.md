@@ -240,12 +240,14 @@ Welcome to the **Microsphere Java Framework** wiki! This documentation is auto-g
 
 - 📦 [AbstractSerializer](io-microsphere-io-serializer-AbstractSerializer) - Class - Since 1.0.0
 - 📦 [BooleanSerializer](io-microsphere-io-serializer-BooleanSerializer) - Class - Since 1.0.0
+- 📦 [CharacterSerializer](io-microsphere-io-serializer-CharacterSerializer) - Class - Since 1.0.0
 - 📦 [DefaultDeserializer](io-microsphere-io-serializer-DefaultDeserializer) - Class - Since 1.0.0
 - 📦 [DefaultSerializer](io-microsphere-io-serializer-DefaultSerializer) - Class - Since 1.0.0
 - 🔌 [Deserializer](io-microsphere-io-serializer-Deserializer) - Interface - Since 1.0.0
 - 📦 [Deserializers](io-microsphere-io-serializer-Deserializers) - Class - Since 1.0.0
 - 📦 [DoubleSerializer](io-microsphere-io-serializer-DoubleSerializer) - Class - Since 1.0.0
 - 📦 [EnumSerializer](io-microsphere-io-serializer-EnumSerializer) - Class - Since 1.0.0
+- 📦 [FloatSerializer](io-microsphere-io-serializer-FloatSerializer) - Class - Since 1.0.0
 - 📦 [IntegerSerializer](io-microsphere-io-serializer-IntegerSerializer) - Class - Since 1.0.0
 - 📦 [LongSerializer](io-microsphere-io-serializer-LongSerializer) - Class - Since 1.0.0
 - 🔌 [Serializer](io-microsphere-io-serializer-Serializer) - Interface - Since 1.0.0
