@@ -45,7 +45,6 @@
 - [BeanProperty](io-microsphere-beans-BeanProperty)
 - [BeanUtils](io-microsphere-beans-BeanUtils)
 - [BooleanSerializer](io-microsphere-io-serializer-BooleanSerializer)
-- [ByteArraySerializer](io-microsphere-io-serializer-ByteArraySerializer)
 - [ByteArrayToObjectConverter](io-microsphere-convert-ByteArrayToObjectConverter)
 - [CharSequenceComparator](io-microsphere-util-CharSequenceComparator)
 - [CharSequenceUtils](io-microsphere-util-CharSequenceUtils)

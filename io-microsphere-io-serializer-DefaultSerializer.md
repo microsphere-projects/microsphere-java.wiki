@@ -89,7 +89,6 @@ import io.microsphere.io.serializer.DefaultSerializer;
 | Method | Description |
 |--------|-------------|
 | `serialize` |  |
-| `getTargetType` |  |
 
 ---
 
