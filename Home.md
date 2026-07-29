@@ -240,6 +240,7 @@ Welcome to the **Microsphere Java Framework** wiki! This documentation is auto-g
 
 - 📦 [AbstractSerializer](io-microsphere-io-serializer-AbstractSerializer) - Class - Since 1.0.0
 - 📦 [BooleanSerializer](io-microsphere-io-serializer-BooleanSerializer) - Class - Since 1.0.0
+- 📦 [ByteSerializer](io-microsphere-io-serializer-ByteSerializer) - Class - Since 1.0.0
 - 📦 [CharacterSerializer](io-microsphere-io-serializer-CharacterSerializer) - Class - Since 1.0.0
 - 📦 [DefaultDeserializer](io-microsphere-io-serializer-DefaultDeserializer) - Class - Since 1.0.0
 - 📦 [DefaultSerializer](io-microsphere-io-serializer-DefaultSerializer) - Class - Since 1.0.0
