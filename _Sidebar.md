@@ -257,6 +257,7 @@
 - [SingletonDeque](io-microsphere-collection-SingletonDeque)
 - [SingletonEnumeration](io-microsphere-collection-SingletonEnumeration)
 - [SingletonIterator](io-microsphere-collection-SingletonIterator)
+- [SizeUtils](io-microsphere-util-SizeUtils)
 - [StackTraceUtils](io-microsphere-util-StackTraceUtils)
 - [StandardFileWatchService](io-microsphere-io-StandardFileWatchService)
 - [StandardURLStreamHandlerFactory](io-microsphere-net-StandardURLStreamHandlerFactory)

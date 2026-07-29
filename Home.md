@@ -427,6 +427,7 @@ Welcome to the **Microsphere Java Framework** wiki! This documentation is auto-g
 - 📦 [ServiceLoaderUtils](io-microsphere-util-ServiceLoaderUtils) - Class - Since 1.0.0
 - 📦 [ShutdownHookCallbacksThread](io-microsphere-util-ShutdownHookCallbacksThread) - Class - Since 1.0.0
 - 📦 [ShutdownHookUtils](io-microsphere-util-ShutdownHookUtils) - Class - Since 1.0.0
+- 📦 [SizeUtils](io-microsphere-util-SizeUtils) - Class - Since 1.0.0
 - 📦 [StackTraceUtils](io-microsphere-util-StackTraceUtils) - Class - Since 1.0.0
 - 📦 [StopWatch](io-microsphere-util-StopWatch) - Class - Since 1.0.0
 - 📦 [StringUtils](io-microsphere-util-StringUtils) - Class - Since 1.0.0

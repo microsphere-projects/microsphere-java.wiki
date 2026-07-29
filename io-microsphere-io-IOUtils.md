@@ -235,51 +235,6 @@ System.setProperty(IOUtils.BUFFER_SIZE_PROPERTY_NAME, "4096");
 public static final String BUFFER_SIZE_PROPERTY_NAME = MICROSPHERE_PROPERTY_NAME_PREFIX + "io.buffer.size";
 
 /**
-The size in bytes of an unbounded type.
-/
-public static final int UNBOUND_BYTES_SIZE = -1;
-
-/**
-The size in bytes of `boolean` type.
-/
-public static final int BOOLEAN_BYTES_SIZE = 1;
-
-/**
-The size in bytes of `byte` type.
-/
-public static final int BYTE_BYTES_SIZE = 1;
-
-/**
-The size in bytes of `short` type.
-/
-public static final int SHORT_BYTES_SIZE = 2;
-
-/**
-The size in bytes of `char` type.
-/
-public static final int CHAR_BYTES_SIZE = 2;
-
-/**
-The size in bytes of `int` type.
-/
-public static final int INTEGER_BYTES_SIZE = 4;
-
-/**
-The size in bytes of `float` type.
-/
-public static final int FLOAT_BYTES_SIZE = 4;
-
-/**
-The size in bytes of `long` type.
-/
-public static final int LONG_BYTES_SIZE = 8;
-
-/**
-The size in bytes of `double` type.
-/
-public static final int DOUBLE_BYTES_SIZE = 8;
-
-/**
 The buffer size for I/O
 /
 
