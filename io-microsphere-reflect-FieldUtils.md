@@ -912,7 +912,7 @@ System.out.println(value);  // Output: typed
 #### `getFieldValue`
 
 ```java
-public static <V> V getFieldValue(@Nullable Object instance, @Nonnull Field field)
+public static <V> V getFieldValue(@Nullable Object instance, @Nullable Field field)
 ```
 
 Retrieves the value of the specified `Field` from the given object instance.
