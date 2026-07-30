@@ -156,7 +156,6 @@
 - [JSONUtils](io-microsphere-json-JSONUtils)
 - [JarEntryFilter](io-microsphere-filter-JarEntryFilter)
 - [JarUtils](io-microsphere-util-jar-JarUtils)
-- [JavaLangAccessUtils](io-microsphere-internal-access-JavaLangAccessUtils)
 - [JavaType](io-microsphere-reflect-JavaType)
 - [JmxUtils](io-microsphere-management-JmxUtils)
 - [ListUtils](io-microsphere-collection-ListUtils)

@@ -208,10 +208,6 @@ Welcome to the **Microsphere Java Framework** wiki! This documentation is auto-g
 - 📦 [PackageNameClassNameFilter](io-microsphere-filter-PackageNameClassNameFilter) - Class - Since 1.0.0
 - 📦 [TrueClassFilter](io-microsphere-filter-TrueClassFilter) - Class - Since 1.0.0
 
-**`io.microsphere.internal.access`**
-
-- 📦 [JavaLangAccessUtils](io-microsphere-internal-access-JavaLangAccessUtils) - Class - Since 1.0.0
-
 **`io.microsphere.internal.reflect`**
 
 - 📦 [ConstantPoolUtils](io-microsphere-internal-reflect-ConstantPoolUtils) - Class - Since 1.0.0
