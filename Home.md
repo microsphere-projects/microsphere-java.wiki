@@ -20,6 +20,14 @@ Welcome to the **Microsphere Java Framework** wiki! This documentation is auto-g
 - 📦 [FilerProcessor](io-microsphere-annotation-processor-FilerProcessor) - Class - Since 1.0.0
 - 📦 [ResourceProcessor](io-microsphere-annotation-processor-ResourceProcessor) - Class - Since 1.0.0
 
+### microsphere-annotation-test
+
+**`io.microsphere.test.annotation.processing`**
+
+- 📦 [AbstractAnnotationProcessingTest](io-microsphere-test-annotation-processing-AbstractAnnotationProcessingTest) - Class - Since 1.0.0
+- 📦 [AnnotationProcessingTestProcessor](io-microsphere-test-annotation-processing-AnnotationProcessingTestProcessor) - Class - Since 1.0.0
+- 📦 [CompilerInvocationInterceptor](io-microsphere-test-annotation-processing-CompilerInvocationInterceptor) - Class - Since 1.0.0
+
 ### microsphere-java-annotations
 
 **`io.microsphere.annotation`**
@@ -457,12 +465,6 @@ Welcome to the **Microsphere Java Framework** wiki! This documentation is auto-g
 **`io.microsphere.test.annotation`**
 
 - 🏷️ [TestAnnotation](io-microsphere-test-annotation-TestAnnotation) - Annotation - Since 1.0.0
-
-**`io.microsphere.test.annotation.processing`**
-
-- 📦 [AbstractAnnotationProcessingTest](io-microsphere-test-annotation-processing-AbstractAnnotationProcessingTest) - Class - Since 1.0.0
-- 📦 [AnnotationProcessingTestProcessor](io-microsphere-test-annotation-processing-AnnotationProcessingTestProcessor) - Class - Since 1.0.0
-- 📦 [CompilerInvocationInterceptor](io-microsphere-test-annotation-processing-CompilerInvocationInterceptor) - Class - Since 1.0.0
 
 **`io.microsphere.test.model`**
 

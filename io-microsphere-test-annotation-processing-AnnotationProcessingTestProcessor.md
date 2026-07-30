@@ -1,8 +1,8 @@
 # AnnotationProcessingTestProcessor
 
-**Type:** `Class` | **Module:** `microsphere-java-test` | **Package:** `io.microsphere.test.annotation.processing` | **Since:** `1.0.0`
+**Type:** `Class` | **Module:** `microsphere-annotation-test` | **Package:** `io.microsphere.test.annotation.processing` | **Since:** `1.0.0`
 
-> **Source:** [`microsphere-java-test/src/main/java/io/microsphere/test/annotation/processing/AnnotationProcessingTestProcessor.java`](https://github.com/microsphere-projects/microsphere-java/blob/main/microsphere-java-test/src/main/java/io/microsphere/test/annotation/processing/AnnotationProcessingTestProcessor.java)
+> **Source:** [`microsphere-annotation-test/src/main/java/io/microsphere/test/annotation/processing/AnnotationProcessingTestProcessor.java`](https://github.com/microsphere-projects/microsphere-java/blob/main/microsphere-annotation-test/src/main/java/io/microsphere/test/annotation/processing/AnnotationProcessingTestProcessor.java)
 
 ## Overview
 
@@ -42,7 +42,7 @@ Add the following dependency to your `pom.xml`:
 ```xml
 <dependency>
     <groupId>io.github.microsphere-projects</groupId>
-    <artifactId>microsphere-java-test</artifactId>
+    <artifactId>microsphere-annotation-test</artifactId>
     <version>${microsphere-java.version}</version>
 </dependency>
 ```

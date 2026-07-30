@@ -7,6 +7,12 @@
 - [FilerProcessor](io-microsphere-annotation-processor-FilerProcessor)
 - [ResourceProcessor](io-microsphere-annotation-processor-ResourceProcessor)
 
+**annotation-test**
+
+- [AbstractAnnotationProcessingTest](io-microsphere-test-annotation-processing-AbstractAnnotationProcessingTest)
+- [AnnotationProcessingTestProcessor](io-microsphere-test-annotation-processing-AnnotationProcessingTestProcessor)
+- [CompilerInvocationInterceptor](io-microsphere-test-annotation-processing-CompilerInvocationInterceptor)
+
 **java-annotations**
 
 - [ConfigurationProperty](io-microsphere-annotation-ConfigurationProperty)
@@ -329,13 +335,10 @@
 
 **java-test**
 
-- [AbstractAnnotationProcessingTest](io-microsphere-test-annotation-processing-AbstractAnnotationProcessingTest)
 - [Ancestor](io-microsphere-test-model-Ancestor)
-- [AnnotationProcessingTestProcessor](io-microsphere-test-annotation-processing-AnnotationProcessingTestProcessor)
 - [ArrayTypeModel](io-microsphere-test-model-ArrayTypeModel)
 - [CollectionTypeModel](io-microsphere-test-model-CollectionTypeModel)
 - [Color](io-microsphere-test-model-Color)
-- [CompilerInvocationInterceptor](io-microsphere-test-annotation-processing-CompilerInvocationInterceptor)
 - [ConfigurationPropertyModel](io-microsphere-test-model-ConfigurationPropertyModel)
 - [DefaultTestService](io-microsphere-test-service-DefaultTestService)
 - [GenericTestService](io-microsphere-test-service-GenericTestService)
