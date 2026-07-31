@@ -131,6 +131,50 @@ boolean result3 = ClassUtils.isTopLevelClass(OuterClass.StaticNestedClass.class)
 boolean result4 = ClassUtils.isTopLevelClass(null);                    // returns false
 ```
 
+#### `isSyntheticClass`
+
+```java
+// Assuming MyClass has an inner class or lambda expression
+Object syntheticObject = new MyClass$1(); // Example of a synthetic class instance
+
+boolean result1 = ClassUtils.isSyntheticClass(syntheticObject); // returns true
+boolean result2 = ClassUtils.isSyntheticClass(new MyClass());   // returns false
+boolean result3 = ClassUtils.isSyntheticClass(null);            // returns false
+```
+
+#### `isSyntheticClass`
+
+```java
+// Assuming MyClass has an inner class or lambda expression
+Class<?> syntheticClass = MyClass$1.class; // Example of a synthetic class
+
+boolean result1 = ClassUtils.isSyntheticClass(syntheticClass); // returns true
+boolean result2 = ClassUtils.isSyntheticClass(MyClass.class);  // returns false
+boolean result3 = ClassUtils.isSyntheticClass(null);           // returns false
+```
+
+#### `isLambdaClass`
+
+```java
+// Assuming MyClass has a lambda expression
+Object lambdaObject = (Runnable) () -> System.out.println("Hello, Lambda!");
+
+boolean result1 = ClassUtils.isLambdaClass(lambdaObject); // returns true
+boolean result2 = ClassUtils.isLambdaClass(new MyClass()); // returns false
+boolean result3 = ClassUtils.isLambdaClass(null);          // returns false
+```
+
+#### `isLambdaClass`
+
+```java
+// Assuming MyClass has a lambda expression
+Class<?> lambdaClass = MyClass$$Lambda$1.class; // Example of a lambda class
+
+boolean result1 = ClassUtils.isLambdaClass(lambdaClass); // returns true
+boolean result2 = ClassUtils.isLambdaClass(MyClass.class); // returns false
+boolean result3 = ClassUtils.isLambdaClass(null);          // returns false
+```
+
 #### `isPrimitive`
 
 ```java
@@ -219,43 +263,6 @@ boolean result2 = ClassUtils.isEnum("RED");      // returns false
 boolean result3 = ClassUtils.isEnum(null);       // returns false
 ```
 
-#### `isEnum`
-
-```java
-enum Color { RED, GREEN, BLUE }
-
-boolean result1 = ClassUtils.isEnum(Color.class);  // returns true
-boolean result2 = ClassUtils.isEnum(String.class); // returns false
-boolean result3 = ClassUtils.isEnum(null);         // returns false
-```
-
-#### `resolvePrimitiveType`
-
-```java
-Class<?> result1 = ClassUtils.resolvePrimitiveType(int.class);      // returns int.class
-Class<?> result2 = ClassUtils.resolvePrimitiveType(Integer.class);  // returns int.class
-Class<?> result3 = ClassUtils.resolvePrimitiveType(String.class);   // returns null
-Class<?> result4 = ClassUtils.resolvePrimitiveType(null);          // returns null
-```
-
-#### `resolveWrapperType`
-
-```java
-Class<?> result1 = ClassUtils.resolveWrapperType(int.class);      // returns Integer.class
-Class<?> result2 = ClassUtils.resolveWrapperType(Integer.class);  // returns Integer.class
-Class<?> result3 = ClassUtils.resolveWrapperType(String.class);   // returns null
-Class<?> result4 = ClassUtils.resolveWrapperType(null);          // returns null
-```
-
-#### `tryResolveWrapperType`
-
-```java
-Class<?> result1 = ClassUtils.tryResolveWrapperType(int.class);      // returns Integer.class
-Class<?> result2 = ClassUtils.tryResolveWrapperType(Integer.class);  // returns Integer.class
-Class<?> result3 = ClassUtils.tryResolveWrapperType(String.class);   // returns String.class
-Class<?> result4 = ClassUtils.tryResolveWrapperType(null);          // returns null
-```
-
 ## Usage
 
 ### Maven Dependency
@@ -290,6 +297,10 @@ import io.microsphere.util.ClassUtils;
 | `isAbstractClass` | Checks if the specified type is an abstract class. |
 | `isGeneralClass` | Checks if the specified type is a general class. |
 | `isTopLevelClass` | Is the specified type a general class or not? |
+| `isSyntheticClass` | Checks if the specified object is a synthetic class. |
+| `isSyntheticClass` | Checks if the specified class is a synthetic class. |
+| `isLambdaClass` | Checks if the specified object is a lambda class. |
+| `isLambdaClass` | Checks if the specified class is a lambda class. |
 | `isPrimitive` | Checks if the specified class is a primitive type. |
 | `isFinal` | Checks if the specified class is a final class. |
 | `isSimpleType` | Checks if the specified object is a simple type. |
@@ -300,10 +311,6 @@ import io.microsphere.util.ClassUtils;
 | `isNumber` | Checks if the given type is a subtype of `Number`. |
 | `isClass` | Checks if the given object is an instance of `Class`. |
 | `isEnum` | Checks if the given object is an instance of `Enum`. |
-| `isEnum` | Checks if the specified class is an enum. |
-| `resolvePrimitiveType` | Resolves the primitive type corresponding to the given type. |
-| `resolveWrapperType` | Resolve the wrapper class from the primitive type. |
-| `tryResolveWrapperType` | Attempts to resolve the wrapper type for the given primitive type. |
 
 ### Method Details
 
@@ -424,6 +431,104 @@ Is the specified type a general class or not?
 
 
 If `isAbstract` == `null`,  it will not check `type` is abstract or not.
+
+#### `isSyntheticClass`
+
+```java
+public static boolean isSyntheticClass(@Nullable Object object)
+```
+
+Checks if the specified object is a synthetic class.
+
+
+
+A synthetic class is a class that is generated by the Java compiler and does not have a corresponding source code representation.
+This method returns `true` if the given object's class is marked as synthetic, and `false` otherwise.
+It also returns `false` if the object is `null`.
+
+
+### Example Usage
+<pre>`// Assuming MyClass has an inner class or lambda expression
+Object syntheticObject = new MyClass$1(); // Example of a synthetic class instance
+
+boolean result1 = ClassUtils.isSyntheticClass(syntheticObject); // returns true
+boolean result2 = ClassUtils.isSyntheticClass(new MyClass());   // returns false
+boolean result3 = ClassUtils.isSyntheticClass(null);            // returns false
+`</pre>
+
+#### `isSyntheticClass`
+
+```java
+public static boolean isSyntheticClass(@Nullable Class<?> type)
+```
+
+Checks if the specified class is a synthetic class.
+
+
+
+A synthetic class is a class that is generated by the Java compiler and does not have a corresponding source code representation.
+This method returns `true` if the given class is marked as synthetic, and `false` otherwise.
+It also returns `false` if the class is `null`.
+
+
+### Example Usage
+<pre>`// Assuming MyClass has an inner class or lambda expression
+Class syntheticClass = MyClass$1.class; // Example of a synthetic class
+
+boolean result1 = ClassUtils.isSyntheticClass(syntheticClass); // returns true
+boolean result2 = ClassUtils.isSyntheticClass(MyClass.class);  // returns false
+boolean result3 = ClassUtils.isSyntheticClass(null);           // returns false
+`</pre>
+
+#### `isLambdaClass`
+
+```java
+public static boolean isLambdaClass(@Nullable Object object)
+```
+
+Checks if the specified object is a lambda class.
+
+
+
+A lambda class is a synthetic class generated by the Java compiler to represent a lambda expression.
+This method returns `true` if the given object's class is marked as synthetic and its name contains the "$$Lambda/" pattern,
+indicating that it is a lambda class. It returns `false` otherwise, including for non-synthetic classes or classes
+that do not follow the naming convention for lambda classes. It also returns `false` if the object is `null`.
+
+
+### Example Usage
+<pre>`// Assuming MyClass has a lambda expression
+Object lambdaObject = (Runnable) () -> System.out.println("Hello, Lambda!");
+
+boolean result1 = ClassUtils.isLambdaClass(lambdaObject); // returns true
+boolean result2 = ClassUtils.isLambdaClass(new MyClass()); // returns false
+boolean result3 = ClassUtils.isLambdaClass(null);          // returns false
+`</pre>
+
+#### `isLambdaClass`
+
+```java
+public static boolean isLambdaClass(@Nullable Class<?> type)
+```
+
+Checks if the specified class is a lambda class.
+
+
+
+A lambda class is a synthetic class generated by the Java compiler to represent a lambda expression.
+This method returns `true` if the given class is marked as synthetic and its name contains the "$$Lambda/" pattern,
+indicating that it is a lambda class. It returns `false` otherwise, including for non-synthetic classes or classes
+that do not follow the naming convention for lambda classes. It also returns `false` if the class is `null`.
+
+
+### Example Usage
+<pre>`// Assuming MyClass has a lambda expression
+Class lambdaClass = MyClass$$Lambda$1.class; // Example of a lambda class
+
+boolean result1 = ClassUtils.isLambdaClass(lambdaClass); // returns true
+boolean result2 = ClassUtils.isLambdaClass(MyClass.class); // returns false
+boolean result3 = ClassUtils.isLambdaClass(null);          // returns false
+`</pre>
 
 #### `isPrimitive`
 
@@ -628,97 +733,6 @@ boolean result1 = ClassUtils.isEnum(Color.RED);  // returns true
 boolean result2 = ClassUtils.isEnum("RED");      // returns false
 boolean result3 = ClassUtils.isEnum(null);       // returns false
 }</pre>
-
-#### `isEnum`
-
-```java
-public static boolean isEnum(@Nullable Class<?> type)
-```
-
-Checks if the specified class is an enum.
-
-
-
-This method returns `true` if the given class is an enum type,
-and `false` otherwise. It also returns `false` if the class is `null`.
-
-
-### Example Usage
-<pre>`enum Color { RED, GREEN, BLUE `
-
-boolean result1 = ClassUtils.isEnum(Color.class);  // returns true
-boolean result2 = ClassUtils.isEnum(String.class); // returns false
-boolean result3 = ClassUtils.isEnum(null);         // returns false
-}</pre>
-
-#### `resolvePrimitiveType`
-
-```java
-public static Class<?> resolvePrimitiveType(@Nullable Class<?> type)
-```
-
-Resolves the primitive type corresponding to the given type.
-
-
-
-If the provided type is already a primitive type, it is returned as-is.
-If the provided type is a wrapper type (e.g., `Integer`, `Boolean`),
-the corresponding primitive type (e.g., `int`, `boolean`) is returned.
-If the provided type is neither a primitive nor a wrapper type, `null` is returned.
-
-
-### Example Usage
-<pre>`Class result1 = ClassUtils.resolvePrimitiveType(int.class);      // returns int.class
-Class result2 = ClassUtils.resolvePrimitiveType(Integer.class);  // returns int.class
-Class result3 = ClassUtils.resolvePrimitiveType(String.class);   // returns null
-Class result4 = ClassUtils.resolvePrimitiveType(null);          // returns null
-`</pre>
-
-#### `resolveWrapperType`
-
-```java
-public static Class<?> resolveWrapperType(@Nullable Class<?> primitiveType)
-```
-
-Resolve the wrapper class from the primitive type.
-
-
-
-If the provided type is already a wrapper type, it is returned as-is.
-If the provided type is a primitive type (e.g., `int`, `boolean`),
-the corresponding wrapper type (e.g., `Integer`, `Boolean`) is returned.
-If the provided type is neither a primitive nor a wrapper type, `null` is returned.
-
-
-### Example Usage
-<pre>`Class result1 = ClassUtils.resolveWrapperType(int.class);      // returns Integer.class
-Class result2 = ClassUtils.resolveWrapperType(Integer.class);  // returns Integer.class
-Class result3 = ClassUtils.resolveWrapperType(String.class);   // returns null
-Class result4 = ClassUtils.resolveWrapperType(null);          // returns null
-`</pre>
-
-#### `tryResolveWrapperType`
-
-```java
-public static Class<?> tryResolveWrapperType(@Nullable Class<?> primitiveType)
-```
-
-Attempts to resolve the wrapper type for the given primitive type.
-
-
-
-If the provided type is already a wrapper type, it is returned as-is.
-If the provided type is a primitive type (e.g., `int`, `boolean`),
-the corresponding wrapper type (e.g., `Integer`, `Boolean`) is returned.
-If the provided type is neither a primitive nor a wrapper type, the primitive type itself is returned.
-
-
-### Example Usage
-<pre>`Class result1 = ClassUtils.tryResolveWrapperType(int.class);      // returns Integer.class
-Class result2 = ClassUtils.tryResolveWrapperType(Integer.class);  // returns Integer.class
-Class result3 = ClassUtils.tryResolveWrapperType(String.class);   // returns String.class
-Class result4 = ClassUtils.tryResolveWrapperType(null);          // returns null
-`</pre>
 
 ## See Also
 
