@@ -98,6 +98,14 @@ boolean result2 = ClassUtils.isAbstractClass(ConcreteExample.class); // returns 
 boolean result3 = ClassUtils.isAbstractClass(null);                  // returns false
 ```
 
+#### `isInterface`
+
+```java
+boolean result1 = ClassUtils.isInterface(List.class);    // returns true
+boolean result2 = ClassUtils.isInterface(String.class);  // returns false
+boolean result3 = ClassUtils.isInterface(null);          // returns false
+```
+
 #### `isGeneralClass`
 
 ```java
@@ -175,6 +183,20 @@ boolean result2 = ClassUtils.isLambdaClass(MyClass.class); // returns false
 boolean result3 = ClassUtils.isLambdaClass(null);          // returns false
 ```
 
+#### `isFunctionalInterface`
+
+```java
+@FunctionalInterface
+interface MyFunctionalInterface {
+    void doSomething();
+}
+
+boolean result1 = ClassUtils.isFunctionalInterface(MyFunctionalInterface.class); // returns true
+boolean result2 = ClassUtils.isFunctionalInterface(Runnable.class);              // returns true
+boolean result3 = ClassUtils.isFunctionalInterface(List.class);                  // returns false (not a functional interface)
+boolean result4 = ClassUtils.isFunctionalInterface(null);                        // returns false
+```
+
 #### `isPrimitive`
 
 ```java
@@ -245,24 +267,6 @@ boolean result = ClassUtils.isNumber(Integer.class); // returns true
     boolean result2 = ClassUtils.isNumber(String.class); // returns false
 ```
 
-#### `isClass`
-
-```java
-boolean result1 = ClassUtils.isClass(String.class); // returns true
-boolean result2 = ClassUtils.isClass("Hello");      // returns false
-boolean result3 = ClassUtils.isClass(null);         // returns false
-```
-
-#### `isEnum`
-
-```java
-enum Color { RED, GREEN, BLUE }
-
-boolean result1 = ClassUtils.isEnum(Color.RED);  // returns true
-boolean result2 = ClassUtils.isEnum("RED");      // returns false
-boolean result3 = ClassUtils.isEnum(null);       // returns false
-```
-
 ## Usage
 
 ### Maven Dependency
@@ -295,12 +299,14 @@ import io.microsphere.util.ClassUtils;
 | `isArray` | Checks if the specified type is an array. |
 | `isConcreteClass` | Checks if the specified type is a concrete class. |
 | `isAbstractClass` | Checks if the specified type is an abstract class. |
+| `isInterface` | Checks if the specified type is an interface. |
 | `isGeneralClass` | Checks if the specified type is a general class. |
 | `isTopLevelClass` | Is the specified type a general class or not? |
 | `isSyntheticClass` | Checks if the specified object is a synthetic class. |
 | `isSyntheticClass` | Checks if the specified class is a synthetic class. |
 | `isLambdaClass` | Checks if the specified object is a lambda class. |
 | `isLambdaClass` | Checks if the specified class is a lambda class. |
+| `isFunctionalInterface` | Checks if the specified class is a functional interface. |
 | `isPrimitive` | Checks if the specified class is a primitive type. |
 | `isFinal` | Checks if the specified class is a final class. |
 | `isSimpleType` | Checks if the specified object is a simple type. |
@@ -309,8 +315,6 @@ import io.microsphere.util.ClassUtils;
 | `isCharSequence` | Checks if the given type is a subtype of `CharSequence`. |
 | `isNumber` | Checks if the given object is an instance of `Number`. |
 | `isNumber` | Checks if the given type is a subtype of `Number`. |
-| `isClass` | Checks if the given object is an instance of `Class`. |
-| `isEnum` | Checks if the given object is an instance of `Enum`. |
 
 ### Method Details
 
@@ -386,6 +390,20 @@ boolean result1 = ClassUtils.isAbstractClass(AbstractExample.class); // returns 
 boolean result2 = ClassUtils.isAbstractClass(ConcreteExample.class); // returns false
 boolean result3 = ClassUtils.isAbstractClass(null);                  // returns false
 }</pre>
+
+#### `isInterface`
+
+```java
+public static boolean isInterface(@Nullable Class<?> type)
+```
+
+Checks if the specified type is an interface.
+
+### Example Usage
+<pre>`boolean result1 = ClassUtils.isInterface(List.class);    // returns true
+boolean result2 = ClassUtils.isInterface(String.class);  // returns false
+boolean result3 = ClassUtils.isInterface(null);          // returns false
+`</pre>
 
 #### `isGeneralClass`
 
@@ -529,6 +547,26 @@ boolean result1 = ClassUtils.isLambdaClass(lambdaClass); // returns true
 boolean result2 = ClassUtils.isLambdaClass(MyClass.class); // returns false
 boolean result3 = ClassUtils.isLambdaClass(null);          // returns false
 `</pre>
+
+#### `isFunctionalInterface`
+
+```java
+public static boolean isFunctionalInterface(@Nullable Class<?> type)
+```
+
+Checks if the specified class is a functional interface.
+
+
+
+A functional interface is an interface that has exactly one abstract method.
+This method returns `true` if the given class is an interface and has exactly one abstract method,
+or if it is annotated with `FunctionalInterface`. It returns `false` otherwise, including for
+non-interface classes or interfaces with more than one abstract method. It also returns `false` if
+the class is `null`.
+
+
+### Example Usage
+<pre>{@code
 
 #### `isPrimitive`
 
@@ -703,36 +741,6 @@ Checks if the given type is a subtype of `Number`.
 <pre>`boolean result = ClassUtils.isNumber(Integer.class); // returns true
     boolean result2 = ClassUtils.isNumber(String.class); // returns false
 `</pre>
-
-#### `isClass`
-
-```java
-public static boolean isClass(@Nullable Object object)
-```
-
-Checks if the given object is an instance of `Class`.
-
-### Example Usage
-<pre>`boolean result1 = ClassUtils.isClass(String.class); // returns true
-boolean result2 = ClassUtils.isClass("Hello");      // returns false
-boolean result3 = ClassUtils.isClass(null);         // returns false
-`</pre>
-
-#### `isEnum`
-
-```java
-public static boolean isEnum(@Nullable Object object)
-```
-
-Checks if the given object is an instance of `Enum`.
-
-### Example Usage
-<pre>`enum Color { RED, GREEN, BLUE `
-
-boolean result1 = ClassUtils.isEnum(Color.RED);  // returns true
-boolean result2 = ClassUtils.isEnum("RED");      // returns false
-boolean result3 = ClassUtils.isEnum(null);       // returns false
-}</pre>
 
 ## See Also
 
