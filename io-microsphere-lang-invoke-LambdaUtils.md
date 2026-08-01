@@ -61,7 +61,10 @@ import io.microsphere.lang.invoke.LambdaUtils;
 
 | Method | Description |
 |--------|-------------|
-| `resolveParameterTypes` |  |
+| `resolveLambdaMethodParameterTypes` | Resolve the parameter types of the lambda method |
+| `resolveLambdaMethodParameterTypes` | Resolve the parameter types of the lambda method |
+| `resolveLambdaMethodParameterTypes` | Resolve the parameter types of the lambda method |
+| `resolveLambdaMethodParameterTypes` | Resolve the parameter types of the lambda method |
 
 ## See Also
 
