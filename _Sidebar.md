@@ -158,6 +158,7 @@
 - [JarUtils](io-microsphere-util-jar-JarUtils)
 - [JavaType](io-microsphere-reflect-JavaType)
 - [JmxUtils](io-microsphere-management-JmxUtils)
+- [LambdaUtils](io-microsphere-lang-invoke-LambdaUtils)
 - [ListUtils](io-microsphere-collection-ListUtils)
 - [Listenable](io-microsphere-event-Listenable)
 - [Lists](io-microsphere-collection-Lists)

@@ -300,6 +300,10 @@ Welcome to the **Microsphere Java Framework** wiki! This documentation is auto-g
 - 🔌 [ThrowableFunction](io-microsphere-lang-function-ThrowableFunction) - Interface - Since 1.0.0
 - 🔌 [ThrowableSupplier](io-microsphere-lang-function-ThrowableSupplier) - Interface - Since 1.0.0
 
+**`io.microsphere.lang.invoke`**
+
+- 📦 [LambdaUtils](io-microsphere-lang-invoke-LambdaUtils) - Class - Since 1.0.0
+
 **`io.microsphere.logging`**
 
 - 📦 [ACLLoggerFactory](io-microsphere-logging-ACLLoggerFactory) - Class - Since 1.0.0
