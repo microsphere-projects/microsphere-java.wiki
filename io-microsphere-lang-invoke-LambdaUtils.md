@@ -77,8 +77,8 @@ Creates a `Function` lambda instance for the specified target class, and method.
 #### `lambda`
 
 ```java
-public static <F> F lambda(Class<F> functionalInterface, Class<?> functionInputType,
-                               Class<?> targetClass, String methodName, Class<?>... parameterTypes)
+public static <T, F> F lambda(Class<F> functionalInterface, Class<T> functionInputType,
+                                  Class<T> targetClass, String methodName, Class<?>... parameterTypes)
 ```
 
 Creates a lambda instance for the specified functional interface, target class, and method.
