@@ -61,27 +61,7 @@ import io.microsphere.lang.invoke.LambdaUtils;
 
 | Method | Description |
 |--------|-------------|
-| `consumer` | Creates a `Function` lambda instance for the specified target class, and method. |
-| `lambda` | Creates a lambda instance for the specified functional interface, target class, and method. |
-
-### Method Details
-
-#### `consumer`
-
-```java
-public static <T> Consumer<T> consumer(Class<T> functionInputType, Class<T> targetClass, String methodName)
-```
-
-Creates a `Function` lambda instance for the specified target class, and method.
-
-#### `lambda`
-
-```java
-public static <T, F> F lambda(Class<F> functionalInterface, Class<T> functionInputType,
-                                  Class<T> targetClass, String methodName, Class<?>... parameterTypes)
-```
-
-Creates a lambda instance for the specified functional interface, target class, and method.
+| `resolveParameterTypes` |  |
 
 ## See Also
 
