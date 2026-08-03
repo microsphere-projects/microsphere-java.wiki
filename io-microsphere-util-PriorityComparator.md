@@ -38,7 +38,7 @@ public class PriorityComparator implements Comparator<Object>
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.3.16-SNAPSHOT`
+- **Current Project Version:** `0.3.17-SNAPSHOT`
 
 ## Version Compatibility
 

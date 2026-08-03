@@ -37,8 +37,8 @@ public class JSONException extends Exception
 
 ## Version Information
 
-- **Introduced in:** `0.3.16-SNAPSHOT` (current)
-- **Current Project Version:** `0.3.16-SNAPSHOT`
+- **Introduced in:** `0.3.17-SNAPSHOT` (current)
+- **Current Project Version:** `0.3.17-SNAPSHOT`
 
 ## Version Compatibility
 

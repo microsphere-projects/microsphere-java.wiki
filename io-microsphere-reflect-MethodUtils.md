@@ -19,7 +19,7 @@ public abstract class MethodUtils implements Utils
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.3.16-SNAPSHOT`
+- **Current Project Version:** `0.3.17-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -285,7 +285,7 @@ class BaseService {
 }
 
 BaseService service = new BaseService();
-String result = MethodUtils.invokeMethod(service, true, BaseService.class, "ping", "Microsphere");
+String result = MethodUtils.invokeMethod(true, service, BaseService.class, "ping", "Microsphere");
 System.out.println(result); // Output: pong Microsphere
 ```
 
@@ -804,7 +804,7 @@ which may throw exceptions if the method cannot be found or invoked properly.
 #### `invokeMethod`
 
 ```java
-public static <R> R invokeMethod(@Nonnull Object object, boolean forceAccess, @Nonnull Class<?> type, @Nonnull String methodName, @Nonnull Object... arguments)
+public static <R> R invokeMethod(boolean forceAccess, @Nonnull Object object, @Nonnull Class<?> type, @Nonnull String methodName, @Nonnull Object... arguments)
 ```
 
 Invokes a method by name on the specified type, optionally forcing accessibility.
@@ -822,7 +822,7 @@ or when private/protected methods need to be accessed via reflection.
 }
 
 BaseService service = new BaseService();
-String result = MethodUtils.invokeMethod(service, true, BaseService.class, "ping", "Microsphere");
+String result = MethodUtils.invokeMethod(true, service, BaseService.class, "ping", "Microsphere");
 System.out.println(result); // Output: pong Microsphere
 }</pre>
 

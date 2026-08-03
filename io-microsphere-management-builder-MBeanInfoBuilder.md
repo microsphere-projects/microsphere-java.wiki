@@ -19,7 +19,7 @@ public class MBeanInfoBuilder extends MBeanDescribableBuilder<MBeanInfoBuilder>
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.3.16-SNAPSHOT`
+- **Current Project Version:** `0.3.17-SNAPSHOT`
 
 ## Version Compatibility
 
