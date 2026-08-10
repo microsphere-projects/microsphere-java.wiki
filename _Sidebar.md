@@ -164,6 +164,7 @@
 - [Lists](io-microsphere-collection-Lists)
 - [Logger](io-microsphere-logging-Logger)
 - [LoggerFactory](io-microsphere-logging-LoggerFactory)
+- [LoggerUtils](io-microsphere-logging-LoggerUtils)
 - [LoggingFileChangedListener](io-microsphere-io-event-LoggingFileChangedListener)
 - [LongSerializer](io-microsphere-io-serializer-LongSerializer)
 - [MBeanAttribute](io-microsphere-management-MBeanAttribute)

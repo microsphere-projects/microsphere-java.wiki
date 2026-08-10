@@ -4,7 +4,7 @@ Welcome to the **Microsphere Java Framework** wiki! This documentation is auto-g
 
 ## Project Information
 
-- **Current Version:** `0.3.17-SNAPSHOT`
+- **Current Version:** `0.3.18-SNAPSHOT`
 - **Java Compatibility:** Java 8, Java 11, Java 17, Java 21, Java 25
 - **License:** Apache License 2.0
 - **Repository:** [microsphere-projects/microsphere-java](https://github.com/microsphere-projects/microsphere-java)
@@ -311,6 +311,7 @@ Welcome to the **Microsphere Java Framework** wiki! This documentation is auto-g
 - 📦 [JDKLoggerFactory](io-microsphere-logging-JDKLoggerFactory) - Class - Since 1.0.0
 - 🔌 [Logger](io-microsphere-logging-Logger) - Interface - Since 1.0.0
 - 📦 [LoggerFactory](io-microsphere-logging-LoggerFactory) - Class - Since 1.0.0
+- 📦 [LoggerUtils](io-microsphere-logging-LoggerUtils) - Class - Since 1.0.0
 - 📦 [NoOpLogger](io-microsphere-logging-NoOpLogger) - Class
 - 📦 [NoOpLoggerFactory](io-microsphere-logging-NoOpLoggerFactory) - Class - Since 1.0.0
 - 📦 [Sfl4jLoggerFactory](io-microsphere-logging-Sfl4jLoggerFactory) - Class - Since 1.0.0

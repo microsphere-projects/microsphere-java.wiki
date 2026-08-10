@@ -31,8 +31,8 @@ public class ImmutableEntry<K, V> extends DefaultEntry<K, V>
 
 ## Version Information
 
-- **Introduced in:** `0.3.17-SNAPSHOT` (current)
-- **Current Project Version:** `0.3.17-SNAPSHOT`
+- **Introduced in:** `0.3.18-SNAPSHOT` (current)
+- **Current Project Version:** `0.3.18-SNAPSHOT`
 
 ## Version Compatibility
 
