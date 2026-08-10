@@ -128,6 +128,7 @@
 - [FileExtensionFilter](io-microsphere-io-filter-FileExtensionFilter)
 - [FileUtils](io-microsphere-io-FileUtils)
 - [FileWatchService](io-microsphere-io-FileWatchService)
+- [Files](io-microsphere-nio-file-Files)
 - [Filter](io-microsphere-filter-Filter)
 - [FilterOperator](io-microsphere-filter-FilterOperator)
 - [FilterUtils](io-microsphere-filter-FilterUtils)

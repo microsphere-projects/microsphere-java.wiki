@@ -376,6 +376,10 @@ Welcome to the **Microsphere Java Framework** wiki! This documentation is auto-g
 
 - 📦 [CharsetUtils](io-microsphere-nio-charset-CharsetUtils) - Class - Since 1.0.0
 
+**`io.microsphere.nio.file`**
+
+- 📦 [Files](io-microsphere-nio-file-Files) - Class - Since 1.0.0
+
 **`io.microsphere.process`**
 
 - 📦 [ClassicProcessIdResolver](io-microsphere-process-ClassicProcessIdResolver) - Class - Since 1.0.0
