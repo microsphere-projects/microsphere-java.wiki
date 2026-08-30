@@ -19,8 +19,8 @@ public @interface NotThreadSafe
 
 ## Version Information
 
-- **Introduced in:** `0.3.18-SNAPSHOT` (current)
-- **Current Project Version:** `0.3.18-SNAPSHOT`
+- **Introduced in:** `0.3.19-SNAPSHOT` (current)
+- **Current Project Version:** `0.3.19-SNAPSHOT`
 
 ## Version Compatibility
 
