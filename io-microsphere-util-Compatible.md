@@ -59,8 +59,8 @@ public class Compatible<T, R>
 
 ## Version Information
 
-- **Introduced in:** `0.3.19-SNAPSHOT` (current)
-- **Current Project Version:** `0.3.19-SNAPSHOT`
+- **Introduced in:** `0.3.20-SNAPSHOT` (current)
+- **Current Project Version:** `0.3.20-SNAPSHOT`
 
 ## Version Compatibility
 
