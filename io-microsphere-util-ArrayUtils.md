@@ -99,6 +99,13 @@ String[] strings = ArrayUtils.ofArray("one", "two", "three");
 Integer[] integers = ArrayUtils.ofArray(1, 2, 3);
 ```
 
+#### `nullSafeArray`
+
+```java
+String[] nonNullArray = ArrayUtils.nullSafeArray(null); // returns an empty String array
+String[] anotherNonNullArray = ArrayUtils.nullSafeArray(new String[] {"one", "two"}); // returns the original array
+```
+
 #### `length`
 
 ```java
@@ -165,16 +172,6 @@ String[] strings = null;
 int nullArrayLength = ArrayUtils.length(strings); // returns 0
 ```
 
-#### `size`
-
-```java
-Integer[] integers = {1, 2, 3};
-int size = ArrayUtils.size(integers); // returns 3
-
-String[] strings = null;
-int nullArraySize = ArrayUtils.size(strings); // returns 0
-```
-
 ## Usage
 
 ### Maven Dependency
@@ -213,6 +210,7 @@ import io.microsphere.util.ArrayUtils;
 | `ofFloats` | Creates a new `float` array from the provided elements. |
 | `ofDoubles` | Creates a new `double` array from the provided elements. |
 | `ofArray` | Creates an array from the provided elements. |
+| `nullSafeArray` | Returns a non-null array. If the provided array is `null`, an empty array is returned instead. |
 | `length` | Returns the length of the provided array. |
 | `length` | Returns the length of the provided byte array. |
 | `length` | Returns the length of the provided char array. |
@@ -222,7 +220,6 @@ import io.microsphere.util.ArrayUtils;
 | `length` | Returns the length of the provided float array. |
 | `length` | Returns the length of the provided double array. |
 | `length` | Returns the length of the provided array. |
-| `size` | Returns the length of the provided array. |
 
 ### Method Details
 
@@ -380,6 +377,25 @@ from the type of the first element passed, or from the context if the method is 
 Integer[] integers = ArrayUtils.ofArray(1, 2, 3);
 `</pre>
 
+#### `nullSafeArray`
+
+```java
+public static <T> T[] nullSafeArray(T... values)
+```
+
+Returns a non-null array. If the provided array is `null`, an empty array is returned instead.
+
+
+
+This method is useful for avoiding `NullPointerException` when working with arrays that may be
+`null`. It ensures that you always have a valid array to work with, even if the original array was
+`null`.
+
+### Example Usage
+<pre>`String[] nonNullArray = ArrayUtils.nullSafeArray(null); // returns an empty String array
+String[] anotherNonNullArray = ArrayUtils.nullSafeArray(new String[] {"one", "two"`); // returns the original array
+}</pre>
+
 #### `length`
 
 ```java
@@ -534,26 +550,6 @@ int length = ArrayUtils.length(integers); // returns 3
 
 String[] strings = null;
 int nullArrayLength = ArrayUtils.length(strings); // returns 0
-}</pre>
-
-#### `size`
-
-```java
-public static <T> int size(T[] values)
-```
-
-Returns the length of the provided array.
-
-
-
-If the array is `null`, this method returns `0`.
-
-### Example Usage
-<pre>`Integer[] integers = {1, 2, 3`;
-int size = ArrayUtils.size(integers); // returns 3
-
-String[] strings = null;
-int nullArraySize = ArrayUtils.size(strings); // returns 0
 }</pre>
 
 ---
