@@ -68,7 +68,7 @@ import io.microsphere.util.SizeUtils;
 #### `bytesSize`
 
 ```java
-public static int bytesSize(Class<?> type)
+public static int bytesSize(@Nonnull Class<?> type)
 ```
 
 The size in bytes of an unbounded type.

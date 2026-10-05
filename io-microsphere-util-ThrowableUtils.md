@@ -81,7 +81,7 @@ import io.microsphere.util.ThrowableUtils;
 #### `getRootCause`
 
 ```java
-public static Throwable getRootCause(Throwable throwable)
+public static Throwable getRootCause(@Nonnull Throwable throwable)
 ```
 
 Retrieves the root cause of the given `Throwable` by traversing the cause chain
