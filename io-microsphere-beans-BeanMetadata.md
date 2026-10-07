@@ -86,7 +86,7 @@ import io.microsphere.beans.BeanMetadata;
 #### `getPropertyDescriptor`
 
 ```java
-public PropertyDescriptor getPropertyDescriptor(String propertyName)
+public PropertyDescriptor getPropertyDescriptor(@Nullable String propertyName)
 ```
 
 Get the `PropertyDescriptor` by property name

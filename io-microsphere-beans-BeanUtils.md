@@ -186,7 +186,7 @@ import io.microsphere.beans.BeanUtils;
 #### `getBeanMetadata`
 
 ```java
-public static BeanMetadata getBeanMetadata(Class<?> beanClass)
+public static BeanMetadata getBeanMetadata(@Nonnull Class<?> beanClass)
 ```
 
 The property name for the maximum depth of resolving properties of a bean.
@@ -218,7 +218,7 @@ The maximum levels of resolving properties of a bean, default is 100
 #### `findWriteMethod`
 
 ```java
-public static Method findWriteMethod(BeanMetadata beanMetadata, String propertyName)
+public static Method findWriteMethod(@Nonnull BeanMetadata beanMetadata, @Nullable String propertyName)
 ```
 
 Finds the write method (setter) for a specified property of a given bean.
@@ -248,7 +248,7 @@ if (readOnlyPropertyMethod == null) {
 #### `findPropertyDescriptor`
 
 ```java
-public static PropertyDescriptor findPropertyDescriptor(BeanMetadata beanMetadata, String propertyName)
+public static PropertyDescriptor findPropertyDescriptor(@Nonnull BeanMetadata beanMetadata, @Nullable String propertyName)
 ```
 
 Finds the `PropertyDescriptor` for a specified property of a given bean.
