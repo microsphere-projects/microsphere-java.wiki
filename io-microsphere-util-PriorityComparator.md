@@ -108,7 +108,7 @@ import io.microsphere.util.PriorityComparator;
 #### `compare`
 
 ```java
-public int compare(Object o1, Object o2)
+public int compare(@Nonnull Object o1, @Nonnull Object o2)
 ```
 
 Singleton instance of `PriorityComparator`

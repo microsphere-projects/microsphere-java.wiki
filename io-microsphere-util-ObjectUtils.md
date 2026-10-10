@@ -95,7 +95,7 @@ import io.microsphere.util.ObjectUtils;
 #### `nullSafe`
 
 ```java
-public static <S, T> T nullSafe(@Nullable S source, Function<S, T> function)
+public static <S, T> T nullSafe(@Nullable S source, @Nonnull Function<S, T> function)
 ```
 
 Applies the given function to the source object if it is non-null, otherwise returns null.
@@ -109,7 +109,7 @@ Integer length = ObjectUtils.nullSafe(name, String::length); // returns name.len
 #### `defaultIfNull`
 
 ```java
-public static <T> T defaultIfNull(@Nullable T object, Supplier<T> defaultValueSupplier)
+public static <T> T defaultIfNull(@Nullable T object, @Nonnull Supplier<T> defaultValueSupplier)
 ```
 
 Returns the given object if it is non-null, otherwise returns the default value supplied by the `Supplier`.

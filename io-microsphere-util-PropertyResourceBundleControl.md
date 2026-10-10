@@ -129,7 +129,7 @@ import io.microsphere.util.PropertyResourceBundleControl;
 #### `getFormats`
 
 ```java
-public final List<String> getFormats(String baseName)
+public final List<String> getFormats(@Nonnull String baseName)
 ```
 
 The suffix of the properties file
@@ -165,7 +165,7 @@ Constructs a `PropertyResourceBundleControl` with the default encoding.
 #### `newBundle`
 
 ```java
-public ResourceBundle newBundle(String baseName, Locale locale, String format, final ClassLoader classLoader, final boolean reload)
+public ResourceBundle newBundle(@Nonnull String baseName, @Nonnull Locale locale, @Nonnull String format, @Nonnull final ClassLoader classLoader, final boolean reload)
 ```
 
 Creates a new `ResourceBundle` instance for the given parameters, reading the properties
@@ -183,7 +183,7 @@ file with the configured character encoding.
 #### `newControl`
 
 ```java
-public static ResourceBundle.Control newControl(final String encoding)
+public static ResourceBundle.Control newControl(@Nonnull final String encoding)
 ```
 
 Creates a new instance of `PropertyResourceBundleControl` if absent.
