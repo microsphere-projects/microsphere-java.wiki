@@ -299,7 +299,7 @@ import io.microsphere.util.StringUtils;
 #### `isBlank`
 
 ```java
-public static boolean isBlank(String value)
+public static boolean isBlank(@Nullable String value)
 ```
 
 Represents an empty string constant : ""
@@ -318,7 +318,7 @@ An empty array of String.
 #### `isNotBlank`
 
 ```java
-public static boolean isNotBlank(String value)
+public static boolean isNotBlank(@Nullable String value)
 ```
 
 Checks if a String is not blank.
@@ -384,7 +384,7 @@ StringUtils.split("a,,b,c", ",")   = ["a", "", "b", "c"]
 #### `contains`
 
 ```java
-public static boolean contains(String value, CharSequence part)
+public static boolean contains(@Nullable String value, @Nullable CharSequence part)
 ```
 
 Checks if a CharSequence contains another CharSequence.
@@ -408,7 +408,7 @@ StringUtils.contains("abc", "abc")   = true
 #### `startsWith`
 
 ```java
-public static boolean startsWith(String value, String part)
+public static boolean startsWith(@Nullable String value, @Nullable String part)
 ```
 
 Checks if a String starts with another String.
@@ -433,7 +433,7 @@ StringUtils.startsWith("abc", "abcd")  = false
 #### `endsWith`
 
 ```java
-public static boolean endsWith(String value, String part)
+public static boolean endsWith(@Nullable String value, @Nullable String part)
 ```
 
 Checks if a String ends with another String.
@@ -459,7 +459,7 @@ StringUtils.endsWith("abc", "abcd")  = false
 #### `replace`
 
 ```java
-public static String replace(String text, String searchString, String replacement)
+public static String replace(@Nullable String text, @Nullable String searchString, @Nullable String replacement)
 ```
 
 Represents a failed index search.
@@ -489,7 +489,7 @@ StringUtils.replace("aba", "a", "z")   = "zbz"
 #### `replace`
 
 ```java
-public static String replace(String text, String searchString, String replacement, int max)
+public static String replace(@Nullable String text, @Nullable String searchString, @Nullable String replacement, int max)
 ```
 
 Replaces a String with another String inside a larger String,
@@ -517,7 +517,7 @@ StringUtils.replace("abaa", "a", "z", -1)  = "zbzz"
 #### `substringBetween`
 
 ```java
-public static String substringBetween(String str, String tag)
+public static String substringBetween(@Nullable String str, @Nullable String tag)
 ```
 
 Gets the String that is nested in between two instances of the
@@ -540,7 +540,7 @@ StringUtils.substringBetween("tagabctag", "tag") = "abc"
 #### `substringBetween`
 
 ```java
-public static String substringBetween(String str, String open, String close)
+public static String substringBetween(@Nullable String str, @Nullable String open, @Nullable String close)
 ```
 
 Gets the String that is nested in between two Strings.
@@ -568,7 +568,7 @@ StringUtils.substringBetween("yabczyabcz", "y", "z")   = "abc"
 #### `substringBefore`
 
 ```java
-public static String substringBefore(String str, String separator)
+public static String substringBefore(@Nullable String str, @Nullable String separator)
 ```
 
 Gets the substring before the first occurrence of a separator.
@@ -598,7 +598,7 @@ StringUtils.substringBefore("abc", null)  = "abc"
 #### `substringAfter`
 
 ```java
-public static String substringAfter(String str, String separator)
+public static String substringAfter(@Nullable String str, @Nullable String separator)
 ```
 
 Gets the substring after the first occurrence of a separator.
@@ -629,7 +629,7 @@ StringUtils.substringAfter("abc", "")    = "abc"
 #### `substringBeforeLast`
 
 ```java
-public static String substringBeforeLast(String str, String separator)
+public static String substringBeforeLast(@Nullable String str, @Nullable String separator)
 ```
 
 Gets the substring before the last occurrence of a separator.
@@ -659,7 +659,7 @@ StringUtils.substringBeforeLast("a", "")      = "a"
 #### `substringAfterLast`
 
 ```java
-public static String substringAfterLast(String str, String separator)
+public static String substringAfterLast(@Nullable String str, @Nullable String separator)
 ```
 
 Gets the substring after the last occurrence of a separator.
@@ -691,7 +691,7 @@ StringUtils.substringAfterLast("a", "z")     = ""
 #### `isNumeric`
 
 ```java
-public static boolean isNumeric(String str)
+public static boolean isNumeric(@Nullable String str)
 ```
 
 Checks if the String contains only unicode digits.
@@ -739,7 +739,7 @@ A whitespace character is defined as any character that returns `true` when pass
 #### `trimWhitespace`
 
 ```java
-public static String trimWhitespace(String str)
+public static String trimWhitespace(@Nullable String str)
 ```
 
 Trims leading and trailing whitespace from the given `String`.
@@ -763,7 +763,7 @@ If the input is `null` or empty, it will be returned as-is.
 #### `trimLeadingWhitespace`
 
 ```java
-public static String trimLeadingWhitespace(String str)
+public static String trimLeadingWhitespace(@Nullable String str)
 ```
 
 Trims leading whitespace from the given `String`.
@@ -787,7 +787,7 @@ If the input is `null` or empty, it will be returned as-is.
 #### `trimTrailingWhitespace`
 
 ```java
-public static String trimTrailingWhitespace(String str)
+public static String trimTrailingWhitespace(@Nullable String str)
 ```
 
 Trims trailing whitespace from the given `String`.

@@ -175,7 +175,7 @@ Constructs a `ValueHolder` with the specified initial value.
 #### `setValue`
 
 ```java
-public void setValue(V value)
+public void setValue(@Nullable V value)
 ```
 
 Sets the held value to the specified value.
@@ -203,7 +203,7 @@ Resets the held value to `null`.
 #### `of`
 
 ```java
-public static <V> ValueHolder<V> of(V value)
+public static <V> ValueHolder<V> of(@Nullable V value)
 ```
 
 Creates a new `ValueHolder` containing the specified value.

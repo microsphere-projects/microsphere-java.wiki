@@ -81,11 +81,11 @@ public StringToInputStreamConverter() {
 this(DEFAULT_CHARSET);
 }
 
-public StringToInputStreamConverter(String encoding) {
+public StringToInputStreamConverter(@Nonnull String encoding) {
 this(forName(encoding));
 }
 
-public StringToInputStreamConverter(Charset charset) {
+public StringToInputStreamConverter(@Nonnull Charset charset) {
 this.charset = charset;
 }
 

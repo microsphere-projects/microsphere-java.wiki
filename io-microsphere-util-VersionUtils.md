@@ -108,7 +108,7 @@ import io.microsphere.util.VersionUtils;
 #### `testCurrentJavaVersion`
 
 ```java
-public static boolean testCurrentJavaVersion(String operatorSymbol, Version comparedVersion)
+public static boolean testCurrentJavaVersion(@Nonnull String operatorSymbol, @Nullable Version comparedVersion)
 ```
 
 The latest `SourceVersion Java Release Version`
@@ -220,7 +220,7 @@ VersionUtils.testCurrentJavaVersion("
 #### `testCurrentJavaVersion`
 
 ```java
-public static boolean testCurrentJavaVersion(Version.Operator versionOperator, Version comparedVersion)
+public static boolean testCurrentJavaVersion(@Nullable Version.Operator versionOperator, @Nullable Version comparedVersion)
 ```
 
 Determine whether `#CURRENT_JAVA_VERSION current Java version` matches the specified version
@@ -228,7 +228,7 @@ Determine whether `#CURRENT_JAVA_VERSION current Java version` matches the speci
 #### `testVersion`
 
 ```java
-public static boolean testVersion(String baseVersion, String operatorSymbol, String comparedVersion)
+public static boolean testVersion(@Nullable String baseVersion, @Nullable String operatorSymbol, @Nullable String comparedVersion)
 ```
 
 Determines whether the specified base version matches the compared version based on the given operator symbol.
@@ -246,7 +246,7 @@ VersionUtils.testVersion("1.8", "", "1.7") == true
 #### `testVersion`
 
 ```java
-public static boolean testVersion(Version baseVersion, Version.Operator versionOperator, Version comparedVersion)
+public static boolean testVersion(@Nullable Version baseVersion, @Nullable Version.Operator versionOperator, @Nullable Version comparedVersion)
 ```
 
 Determine whether the base version matches the compared version

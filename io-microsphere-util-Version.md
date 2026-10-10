@@ -213,7 +213,7 @@ Minor and patch are defaulted to 0.
 #### `ge`
 
 ```java
-public boolean ge(Version that)
+public boolean ge(@Nullable Version that)
 ```
 
 Current `Version` is greater than or equal to that
@@ -221,7 +221,7 @@ Current `Version` is greater than or equal to that
 #### `isGreaterOrEqual`
 
 ```java
-public boolean isGreaterOrEqual(Version that)
+public boolean isGreaterOrEqual(@Nullable Version that)
 ```
 
 Current `Version` is greater than or equal to that
@@ -229,7 +229,7 @@ Current `Version` is greater than or equal to that
 #### `le`
 
 ```java
-public boolean le(Version that)
+public boolean le(@Nullable Version that)
 ```
 
 Current `Version` is less than or equal to that
@@ -237,7 +237,7 @@ Current `Version` is less than or equal to that
 #### `isLessOrEqual`
 
 ```java
-public boolean isLessOrEqual(Version that)
+public boolean isLessOrEqual(@Nullable Version that)
 ```
 
 Current `Version` is less than or equal to that
@@ -245,7 +245,7 @@ Current `Version` is less than or equal to that
 #### `compareTo`
 
 ```java
-public int compareTo(Version that)
+public int compareTo(@Nonnull Version that)
 ```
 
 Compares this version with another version for ordering.
@@ -295,7 +295,7 @@ Creates a `Version` with major, minor, and patch version numbers.
 #### `of`
 
 ```java
-public static Version of(int major, int minor, int patch, String preRelease)
+public static Version of(int major, int minor, int patch, @Nullable String preRelease)
 ```
 
 Creates a `Version` with major, minor, patch, and pre-release components.
@@ -307,7 +307,7 @@ Creates a `Version` with major, minor, patch, and pre-release components.
 #### `of`
 
 ```java
-public static Version of(String version)
+public static Version of(@Nonnull String version)
 ```
 
 Parses a version string and creates a `Version` instance.

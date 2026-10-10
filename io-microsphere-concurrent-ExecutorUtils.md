@@ -112,7 +112,7 @@ import io.microsphere.concurrent.ExecutorUtils;
 #### `shutdownOnExit`
 
 ```java
-public static void shutdownOnExit(Executor one, Executor... others)
+public static void shutdownOnExit(@Nullable Executor one, Executor... others)
 ```
 
 Registers a shutdown hook to gracefully shut down the given `Executor` instances when the JVM exits.
@@ -134,7 +134,7 @@ ExecutorUtils.shutdownOnExit(executor1, executor2);
 #### `shutdown`
 
 ```java
-public static boolean shutdown(Executor executor)
+public static boolean shutdown(@Nullable Executor executor)
 ```
 
 Attempts to shut down the given `Executor` if it is an instance of `ExecutorService`.
@@ -161,7 +161,7 @@ System.out.println("Executor shutdown: " + isShutdown); // Output: false
 #### `shutdown`
 
 ```java
-public static boolean shutdown(ExecutorService executorService)
+public static boolean shutdown(@Nullable ExecutorService executorService)
 ```
 
 Attempts to shut down the given `ExecutorService` gracefully.
