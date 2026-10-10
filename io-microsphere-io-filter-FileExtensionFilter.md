@@ -103,7 +103,7 @@ import io.microsphere.io.filter.FileExtensionFilter;
 #### `of`
 
 ```java
-public static FileExtensionFilter of(String extension)
+public static FileExtensionFilter of(@Nonnull String extension)
 ```
 
 Creates an instance of `FileExtensionFilter` by the given file extension

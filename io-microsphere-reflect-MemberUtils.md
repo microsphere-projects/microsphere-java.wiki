@@ -274,7 +274,7 @@ import io.microsphere.reflect.MemberUtils;
 #### `isStatic`
 
 ```java
-public static boolean isStatic(Member member)
+public static boolean isStatic(@Nullable Member member)
 ```
 
 The `Predicate` reference to `#isStatic(Member)`
@@ -329,7 +329,7 @@ boolean result4 = MemberUtils.isStatic(instanceMethod); // false
 #### `isAbstract`
 
 ```java
-public static boolean isAbstract(Member member)
+public static boolean isAbstract(@Nullable Member member)
 ```
 
 Checks whether the specified `Member` is declared as `abstract`.
@@ -359,7 +359,7 @@ boolean result4 = MemberUtils.isAbstract(concreteClass); // false
 #### `isNonStatic`
 
 ```java
-public static boolean isNonStatic(Member member)
+public static boolean isNonStatic(@Nullable Member member)
 ```
 
 Checks whether the specified `Member` is declared as non-static.
@@ -389,7 +389,7 @@ boolean result4 = MemberUtils.isNonStatic(instanceMethod); // true
 #### `isFinal`
 
 ```java
-public static boolean isFinal(Member member)
+public static boolean isFinal(@Nullable Member member)
 ```
 
 Checks whether the specified `Member` is declared as `final`.
@@ -419,7 +419,7 @@ boolean result4 = MemberUtils.isFinal(nonFinalMethod); // false
 #### `isPrivate`
 
 ```java
-public static boolean isPrivate(Member member)
+public static boolean isPrivate(@Nullable Member member)
 ```
 
 Checks whether the specified `Member` is declared as `private`.
@@ -449,7 +449,7 @@ boolean result4 = MemberUtils.isPrivate(defaultMethod); // false
 #### `isPublic`
 
 ```java
-public static boolean isPublic(Member member)
+public static boolean isPublic(@Nullable Member member)
 ```
 
 Checks whether the specified `Member` is declared as `public`.
@@ -475,7 +475,7 @@ boolean result3 = MemberUtils.isPublic(publicMethod); // true
 #### `isNonPrivate`
 
 ```java
-public static boolean isNonPrivate(Member member)
+public static boolean isNonPrivate(@Nullable Member member)
 ```
 
 check the specified `Member member` is non-private or not ?
@@ -483,7 +483,7 @@ check the specified `Member member` is non-private or not ?
 #### `asMember`
 
 ```java
-public static Member asMember(Object object)
+public static Member asMember(@Nullable Object object)
 ```
 
 Attempts to cast the provided object to an instance of `Member`.

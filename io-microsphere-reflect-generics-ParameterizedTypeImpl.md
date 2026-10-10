@@ -72,7 +72,7 @@ import io.microsphere.reflect.generics.ParameterizedTypeImpl;
 #### `of`
 
 ```java
-public static ParameterizedTypeImpl of(Class<?> rawType, Type... actualTypeArguments)
+public static ParameterizedTypeImpl of(@Nonnull Class<?> rawType, Type... actualTypeArguments)
 ```
 
 Static factory. Given a (generic) class, actual type arguments
@@ -95,7 +95,7 @@ bounds on the corresponding formal.
 #### `of`
 
 ```java
-public static ParameterizedTypeImpl of(Class<?> rawType, Type[] actualTypeArguments, Type ownerType)
+public static ParameterizedTypeImpl of(@Nonnull Class<?> rawType, @Nonnull Type[] actualTypeArguments, @Nullable Type ownerType)
 ```
 
 Static factory. Given a (generic) class, actual type arguments

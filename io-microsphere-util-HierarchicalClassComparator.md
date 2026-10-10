@@ -81,7 +81,7 @@ import io.microsphere.util.HierarchicalClassComparator;
 #### `compare`
 
 ```java
-public int compare(Class<?> o1, Class<?> o2)
+public int compare(@Nonnull Class<?> o1, @Nonnull Class<?> o2)
 ```
 
 The singleton for ascending order, from the top of the hierarchy to the bottom

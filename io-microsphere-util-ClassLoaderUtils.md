@@ -625,7 +625,7 @@ System.out.println("Loaded Classes: " + loadedClasses);
 #### `findLoadedClasses`
 
 ```java
-public static Set<Class<?>> findLoadedClasses(@Nullable ClassLoader classLoader, Iterable<String> classNames)
+public static Set<Class<?>> findLoadedClasses(@Nullable ClassLoader classLoader, @Nullable Iterable<String> classNames)
 ```
 
 Finds and returns a set of loaded classes for the given class names using the specified ClassLoader.
@@ -652,7 +652,7 @@ System.out.println("Loaded Classes: " + loadedClasses);
 #### `isLoadedClass`
 
 ```java
-public static boolean isLoadedClass(@Nullable ClassLoader classLoader, Class<?> type)
+public static boolean isLoadedClass(@Nullable ClassLoader classLoader, @Nonnull Class<?> type)
 ```
 
 Checks if the specified class is already loaded by the given ClassLoader or its parent hierarchy.
@@ -677,7 +677,7 @@ System.out.println("Is SomeClass loaded? " + isLoaded);
 #### `isLoadedClass`
 
 ```java
-public static boolean isLoadedClass(@Nullable ClassLoader classLoader, String className)
+public static boolean isLoadedClass(@Nullable ClassLoader classLoader, @Nullable String className)
 ```
 
 Checks if the specified class name is already loaded by the given ClassLoader or its parent hierarchy.
@@ -704,7 +704,7 @@ System.out.println("Is com.example.SomeClass loaded? " + isLoaded);
 #### `findLoadedClass`
 
 ```java
-public static Class<?> findLoadedClass(@Nullable ClassLoader classLoader, String className)
+public static Class<?> findLoadedClass(@Nullable ClassLoader classLoader, @Nullable String className)
 ```
 
 Finds a class that has already been loaded by the given `ClassLoader` or its parent hierarchy.
@@ -810,7 +810,7 @@ if (loadedClass != null) {
 #### `getResources`
 
 ```java
-public static Set<URL> getResources(@Nullable ClassLoader classLoader, @Nonnull ResourceType resourceType, String resourceName)
+public static Set<URL> getResources(@Nullable ClassLoader classLoader, @Nonnull ResourceType resourceType, @Nonnull String resourceName)
 ```
 
 Loads a `Class` with the specified name using the given `ClassLoader`.
@@ -832,7 +832,7 @@ attempts to resolve it as a primitive type before returning `null`.
 #### `getResources`
 
 ```java
-public static Set<URL> getResources(@Nullable ClassLoader classLoader, String resourceName)
+public static Set<URL> getResources(@Nullable ClassLoader classLoader, @Nonnull String resourceName)
 ```
 
 Retrieves a set of URLs representing resources with the specified name using the provided ClassLoader.
@@ -860,7 +860,7 @@ System.out.println("Resource URLs: " + resourceURLs);
 #### `getResource`
 
 ```java
-public static URL getResource(String resourceName)
+public static URL getResource(@Nonnull String resourceName)
 ```
 
 Get the resource URL under specified resource name using the default ClassLoader.
@@ -885,7 +885,7 @@ if (resourceUrl != null) {
 #### `getResource`
 
 ```java
-public static URL getResource(@Nullable ClassLoader classLoader, String resourceName)
+public static URL getResource(@Nullable ClassLoader classLoader, @Nonnull String resourceName)
 ```
 
 Retrieves a resource URL for the specified resource name using the provided ClassLoader.

@@ -102,7 +102,7 @@ import io.microsphere.reflect.AccessibleObjectUtils;
 #### `trySetAccessible`
 
 ```java
-public static boolean trySetAccessible(AccessibleObject accessibleObject)
+public static boolean trySetAccessible(@Nonnull AccessibleObject accessibleObject)
 ```
 
 The method name of `AccessibleObject#canAccess(Object)` since JDK 9
@@ -151,7 +151,7 @@ if (success) {
 #### `canAccess`
 
 ```java
-public static boolean canAccess(Object object, AccessibleObject accessibleObject)
+public static boolean canAccess(@Nullable Object object, @Nonnull AccessibleObject accessibleObject)
 ```
 
 Tests whether the caller can access the specified `AccessibleObject` with the given instance.

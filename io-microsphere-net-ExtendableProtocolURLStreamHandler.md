@@ -163,14 +163,14 @@ String packageName = appendHandlerPackage(currentClass);
 this.protocol = resolveConventionProtocol(packageName);
 }
 
-public ExtendableProtocolURLStreamHandler(String protocol) {
+public ExtendableProtocolURLStreamHandler(@Nonnull String protocol) {
 this.protocol = protocol;
 }
 
 #### `customizeSubProtocolURLConnectionFactories`
 
 ```java
-public void customizeSubProtocolURLConnectionFactories(Consumer<List<SubProtocolURLConnectionFactory>> factoriesCustomizer)
+public void customizeSubProtocolURLConnectionFactories(@Nonnull Consumer<List<SubProtocolURLConnectionFactory>> factoriesCustomizer)
 ```
 
 Initialize `SubProtocolURLConnectionFactory SubProtocolURLConnectionFactories`

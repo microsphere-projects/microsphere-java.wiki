@@ -102,7 +102,7 @@ import io.microsphere.util.CharSequenceComparator;
 #### `compare`
 
 ```java
-public int compare(CharSequence c1, CharSequence c2)
+public int compare(@Nullable CharSequence c1, @Nullable CharSequence c2)
 ```
 
 Compares two `CharSequence` instances lexicographically.

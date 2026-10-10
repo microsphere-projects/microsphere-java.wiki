@@ -117,7 +117,7 @@ import io.microsphere.io.scanner.SimpleFileScanner;
 #### `scan`
 
 ```java
-public Set<File> scan(File rootDirectory, boolean recursive)
+public Set<File> scan(@Nonnull File rootDirectory, boolean recursive)
 ```
 
 Singleton
@@ -133,7 +133,7 @@ Scan all `File` `Set` under root directory
 #### `scan`
 
 ```java
-public Set<File> scan(File rootDirectory, boolean recursive, IOFileFilter ioFileFilter)
+public Set<File> scan(@Nonnull File rootDirectory, boolean recursive, @Nonnull IOFileFilter ioFileFilter)
 ```
 
 Scan all `File` `Set` that are accepted by `IOFileFilter` under root directory

@@ -345,7 +345,7 @@ import io.microsphere.reflect.TypeUtils;
 #### `isClass`
 
 ```java
-public static boolean isClass(Object type)
+public static boolean isClass(@Nullable Object type)
 ```
 
 The property name for resolved generic types cache size : `"microsphere.reflect.resolved-generic-types.cache.size"`
@@ -369,7 +369,7 @@ The size of resolved generic types cache
 #### `isObjectClass`
 
 ```java
-public static boolean isObjectClass(Class<?> klass)
+public static boolean isObjectClass(@Nullable Class<?> klass)
 ```
 
 Checks if the given class is the `Object` class.
@@ -383,7 +383,7 @@ TypeUtils.isObjectClass(null); // returns false
 #### `isObjectType`
 
 ```java
-public static boolean isObjectType(Object type)
+public static boolean isObjectType(@Nullable Object type)
 ```
 
 Checks if the given object is the `Object` type.
@@ -397,7 +397,7 @@ TypeUtils.isObjectType(null); // returns false
 #### `isParameterizedType`
 
 ```java
-public static boolean isParameterizedType(Object type)
+public static boolean isParameterizedType(@Nullable Object type)
 ```
 
 Checks if the given object is an instance of `ParameterizedType`.
@@ -412,7 +412,7 @@ TypeUtils.isParameterizedType(null); // returns false
 #### `isTypeVariable`
 
 ```java
-public static boolean isTypeVariable(Object type)
+public static boolean isTypeVariable(@Nullable Object type)
 ```
 
 Checks if the given object is an instance of `TypeVariable`.
@@ -429,7 +429,7 @@ TypeUtils.isTypeVariable(null); // returns false
 #### `isWildcardType`
 
 ```java
-public static boolean isWildcardType(Object type)
+public static boolean isWildcardType(@Nullable Object type)
 ```
 
 Checks if the given object is an instance of `WildcardType`.
@@ -447,7 +447,7 @@ TypeUtils.isWildcardType(null); // returns false
 #### `isGenericArrayType`
 
 ```java
-public static boolean isGenericArrayType(Object type)
+public static boolean isGenericArrayType(@Nullable Object type)
 ```
 
 Checks if the given object is an instance of `GenericArrayType`.
@@ -468,7 +468,7 @@ TypeUtils.isGenericArrayType(null); // returns false
 #### `isActualType`
 
 ```java
-public static boolean isActualType(Type type)
+public static boolean isActualType(@Nullable Type type)
 ```
 
 Checks if the given type is a concrete actual type, which means it is either a `Class` or a
@@ -501,7 +501,7 @@ TypeUtils.isActualType(null); // returns false (null value)
 #### `getRawType`
 
 ```java
-public static Type getRawType(Type type)
+public static Type getRawType(@Nullable Type type)
 ```
 
 Gets the raw type of the specified `Type`, if it is a `ParameterizedType`.
@@ -525,7 +525,7 @@ TypeUtils.getRawType(null); // returns null
 #### `getRawClass`
 
 ```java
-public static Class<?> getRawClass(Type type)
+public static Class<?> getRawClass(@Nullable Type type)
 ```
 
 Gets the raw class of the specified `Type`, if it is a `ParameterizedType` or a `Class`.
@@ -549,7 +549,7 @@ TypeUtils.getRawClass(null); // returns null
 #### `isAssignableFrom`
 
 ```java
-public static boolean isAssignableFrom(Type superType, Type targetType)
+public static boolean isAssignableFrom(@Nullable Type superType, @Nullable Type targetType)
 ```
 
 Determines whether one type can be assigned from another type, similar to the semantics of
@@ -575,7 +575,7 @@ boolean assignable3 = TypeUtils.isAssignableFrom(stringType, integerType); // re
 #### `isAssignableFrom`
 
 ```java
-public static boolean isAssignableFrom(Class<?> superClass, Type targetType)
+public static boolean isAssignableFrom(@Nullable Class<?> superClass, @Nullable Type targetType)
 ```
 
 Checks whether the target type can be assigned to the given super class.
@@ -601,7 +601,7 @@ boolean isNullAssignable = TypeUtils.isAssignableFrom(Object.class, null); // re
 #### `resolveActualTypeArguments`
 
 ```java
-public static List<Type> resolveActualTypeArguments(Type type, Type baseType)
+public static List<Type> resolveActualTypeArguments(@Nullable Type type, @Nullable Type baseType)
 ```
 
 the semantics is same as `Class#isAssignableFrom(Class)`
@@ -609,7 +609,7 @@ the semantics is same as `Class#isAssignableFrom(Class)`
 #### `resolveActualTypeArgument`
 
 ```java
-public static Type resolveActualTypeArgument(Type type, Type baseType, int index)
+public static Type resolveActualTypeArgument(@Nullable Type type, @Nullable Type baseType, int index)
 ```
 
 Resolves the actual type argument at the specified index from the given type for a base type.
@@ -632,7 +632,7 @@ System.out.println(arg); // prints: java.lang.String
 #### `resolveActualTypeArgumentClasses`
 
 ```java
-public static List<Class> resolveActualTypeArgumentClasses(Type type, Type baseType)
+public static List<Class> resolveActualTypeArgumentClasses(@Nullable Type type, @Nullable Type baseType)
 ```
 
 Resolves the actual type argument classes used in the specified `type` for a given base type (class or interface).
@@ -655,7 +655,7 @@ System.out.println(args); // prints: [class java.lang.String, class java.lang.In
 #### `resolveActualTypeArgumentClass`
 
 ```java
-public static Class resolveActualTypeArgumentClass(Type type, Class baseType, int index)
+public static Class resolveActualTypeArgumentClass(@Nullable Type type, @Nullable Class baseType, int index)
 ```
 
 Resolves and returns the actual type argument class at the specified index from the given type for a base type.
@@ -679,7 +679,7 @@ System.out.println(argClass); // prints: class java.lang.String
 #### `resolveActualTypeArguments`
 
 ```java
-public static List<Type> resolveActualTypeArguments(Type type, Class baseClass)
+public static List<Type> resolveActualTypeArguments(@Nullable Type type, @Nullable Class baseClass)
 ```
 
 Resolves the actual type arguments used in the specified `type` for a given base class.
@@ -707,7 +707,7 @@ the class.
 #### `getAllGenericSuperclasses`
 
 ```java
-public static List<Type> getAllGenericSuperclasses(Type type)
+public static List<Type> getAllGenericSuperclasses(@Nullable Type type)
 ```
 
 Retrieves all generic superclasses of the given type, including its hierarchical superclasses.
@@ -731,7 +731,7 @@ List superclasses = TypeUtils.getAllGenericSuperclasses(type);
 #### `getAllGenericInterfaces`
 
 ```java
-public static List<Type> getAllGenericInterfaces(Type type)
+public static List<Type> getAllGenericInterfaces(@Nullable Type type)
 ```
 
 Retrieves all generic interfaces implemented by the given type, including those inherited from its superclasses.
@@ -754,7 +754,7 @@ List interfaces = TypeUtils.getAllGenericInterfaces(type);
 #### `getParameterizedTypes`
 
 ```java
-public static List<ParameterizedType> getParameterizedTypes(Type type)
+public static List<ParameterizedType> getParameterizedTypes(@Nullable Type type)
 ```
 
 Retrieves the parameterized types directly associated with the specified type,

@@ -535,7 +535,7 @@ import io.microsphere.net.URLUtils;
 #### `ofURL`
 
 ```java
-public static URL ofURL(String url)
+public static URL ofURL(@Nonnull String url)
 ```
 
 The default encoding : "UTF-8"
@@ -549,7 +549,7 @@ The empty array of `URL`
 #### `resolveArchiveEntryPath`
 
 ```java
-public static String resolveArchiveEntryPath(URL archiveFileURL)
+public static String resolveArchiveEntryPath(@Nonnull URL archiveFileURL)
 ```
 
 Resolves the archive entry path from the given URL.
@@ -574,7 +574,7 @@ System.out.println(entryPath); // Output: null
 #### `resolveBasePath`
 
 ```java
-public static String resolveBasePath(URL url)
+public static String resolveBasePath(@Nonnull URL url)
 ```
 
 Resolves the base path from the specified URL.
@@ -598,7 +598,7 @@ System.out.println(basePath); // Output: /path/to/archive.jar
 #### `resolveArchiveFile`
 
 ```java
-public static File resolveArchiveFile(URL resourceURL)
+public static File resolveArchiveFile(@Nonnull URL resourceURL)
 ```
 
 Resolves the archive file from the specified URL.
@@ -624,7 +624,7 @@ System.out.println(archiveFile.exists()); // Output: true (if the archive exists
 #### `normalizePath`
 
 ```java
-public static String normalizePath(final String path)
+public static String normalizePath(@Nullable final String path)
 ```
 
 Resolve the query parameters `Map` from specified URL. The parameter name is used as the key, and the list of parameter values is used as the value.
@@ -644,7 +644,7 @@ Map> params = resolveQueryParameters(url);
 #### `encode`
 
 ```java
-public static String encode(String value)
+public static String encode(@Nonnull String value)
 ```
 
 Encodes the provided string using URL encoding with the default encoding scheme.
@@ -680,7 +680,7 @@ try {
 #### `encode`
 
 ```java
-public static String encode(String value, String encoding)
+public static String encode(@Nonnull String value, @Nonnull String encoding)
 ```
 
 Translates a string into `application/x-www-form-urlencoded` format using a specific encoding scheme.
@@ -716,7 +716,7 @@ try {
 #### `decode`
 
 ```java
-public static String decode(String value)
+public static String decode(@Nonnull String value)
 ```
 
 Decodes a `application/x-www-form-urlencoded` string using the default encoding.
@@ -752,7 +752,7 @@ try {
 #### `decode`
 
 ```java
-public static String decode(String value, String encoding)
+public static String decode(@Nonnull String value, @Nonnull String encoding)
 ```
 
 Decodes a `application/x-www-form-urlencoded` string using a specific encoding scheme. The supplied
@@ -785,7 +785,7 @@ try {
 #### `isDirectoryURL`
 
 ```java
-public static boolean isDirectoryURL(URL url)
+public static boolean isDirectoryURL(@Nullable URL url)
 ```
 
 Determines whether the specified URL refers to a directory.
@@ -817,7 +817,7 @@ System.out.println(isDirectory); // Output: false
 #### `isJarURL`
 
 ```java
-public static boolean isJarURL(URL url)
+public static boolean isJarURL(@Nonnull URL url)
 ```
 
 Determines if the provided URL refers to a JAR file.
@@ -849,7 +849,7 @@ System.out.println(result); // Output: false
 #### `isArchiveURL`
 
 ```java
-public static boolean isArchiveURL(URL url)
+public static boolean isArchiveURL(@Nonnull URL url)
 ```
 
 Determines if the provided URL refers to an archive.
@@ -886,7 +886,7 @@ System.out.println(result); // Output: false (if the file cannot be opened as a 
 #### `isArchiveProtocol`
 
 ```java
-public static boolean isArchiveProtocol(String protocol)
+public static boolean isArchiveProtocol(@Nullable String protocol)
 ```
 
 Determines whether the specified protocol represents an archive type.
@@ -948,7 +948,7 @@ System.out.println(result); // Output: /home/docs/file.txt
 #### `buildMatrixString`
 
 ```java
-public static String buildMatrixString(Map<String, List<String>> matrixParameters)
+public static String buildMatrixString(@Nullable Map<String, List<String>> matrixParameters)
 ```
 
 Builds a matrix string from the provided map of matrix parameters.
@@ -979,7 +979,7 @@ System.out.println(result == null); // Output: true
 #### `buildMatrixString`
 
 ```java
-public static String buildMatrixString(String name, String... values)
+public static String buildMatrixString(@Nullable String name, String... values)
 ```
 
 Builds a matrix parameter string in the format ";name=value1;name=value2..." from the provided values.
@@ -1009,7 +1009,7 @@ System.out.println(result == null); // Output: true
 #### `toExternalForm`
 
 ```java
-public static String toExternalForm(URL url)
+public static String toExternalForm(@Nonnull URL url)
 ```
 
 Converts the provided `URL` to its external form as a string, including all components such as protocol,
@@ -1049,7 +1049,7 @@ System.out.println(externalForm); // Output: http://example.com/path?queryKey=qu
 #### `getSubProtocol`
 
 ```java
-public static String getSubProtocol(String url)
+public static String getSubProtocol(@Nonnull String url)
 ```
 
 Extracts the first sub-protocol value from the specified URL string.
@@ -1080,7 +1080,7 @@ System.out.println(subProtocol); // Output: null
 #### `resolveSubProtocols`
 
 ```java
-public static List<String> resolveSubProtocols(URL url)
+public static List<String> resolveSubProtocols(@Nonnull URL url)
 ```
 
 Resolves the list of sub-protocols from the specified `URL`.
@@ -1113,7 +1113,7 @@ System.out.println(subProtocols); // Output: []
 #### `resolveSubProtocols`
 
 ```java
-public static List<String> resolveSubProtocols(String url)
+public static List<String> resolveSubProtocols(@Nonnull String url)
 ```
 
 Resolves the list of sub-protocols from the specified URL string.

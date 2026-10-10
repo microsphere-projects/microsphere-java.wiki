@@ -796,7 +796,7 @@ import io.microsphere.util.AnnotationUtils;
 #### `isType`
 
 ```java
-public static boolean isType(AnnotatedElement annotatedElement)
+public static boolean isType(@Nullable AnnotatedElement annotatedElement)
 ```
 
 A list of annotation types that are considered native to the Java language.
@@ -818,7 +818,7 @@ structural or metadata purposes. They include:
 #### `isSameType`
 
 ```java
-public static boolean isSameType(Annotation annotation, Class<? extends Annotation> annotationType)
+public static boolean isSameType(@Nullable Annotation annotation, @Nullable Class<? extends Annotation> annotationType)
 ```
 
 Checks whether the specified annotation is of the given annotation type.
@@ -833,7 +833,7 @@ This method compares the type of the provided annotation with the expected annot
 #### `findAnnotation`
 
 ```java
-public static <A extends Annotation> A findAnnotation(AnnotatedElement annotatedElement, Class<A> annotationType)
+public static <A extends Annotation> A findAnnotation(@Nullable AnnotatedElement annotatedElement, @Nullable Class<A> annotationType)
 ```
 
 Finds the annotation of the specified type that is directly or indirectly
@@ -850,7 +850,7 @@ direct annotations and meta-annotations (annotations on annotations).
 #### `findAnnotation`
 
 ```java
-public static <A extends Annotation> A findAnnotation(AnnotatedElement annotatedElement,
+public static <A extends Annotation> A findAnnotation(@Nullable AnnotatedElement annotatedElement,
                                                           Predicate<? super Annotation>... annotationFilters)
 ```
 
@@ -868,8 +868,8 @@ The search includes directly declared annotations but does not include meta-anno
 #### `isMetaAnnotation`
 
 ```java
-public static boolean isMetaAnnotation(Annotation annotation,
-                                           Class<? extends Annotation> metaAnnotationType)
+public static boolean isMetaAnnotation(@Nullable Annotation annotation,
+                                           @Nullable Class<? extends Annotation> metaAnnotationType)
 ```
 
 Checks whether the specified annotation is a meta-annotation, which means it's used to annotate other annotations.
@@ -884,7 +884,7 @@ A meta-annotation is an annotation that applies to another annotation type rathe
 #### `isMetaAnnotation`
 
 ```java
-public static boolean isMetaAnnotation(Annotation annotation,
+public static boolean isMetaAnnotation(@Nullable Annotation annotation,
                                            Class<? extends Annotation>... metaAnnotationTypes)
 ```
 
@@ -900,8 +900,8 @@ A meta-annotation is an annotation that applies to another annotation type rathe
 #### `isMetaAnnotation`
 
 ```java
-public static boolean isMetaAnnotation(Annotation annotation,
-                                           Iterable<Class<? extends Annotation>> metaAnnotationTypes)
+public static boolean isMetaAnnotation(@Nullable Annotation annotation,
+                                           @Nullable Iterable<Class<? extends Annotation>> metaAnnotationTypes)
 ```
 
 Checks whether the specified annotation is a meta-annotation, which means it's used to annotate other annotations.
@@ -922,8 +922,8 @@ System.out.println(result); // false, because Target is not annotated with any m
 #### `isMetaAnnotation`
 
 ```java
-public static boolean isMetaAnnotation(Class<? extends Annotation> annotationType,
-                                           Class<? extends Annotation> metaAnnotationType)
+public static boolean isMetaAnnotation(@Nullable Class<? extends Annotation> annotationType,
+                                           @Nullable Class<? extends Annotation> metaAnnotationType)
 ```
 
 Checks whether the specified annotation type is a meta-annotation.
@@ -939,7 +939,7 @@ typically used to define composed annotations or custom structured annotations.
 #### `isMetaAnnotation`
 
 ```java
-public static boolean isMetaAnnotation(Class<? extends Annotation> annotationType,
+public static boolean isMetaAnnotation(@Nullable Class<? extends Annotation> annotationType,
                                            Class<? extends Annotation>... metaAnnotationTypes)
 ```
 
@@ -955,8 +955,8 @@ A meta-annotation is an annotation that applies to another annotation type rathe
 #### `isMetaAnnotation`
 
 ```java
-public static boolean isMetaAnnotation(Class<? extends Annotation> annotationType,
-                                           Iterable<Class<? extends Annotation>> metaAnnotationTypes)
+public static boolean isMetaAnnotation(@Nullable Class<? extends Annotation> annotationType,
+                                           @Nullable Iterable<Class<? extends Annotation>> metaAnnotationTypes)
 ```
 
 Checks whether the specified annotation type is a meta-annotation, which means it's used to annotate other annotations.
@@ -971,7 +971,7 @@ A meta-annotation is an annotation that applies to another annotation type rathe
 #### `getAllDeclaredAnnotations`
 
 ```java
-public static List<Annotation> getAllDeclaredAnnotations(AnnotatedElement annotatedElement)
+public static List<Annotation> getAllDeclaredAnnotations(@Nullable AnnotatedElement annotatedElement)
 ```
 
 Retrieves all declared annotations from the specified `AnnotatedElement`, including those from its hierarchy,
@@ -988,7 +988,7 @@ to a class, method, or field, including those inherited from superclasses.
 #### `getDeclaredAnnotations`
 
 ```java
-public static List<Annotation> getDeclaredAnnotations(AnnotatedElement annotatedElement)
+public static List<Annotation> getDeclaredAnnotations(@Nullable AnnotatedElement annotatedElement)
 ```
 
 Retrieves the annotations that are *directly declared* on the specified `AnnotatedElement`.
@@ -1003,7 +1003,7 @@ This method returns only the annotations directly present on the element itself,
 #### `findAllDeclaredAnnotations`
 
 ```java
-public static List<Annotation> findAllDeclaredAnnotations(AnnotatedElement annotatedElement,
+public static List<Annotation> findAllDeclaredAnnotations(@Nullable AnnotatedElement annotatedElement,
                                                               Predicate<? super Annotation>... annotationsToFilter)
 ```
 
@@ -1021,7 +1021,7 @@ to a class, method, or field, including those inherited from superclasses.
 #### `findAllDeclaredAnnotations`
 
 ```java
-public static List<Annotation> findAllDeclaredAnnotations(Class<?> type, Predicate<? super Annotation>... annotationsToFilter)
+public static List<Annotation> findAllDeclaredAnnotations(@Nullable Class<?> type, Predicate<? super Annotation>... annotationsToFilter)
 ```
 
 Retrieves all declared annotations from the specified `Class`, including those from its hierarchy,
@@ -1039,7 +1039,7 @@ even if it appears in multiple levels of the class hierarchy.
 #### `findDeclaredAnnotations`
 
 ```java
-public static List<Annotation> findDeclaredAnnotations(AnnotatedElement annotatedElement,
+public static List<Annotation> findDeclaredAnnotations(@Nullable AnnotatedElement annotatedElement,
                                                            Predicate<? super Annotation>... annotationsToFilter)
 ```
 
@@ -1055,7 +1055,7 @@ This method returns only the annotations directly present on the element itself,
 #### `filterAnnotations`
 
 ```java
-public static List<Annotation> filterAnnotations(Annotation[] annotations,
+public static List<Annotation> filterAnnotations(@Nullable Annotation[] annotations,
                                                      Predicate<? super Annotation>... annotationsToFilter)
 ```
 
@@ -1073,7 +1073,7 @@ it returns an empty list.
 #### `filterAnnotations`
 
 ```java
-public static List<Annotation> filterAnnotations(List<Annotation> annotations,
+public static List<Annotation> filterAnnotations(@Nullable List<Annotation> annotations,
                                                      Predicate<? super Annotation>... annotationsToFilter)
 ```
 
@@ -1090,7 +1090,7 @@ If any of the filters reject an annotation, it is excluded from the result.
 #### `findAttributeValue`
 
 ```java
-public static <T> T findAttributeValue(Annotation[] annotations, String attributeName)
+public static <T> T findAttributeValue(@Nonnull Annotation[] annotations, @Nullable String attributeName)
 ```
 
 Finds the value of the specified attribute from the given array of annotations.
@@ -1106,7 +1106,7 @@ named attribute from each. It returns the first non-null value found.
 #### `getAttributeValue`
 
 ```java
-public static <T> T getAttributeValue(Annotation annotation, String attributeName)
+public static <T> T getAttributeValue(@Nonnull Annotation annotation, @Nullable String attributeName)
 ```
 
 Retrieves the value of the specified attribute from the given annotation.
@@ -1122,7 +1122,7 @@ and then invokes it on the provided annotation instance to get the attribute val
 #### `exists`
 
 ```java
-public static boolean exists(Annotation[] annotations, Class<? extends Annotation> annotationType)
+public static boolean exists(@Nullable Annotation[] annotations, @Nullable Class<? extends Annotation> annotationType)
 ```
 
 Retrieves a map of attribute names to their corresponding values from the specified annotation.

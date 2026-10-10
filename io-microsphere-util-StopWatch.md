@@ -309,7 +309,7 @@ import io.microsphere.util.StopWatch;
 #### `start`
 
 ```java
-public void start(String taskName)
+public void start(@Nonnull String taskName)
 ```
 
 Identifier of this `StopWatch`.
@@ -345,7 +345,7 @@ Constructs a new `StopWatch` with the given identifier.
 #### `start`
 
 ```java
-public void start(String taskName, boolean reentrant)
+public void start(@Nonnull String taskName, boolean reentrant)
 ```
 
 Starts a new task with the given name and reentrancy control.
@@ -462,7 +462,7 @@ Returns the total elapsed time of all completed tasks in nanoseconds.
 #### `getTotalTime`
 
 ```java
-public long getTotalTime(TimeUnit timeUnit)
+public long getTotalTime(@Nonnull TimeUnit timeUnit)
 ```
 
 Returns the total elapsed time of all completed tasks, converted to the specified time unit.
@@ -478,7 +478,7 @@ Returns the total elapsed time of all completed tasks, converted to the specifie
 #### `start`
 
 ```java
-public static Task start(String taskName)
+public static Task start(@Nullable String taskName)
 ```
 
 Represents a named task tracked by a `StopWatch`. Each task records its start time
@@ -501,7 +501,7 @@ single stop watch's running task list.
 #### `start`
 
 ```java
-public static Task start(String taskName, boolean reentrant)
+public static Task start(@Nullable String taskName, boolean reentrant)
 ```
 
 Creates and starts a new task with the given name and reentrancy setting.

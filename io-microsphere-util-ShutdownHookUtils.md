@@ -289,7 +289,7 @@ if (hasMyHook) {
 #### `filterShutdownHookThreads`
 
 ```java
-public static Set<Thread> filterShutdownHookThreads(Predicate<? super Thread> hookThreadFilter)
+public static Set<Thread> filterShutdownHookThreads(@Nonnull Predicate<? super Thread> hookThreadFilter)
 ```
 
 Filters and returns a set of registered JVM shutdown hook threads based on the provided predicate.
@@ -318,7 +318,7 @@ customShutdownHooks.forEach(System.out::println);
 #### `filterShutdownHookThreads`
 
 ```java
-public static Set<Thread> filterShutdownHookThreads(Predicate<? super Thread> hookThreadFilter, boolean removed)
+public static Set<Thread> filterShutdownHookThreads(@Nonnull Predicate<? super Thread> hookThreadFilter, boolean removed)
 ```
 
 Filters and returns a set of registered JVM shutdown hook threads based on the provided predicate.

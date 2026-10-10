@@ -120,7 +120,7 @@ import io.microsphere.invoke.MethodHandleUtils;
 #### `lookup`
 
 ```java
-public static Lookup lookup(Class<?> requestedClass)
+public static Lookup lookup(@Nonnull Class<?> requestedClass)
 ```
 
 A single-bit mask representing `module` access,
@@ -142,7 +142,7 @@ previous lookup class` is always `null`.
 #### `lookup`
 
 ```java
-public static Lookup lookup(Class<?> requestedClass, LookupMode... lookupModes)
+public static Lookup lookup(@Nonnull Class<?> requestedClass, LookupMode... lookupModes)
 ```
 
 Create an instance of `Lookup` by the specified lookup class
@@ -151,7 +151,7 @@ with `#ALL_MODES all access (public, private, protected and package)`
 #### `findVirtual`
 
 ```java
-public static MethodHandle findVirtual(Class<?> requestedClass, String methodName, Class... parameterTypes)
+public static MethodHandle findVirtual(@Nullable Class<?> requestedClass, @Nullable String methodName, Class... parameterTypes)
 ```
 
 The convenient method to find `Lookup#findVirtual(Class, String, MethodType)`
@@ -159,7 +159,7 @@ The convenient method to find `Lookup#findVirtual(Class, String, MethodType)`
 #### `findStatic`
 
 ```java
-public static MethodHandle findStatic(Class<?> requestedClass, String methodName, Class... parameterTypes)
+public static MethodHandle findStatic(@Nullable Class<?> requestedClass, @Nullable String methodName, Class... parameterTypes)
 ```
 
 The convenient method to find `Lookup#findStatic(Class, String, MethodType)`
@@ -167,7 +167,7 @@ The convenient method to find `Lookup#findStatic(Class, String, MethodType)`
 #### `handleInvokeExactFailure`
 
 ```java
-public static void handleInvokeExactFailure(Throwable e, MethodHandle methodHandle, Object... args)
+public static void handleInvokeExactFailure(@Nullable Throwable e, @Nullable MethodHandle methodHandle, Object... args)
 ```
 
 handle the failure of `MethodHandle#invokeExact(Object...)`

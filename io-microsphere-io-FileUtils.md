@@ -89,7 +89,7 @@ import io.microsphere.io.FileUtils;
 #### `getFileExtension`
 
 ```java
-public static String getFileExtension(String fileName)
+public static String getFileExtension(@Nullable String fileName)
 ```
 
 Gets the extension of a file name, if any.
@@ -106,7 +106,7 @@ Gets the extension of a file name, if any.
 #### `deleteDirectory`
 
 ```java
-public static int deleteDirectory(File directory)
+public static int deleteDirectory(@Nonnull File directory)
 ```
 
 Deletes a directory and returns the number of deleted files and directories.
@@ -124,7 +124,7 @@ If the directory does not exist, it is considered already deleted, and this meth
 #### `cleanDirectory`
 
 ```java
-public static int cleanDirectory(File directory)
+public static int cleanDirectory(@Nullable File directory)
 ```
 
 Cleans a directory by deleting all files and sub-directories without deleting the directory itself.
@@ -145,7 +145,7 @@ System.out.println("Deleted " + deletedCount + " files/directories.");
 #### `forceDelete`
 
 ```java
-public static int forceDelete(File file)
+public static int forceDelete(@Nonnull File file)
 ```
 
 Deletes a file or directory and all its contents recursively.
@@ -165,7 +165,7 @@ then deletes the directory itself. If it's a regular file, it deletes that singl
 #### `forceDeleteOnExit`
 
 ```java
-public static void forceDeleteOnExit(File file)
+public static void forceDeleteOnExit(@Nonnull File file)
 ```
 
 Schedules a file or directory for deletion on JVM exit.
@@ -183,7 +183,7 @@ then schedules the directory itself. If it's a regular file, it schedules that s
 #### `deleteDirectoryOnExit`
 
 ```java
-public static void deleteDirectoryOnExit(File directory)
+public static void deleteDirectoryOnExit(@Nonnull File directory)
 ```
 
 Schedules a directory for deletion on JVM exit, including all its contents.
@@ -202,7 +202,7 @@ and subdirectories for deletion.
 #### `listFiles`
 
 ```java
-public static File[] listFiles(File directory)
+public static File[] listFiles(@Nullable File directory)
 ```
 
 Schedules all files and subdirectories within the given directory for deletion on JVM exit.
@@ -222,7 +222,7 @@ a symbolic link, its contents will not be processed.
 #### `isSymlink`
 
 ```java
-public static boolean isSymlink(File file)
+public static boolean isSymlink(@Nonnull File file)
 ```
 
 Determines if the provided `File` is a symbolic link.
@@ -236,7 +236,7 @@ Determines if the provided `File` is a symbolic link.
 #### `getCanonicalFile`
 
 ```java
-public static File getCanonicalFile(File file)
+public static File getCanonicalFile(@Nonnull File file)
 ```
 
 Returns the canonical form of the specified `File`.

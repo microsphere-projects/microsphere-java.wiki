@@ -133,7 +133,7 @@ import io.microsphere.nio.file.Files;
 #### `readLines`
 
 ```java
-public static String[] readLines(File file)
+public static String[] readLines(@Nonnull File file)
 ```
 
 Reads all lines from the given file and returns them as an array of strings,
@@ -160,7 +160,7 @@ try {
 #### `readLines`
 
 ```java
-public static String[] readLines(File file, Charset charset)
+public static String[] readLines(@Nonnull File file, @Nullable Charset charset)
 ```
 
 Reads all lines from the given file and returns them as an array of strings,
@@ -188,7 +188,7 @@ try {
 #### `readLines`
 
 ```java
-public static String[] readLines(Path filePath)
+public static String[] readLines(@Nonnull Path filePath)
 ```
 
 Reads all lines from the given file path and returns them as an array of strings,
@@ -215,7 +215,7 @@ try {
 #### `readLines`
 
 ```java
-public static String[] readLines(Path filePath, Charset charset)
+public static String[] readLines(@Nonnull Path filePath, @Nullable Charset charset)
 ```
 
 Reads all lines from the given file path and returns them as an array of strings,

@@ -426,7 +426,7 @@ if (field != null) {
 #### `findField`
 
 ```java
-public static Field findField(@Nonnull Class<?> klass, @Nonnull String fieldName)
+public static Field findField(@Nullable Class<?> klass, @Nonnull String fieldName)
 ```
 
 Finds a `Field` in the specified class by its name.
@@ -506,7 +506,7 @@ if (field != null) {
 #### `getStaticFieldValue`
 
 ```java
-public static <T> T getStaticFieldValue(@Nonnull Class<?> klass, @Nonnull String fieldName)
+public static <T> T getStaticFieldValue(@Nullable Class<?> klass, @Nonnull String fieldName)
 ```
 
 Retrieves the value of a static field from the specified class.
@@ -533,7 +533,7 @@ System.out.println("Field value: " + value);  // Output: Field value: Hello, Wor
 #### `getStaticFieldValue`
 
 ```java
-public static <T> T getStaticFieldValue(boolean forceAccess, @Nonnull Class<?> klass, @Nonnull String fieldName)
+public static <T> T getStaticFieldValue(boolean forceAccess, @Nullable Class<?> klass, @Nonnull String fieldName)
 ```
 
 Retrieves the value of a static field from the specified class, optionally forcing accessibility.
@@ -601,7 +601,7 @@ System.out.println(port);  // Output: 8080
 #### `setStaticFieldValue`
 
 ```java
-public static <V> V setStaticFieldValue(@Nonnull Class<?> klass, @Nonnull String fieldName, @Nullable V fieldValue)
+public static <V> V setStaticFieldValue(@Nullable Class<?> klass, @Nonnull String fieldName, @Nullable V fieldValue)
 ```
 
 Sets the value of a static field in the specified class.
@@ -627,7 +627,7 @@ System.out.println("Updated field value: " + value);  // Output: Updated field v
 #### `setStaticFieldValue`
 
 ```java
-public static <V> V setStaticFieldValue(boolean forceAccess, @Nonnull Class<?> klass, @Nonnull String fieldName, @Nullable V fieldValue)
+public static <V> V setStaticFieldValue(boolean forceAccess, @Nullable Class<?> klass, @Nonnull String fieldName, @Nullable V fieldValue)
 ```
 
 Sets the value of a static field in the specified class, optionally forcing accessibility.

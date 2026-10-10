@@ -192,7 +192,7 @@ import io.microsphere.util.jar.JarUtils;
 #### `toJarFile`
 
 ```java
-public static JarFile toJarFile(URL jarURL)
+public static JarFile toJarFile(@Nonnull URL jarURL)
 ```
 
 The resource path of Manifest file in JAR archive.
@@ -219,7 +219,7 @@ JarFile jarFile = JarUtils.toJarFile(jarURL);
 #### `resolveRelativePath`
 
 ```java
-public static String resolveRelativePath(URL jarURL)
+public static String resolveRelativePath(@Nonnull URL jarURL)
 ```
 
 Assert `jarURL` argument is valid , only supported protocols : `ProtocolConstants#JAR_PROTOCOL jar` and
@@ -228,7 +228,7 @@ Assert `jarURL` argument is valid , only supported protocols : `ProtocolConstant
 #### `resolveJarAbsolutePath`
 
 ```java
-public static String resolveJarAbsolutePath(URL jarURL)
+public static String resolveJarAbsolutePath(@Nonnull URL jarURL)
 ```
 
 Resolves the absolute path of the JAR file from the provided URL.
@@ -250,7 +250,7 @@ System.out.println(absolutePath);  // Output: /path/to/file.jar
 #### `filter`
 
 ```java
-public static List<JarEntry> filter(JarFile jarFile, JarEntryFilter jarEntryFilter)
+public static List<JarEntry> filter(@Nullable JarFile jarFile, @Nullable JarEntryFilter jarEntryFilter)
 ```
 
 Filters the entries of a JAR file based on the provided `JarEntryFilter`.
@@ -269,7 +269,7 @@ List filteredEntries = JarUtils.filter(jarFile, classFileFilter);
 #### `findJarEntry`
 
 ```java
-public static JarEntry findJarEntry(URL jarURL)
+public static JarEntry findJarEntry(@Nonnull URL jarURL)
 ```
 
 Filters the given iterable of `JarEntry` instances using the specified `JarEntryFilter`.
@@ -283,7 +283,7 @@ Filters the given iterable of `JarEntry` instances using the specified `JarEntry
 #### `extract`
 
 ```java
-public static void extract(File jarSourceFile, File targetDirectory)
+public static void extract(@Nonnull File jarSourceFile, @Nonnull File targetDirectory)
 ```
 
 Extracts the contents of the specified JAR file to the given target directory.
@@ -305,7 +305,7 @@ JarUtils.extract(jarFile, outputDir);
 #### `extract`
 
 ```java
-public static void extract(File jarSourceFile, File targetDirectory, JarEntryFilter jarEntryFilter)
+public static void extract(@Nonnull File jarSourceFile, @Nonnull File targetDirectory, @Nullable JarEntryFilter jarEntryFilter)
 ```
 
 Extracts the contents of the specified JAR file to the given target directory, optionally filtering entries.
@@ -333,7 +333,7 @@ JarUtils.extract(jarFile, outputDir, classFileFilter);
 #### `extract`
 
 ```java
-public static void extract(JarFile jarFile, File targetDirectory, JarEntryFilter jarEntryFilter)
+public static void extract(@Nullable JarFile jarFile, @Nonnull File targetDirectory, @Nullable JarEntryFilter jarEntryFilter)
 ```
 
 Extracts entries from a JAR file to the specified target directory, optionally filtering which entries to extract.
@@ -389,7 +389,7 @@ JarUtils.extract(jarURL, outputDir, classFileFilter);
 #### `isDirectoryEntry`
 
 ```java
-public static boolean isDirectoryEntry(URL url)
+public static boolean isDirectoryEntry(@Nonnull URL url)
 ```
 
 Determines whether the specified URL points to a directory entry within a JAR file.

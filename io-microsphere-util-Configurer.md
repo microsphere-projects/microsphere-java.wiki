@@ -283,7 +283,7 @@ import io.microsphere.util.Configurer;
 #### `value`
 
 ```java
-public <T> Configurer<T> value(T value)
+public <T> Configurer<T> value(@Nullable T value)
 ```
 
 Constructs a `Configurer` with the specified name and no initial value.
@@ -297,7 +297,7 @@ The value can be set later using `#value(Object)` or `#value(Supplier)`.
 #### `value`
 
 ```java
-public <T> Configurer<T> value(Supplier<T> valueSupplier)
+public <T> Configurer<T> value(@Nonnull Supplier<T> valueSupplier)
 ```
 
 Creates a new `Configurer` with the same name and a value eagerly resolved
@@ -312,7 +312,7 @@ from the given `Supplier`, replacing the current configuration value.
 #### `compare`
 
 ```java
-public Configurer<T> compare(Supplier<T> comparedValueSupplier)
+public Configurer<T> compare(@Nonnull Supplier<T> comparedValueSupplier)
 ```
 
 Compares the current value with a value resolved from the given `Supplier`.
@@ -328,7 +328,7 @@ to indicate that no change has occurred.
 #### `compare`
 
 ```java
-public Configurer<T> compare(T comparedValue)
+public Configurer<T> compare(@Nullable T comparedValue)
 ```
 
 Compares the current value with the given value. If both values are equal, the current
@@ -345,7 +345,7 @@ This is useful for avoiding unnecessary updates when the value has not changed.
 #### `on`
 
 ```java
-public Configurer<T> on(Predicate<? super T> predicate)
+public Configurer<T> on(@Nonnull Predicate<? super T> predicate)
 ```
 
 Filters the current value using the given `Predicate`. If the predicate evaluates
@@ -360,7 +360,7 @@ operations in the chain will be skipped.
 #### `as`
 
 ```java
-public <R> Configurer<R> as(Function<T, R> function)
+public <R> Configurer<R> as(@Nonnull Function<T, R> function)
 ```
 
 Converts the current value to a new type using the given `Function`.
@@ -377,7 +377,7 @@ the resulting configurer will hold a `null` value.
 #### `apply`
 
 ```java
-public void apply(Consumer<T> valueConsumer)
+public void apply(@Nonnull Consumer<T> valueConsumer)
 ```
 
 Terminal operation that applies the given `Consumer` to the current value if it is
@@ -394,7 +394,7 @@ operation, the consumer is not invoked. This method always logs the outcome.
 #### `configure`
 
 ```java
-public static <T> Configurer<T> configure(String name)
+public static <T> Configurer<T> configure(@Nonnull String name)
 ```
 
 Creates a new `Configurer` with the specified name and no initial value.
@@ -410,7 +410,7 @@ The value can be set later using `#value(Object)` or `#value(Supplier)`.
 #### `configure`
 
 ```java
-public static <T> Configurer<T> configure(String name, T value)
+public static <T> Configurer<T> configure(@Nonnull String name, @Nullable T value)
 ```
 
 Creates a new `Configurer` with the specified name and initial value.
@@ -424,7 +424,7 @@ Creates a new `Configurer` with the specified name and initial value.
 #### `configure`
 
 ```java
-public static <T> Configurer<T> configure(String name, Supplier<T> valueSupplier)
+public static <T> Configurer<T> configure(@Nonnull String name, @Nonnull Supplier<T> valueSupplier)
 ```
 
 Creates a new `Configurer` with the specified name and a value eagerly resolved
@@ -439,7 +439,7 @@ from the given `Supplier`.
 #### `configure`
 
 ```java
-public static <T> Configurer<T> configure(T value)
+public static <T> Configurer<T> configure(@Nullable T value)
 ```
 
 Creates a new unnamed `Configurer` with the specified value.
@@ -453,7 +453,7 @@ Creates a new unnamed `Configurer` with the specified value.
 #### `configure`
 
 ```java
-public static <T> Configurer<T> configure(Supplier<T> valueSupplier)
+public static <T> Configurer<T> configure(@Nonnull Supplier<T> valueSupplier)
 ```
 
 Creates a new unnamed `Configurer` with a value eagerly resolved from the given

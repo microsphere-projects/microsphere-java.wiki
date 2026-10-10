@@ -81,7 +81,7 @@ import io.microsphere.internal.reflect.ConstantPoolUtils;
 #### `getClassRefIndexAt`
 
 ```java
-public static Integer getClassRefIndexAt(Class<?> targetClass, int index)
+public static Integer getClassRefIndexAt(@Nonnull Class<?> targetClass, int index)
 ```
 
 The class name of `sun.reflect.ConstantPool`

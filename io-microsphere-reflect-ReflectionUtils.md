@@ -256,7 +256,7 @@ the `StackTraceElement` approach.
 #### `isInaccessibleObjectException`
 
 ```java
-public static boolean isInaccessibleObjectException(Throwable failure)
+public static boolean isInaccessibleObjectException(@Nullable Throwable failure)
 ```
 
 Reads all non-static fields of the given object and returns them as a map.
@@ -300,7 +300,7 @@ Map result = ReflectionUtils.readFieldsAsMap(person);
 #### `isInaccessibleObjectException`
 
 ```java
-public static boolean isInaccessibleObjectException(Class<?> throwableClass)
+public static boolean isInaccessibleObjectException(@Nullable Class<?> throwableClass)
 ```
 
 Checks whether the specified `Class` represents

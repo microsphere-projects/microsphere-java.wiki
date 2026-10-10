@@ -209,7 +209,7 @@ import io.microsphere.util.ExceptionUtils;
 #### `getStackTrace`
 
 ```java
-public static String getStackTrace(Throwable throwable)
+public static String getStackTrace(@Nonnull Throwable throwable)
 ```
 
 Gets the stack trace from a Throwable as a String.
@@ -233,7 +233,7 @@ unless the specified throwable alters printStackTrace.
 #### `wrap`
 
 ```java
-public static <T extends Throwable, TT extends Throwable> TT wrap(T source, Class<TT> thrownType)
+public static <T extends Throwable, TT extends Throwable> TT wrap(@Nonnull T source, @Nonnull Class<TT> thrownType)
 ```
 
 Wraps the given source exception into a new instance of the specified type.
@@ -264,7 +264,7 @@ derived from the source exception.
 #### `create`
 
 ```java
-public static <T extends Throwable> T create(Class<T> throwableClass)
+public static <T extends Throwable> T create(@Nonnull Class<T> throwableClass)
 ```
 
 Creates a new instance of the specified Throwable class using its default constructor.
@@ -281,7 +281,7 @@ Creates a new instance of the specified Throwable class using its default constr
 #### `create`
 
 ```java
-public static <T extends Throwable> T create(Class<T> throwableClass, String message)
+public static <T extends Throwable> T create(@Nonnull Class<T> throwableClass, @Nonnull String message)
 ```
 
 Creates a new instance of the specified Throwable class with the provided detail message.
@@ -298,7 +298,7 @@ Creates a new instance of the specified Throwable class with the provided detail
 #### `create`
 
 ```java
-public static <T extends Throwable> T create(Class<T> throwableClass, Throwable cause)
+public static <T extends Throwable> T create(@Nonnull Class<T> throwableClass, @Nonnull Throwable cause)
 ```
 
 Creates a new instance of the specified Throwable class with the provided cause.
@@ -315,7 +315,7 @@ Creates a new instance of the specified Throwable class with the provided cause.
 #### `create`
 
 ```java
-public static <T extends Throwable> T create(Class<T> throwableClass, String message, Throwable cause)
+public static <T extends Throwable> T create(@Nonnull Class<T> throwableClass, @Nonnull String message, @Nonnull Throwable cause)
 ```
 
 Creates a new instance of the specified Throwable class with the provided detail message and cause.
@@ -332,7 +332,7 @@ Creates a new instance of the specified Throwable class with the provided detail
 #### `create`
 
 ```java
-public static <T extends Throwable> T create(Class<T> throwableClass, Throwable cause, String messagePattern, Object... args)
+public static <T extends Throwable> T create(@Nonnull Class<T> throwableClass, @Nonnull Throwable cause, @Nonnull String messagePattern, Object... args)
 ```
 
 Creates a new instance of the specified Throwable class with a formatted detail message and cause.
@@ -359,7 +359,7 @@ of the target Throwable type with both the formatted message and the cause.
 #### `create`
 
 ```java
-public static <T extends Throwable> T create(Class<T> throwableClass, Object... args)
+public static <T extends Throwable> T create(@Nonnull Class<T> throwableClass, Object... args)
 ```
 
 Creates a new instance of the specified Throwable class using constructor arguments.
@@ -390,7 +390,7 @@ of constructor parameters is known and needs to be dynamically applied.
 #### `throwTarget`
 
 ```java
-public static <T extends Throwable, TT extends Throwable> TT throwTarget(T source, Class<TT> thrownType)
+public static <T extends Throwable, TT extends Throwable> TT throwTarget(@Nonnull T source, @Nonnull Class<TT> thrownType)
 ```
 
 Throws the given source exception wrapped into the specified target exception type.

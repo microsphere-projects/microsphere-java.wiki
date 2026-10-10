@@ -509,7 +509,7 @@ either the key type (`K`) or the value type (`V`) by index.
 #### `as`
 
 ```java
-public JavaType as(Class<?> targetClass)
+public JavaType as(@Nonnull Class<?> targetClass)
 ```
 
 Retrieves a JavaType instance representing the specified target class if it is assignable from this type.

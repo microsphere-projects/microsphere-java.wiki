@@ -429,7 +429,7 @@ for (GarbageCollectorMXBean gc : garbageCollectors) {
 #### `getMBeanAttributes`
 
 ```java
-public static MBeanAttribute[] getMBeanAttributes(MBeanServer mBeanServer, ObjectName objectName)
+public static MBeanAttribute[] getMBeanAttributes(@Nonnull MBeanServer mBeanServer, @Nonnull ObjectName objectName)
 ```
 
 Retrieves a read-only map of MBean attributes for the specified MBean registered in the given MBeanServer.
@@ -453,7 +453,7 @@ for (Map.Entry entry : attributesMap.entrySet()) {
 #### `getAttribute`
 
 ```java
-public static Object getAttribute(MBeanServer mBeanServer, ObjectName objectName, MBeanAttributeInfo attributeInfo)
+public static Object getAttribute(@Nonnull MBeanServer mBeanServer, @Nonnull ObjectName objectName, @Nonnull MBeanAttributeInfo attributeInfo)
 ```
 
 Retrieves the value of the specified MBean attribute from the given MBean registered in the MBeanServer.
@@ -478,7 +478,7 @@ if (attributeInfo != null) {
 #### `getAttribute`
 
 ```java
-public static Object getAttribute(MBeanServer mBeanServer, ObjectName objectName, String attributeName)
+public static Object getAttribute(@Nonnull MBeanServer mBeanServer, @Nonnull ObjectName objectName, @Nonnull String attributeName)
 ```
 
 Retrieves the value of the specified MBean attribute from the given MBean registered in the MBeanServer.
@@ -502,7 +502,7 @@ System.out.println("Heap Memory Usage: " + heapMemoryUsage);
 #### `findMBeanAttributeInfo`
 
 ```java
-public static MBeanAttributeInfo findMBeanAttributeInfo(MBeanServer mBeanServer, ObjectName objectName, String attributeName)
+public static MBeanAttributeInfo findMBeanAttributeInfo(@Nonnull MBeanServer mBeanServer, @Nonnull ObjectName objectName, @Nullable String attributeName)
 ```
 
 Retrieves the metadata (`MBeanAttributeInfo`) for a specific attribute of an MBean registered in the MBeanServer.
@@ -528,7 +528,7 @@ if (attributeInfo != null) {
 #### `getMBeanInfo`
 
 ```java
-public static MBeanInfo getMBeanInfo(MBeanServer mBeanServer, ObjectName objectName)
+public static MBeanInfo getMBeanInfo(@Nonnull MBeanServer mBeanServer, @Nonnull ObjectName objectName)
 ```
 
 Retrieves the metadata (`MBeanInfo`) for the specified MBean registered in the MBeanServer.

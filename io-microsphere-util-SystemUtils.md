@@ -111,7 +111,7 @@ This property, and the mechanism which implements it, may be removed in a future
 #### `getSystemProperty`
 
 ```java
-public static String getSystemProperty(String key)
+public static String getSystemProperty(@Nonnull String key)
 ```
 
 Gets a system property with the given key, defaulting to `null` if the property cannot be read.
@@ -126,7 +126,7 @@ If a `SecurityException` is caught, the return value is `null` and a message is 
 #### `getSystemProperty`
 
 ```java
-public static String getSystemProperty(String key, String defaultValue)
+public static String getSystemProperty(@Nonnull String key, @Nullable String defaultValue)
 ```
 
 Gets a system property with the given key, defaulting to the provided `defaultValue` if the property cannot be read.

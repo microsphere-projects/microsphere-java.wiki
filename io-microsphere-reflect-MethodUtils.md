@@ -771,7 +771,7 @@ System.out.println(value); // Output: hidden
 #### `invokeMethod`
 
 ```java
-public static <R> R invokeMethod(@Nonnull Object object, @Nonnull Class<?> type, @Nonnull String methodName, @Nonnull Object... arguments)
+public static <R> R invokeMethod(@Nullable Object object, @Nonnull Class<?> type, @Nonnull String methodName, @Nonnull Object... arguments)
 ```
 
 Invokes a method with the specified name on the given class type, using the provided arguments.
@@ -804,7 +804,7 @@ which may throw exceptions if the method cannot be found or invoked properly.
 #### `invokeMethod`
 
 ```java
-public static <R> R invokeMethod(boolean forceAccess, @Nonnull Object object, @Nonnull Class<?> type, @Nonnull String methodName, @Nonnull Object... arguments)
+public static <R> R invokeMethod(boolean forceAccess, @Nullable Object object, @Nonnull Class<?> type, @Nonnull String methodName, @Nonnull Object... arguments)
 ```
 
 Invokes a method by name on the specified type, optionally forcing accessibility.

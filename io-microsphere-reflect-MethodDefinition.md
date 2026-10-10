@@ -100,7 +100,7 @@ import io.microsphere.reflect.MethodDefinition;
 #### `invoke`
 
 ```java
-public <R> R invoke(Object instance, Object... args)
+public <R> R invoke(@Nullable Object instance, Object... args)
 ```
 
 Invokes the underlying method represented by this `Method`

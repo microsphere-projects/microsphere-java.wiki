@@ -156,7 +156,7 @@ A whitespace character is defined as any character that returns `true` when pass
 #### `trimAllWhitespace`
 
 ```java
-public static CharSequence trimAllWhitespace(CharSequence str)
+public static CharSequence trimAllWhitespace(@Nullable CharSequence str)
 ```
 
 Trims all whitespace characters from the given `CharSequence`.

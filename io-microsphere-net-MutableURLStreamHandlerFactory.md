@@ -122,7 +122,7 @@ import io.microsphere.net.MutableURLStreamHandlerFactory;
 #### `addURLStreamHandler`
 
 ```java
-public MutableURLStreamHandlerFactory addURLStreamHandler(String protocol, H handler)
+public MutableURLStreamHandlerFactory addURLStreamHandler(@Nullable String protocol, @Nullable H handler)
 ```
 
 Constructs a new instance

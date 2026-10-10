@@ -108,7 +108,7 @@ import io.microsphere.io.serializer.Deserializers;
 #### `getMostCompatible`
 
 ```java
-public Deserializer<?> getMostCompatible(Class<?> deserializedType)
+public Deserializer<?> getMostCompatible(@Nullable Class<?> deserializedType)
 ```
 
 Get the most compatible instance of `Deserializer` by the specified deserialized type
@@ -116,7 +116,7 @@ Get the most compatible instance of `Deserializer` by the specified deserialized
 #### `getHighestPriority`
 
 ```java
-public <T> Deserializer<T> getHighestPriority(Class<?> deserializedType)
+public <T> Deserializer<T> getHighestPriority(@Nullable Class<?> deserializedType)
 ```
 
 Get the highest priority instance of `Deserializer` by the specified deserialized type
@@ -124,7 +124,7 @@ Get the highest priority instance of `Deserializer` by the specified deserialize
 #### `getLowestPriority`
 
 ```java
-public <T> Deserializer<T> getLowestPriority(Class<?> deserializedType)
+public <T> Deserializer<T> getLowestPriority(@Nullable Class<?> deserializedType)
 ```
 
 Get the lowest priority instance of `Deserializer` by the specified deserialized type
@@ -132,7 +132,7 @@ Get the lowest priority instance of `Deserializer` by the specified deserialized
 #### `get`
 
 ```java
-public <T> List<Deserializer<T>> get(Class<?> deserializedType)
+public <T> List<Deserializer<T>> get(@Nullable Class<?> deserializedType)
 ```
 
 Get all instances of `Deserializer` by the specified deserialized type

@@ -195,7 +195,7 @@ for (String path : classPaths) {
 #### `getRuntimeClassLocation`
 
 ```java
-public static URL getRuntimeClassLocation(String className)
+public static URL getRuntimeClassLocation(@Nullable String className)
 ```
 
 Get Class Location URL from specified class name at runtime.
@@ -219,7 +219,7 @@ if (classLocation != null) {
 #### `getRuntimeClassLocation`
 
 ```java
-public static URL getRuntimeClassLocation(Class<?> type)
+public static URL getRuntimeClassLocation(@Nonnull Class<?> type)
 ```
 
 Get Class Location URL from specified `Class` at runtime.

@@ -121,7 +121,7 @@ import io.microsphere.io.scanner.SimpleJarEntryScanner;
 #### `scan`
 
 ```java
-public Set<JarEntry> scan(URL jarURL, final boolean recursive)
+public Set<JarEntry> scan(@Nonnull URL jarURL, final boolean recursive)
 ```
 
 Singleton

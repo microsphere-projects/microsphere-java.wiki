@@ -252,7 +252,7 @@ System.out.println(result.orElse("No Match")); // Output: Condition Matched
 #### `accept`
 
 ```java
-public void accept(Consumer<R> resultConsumer)
+public void accept(@Nonnull Consumer<R> resultConsumer)
 ```
 
 Accepts a consumer to process the result of the conditional function if a matching condition was found.

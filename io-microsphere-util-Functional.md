@@ -191,7 +191,7 @@ import io.microsphere.util.Functional;
 #### `on`
 
 ```java
-public Functional<V> on(Predicate<? super V> predicate)
+public Functional<V> on(@Nonnull Predicate<? super V> predicate)
 ```
 
 Constructs a new `Functional` instance with the given name and value.
@@ -204,7 +204,7 @@ Constructs a new `Functional` instance with the given name and value.
 #### `as`
 
 ```java
-public <R> Functional<R> as(Function<V, R> function)
+public <R> Functional<R> as(@Nonnull Function<V, R> function)
 ```
 
 Transforms the current value using the given `Function` and returns a new `Functional`
@@ -220,7 +220,7 @@ is skipped and this instance is returned as-is.
 #### `apply`
 
 ```java
-public void apply(Consumer<V> valueConsumer)
+public void apply(@Nonnull Consumer<V> valueConsumer)
 ```
 
 Applies the given `Consumer` to the current value as a terminal operation.
@@ -235,7 +235,7 @@ If the previous `#on(Predicate)` did not match, the consumer is not invoked.
 #### `value`
 
 ```java
-public static <V> Functional<V> value(Supplier<V> valueSupplier)
+public static <V> Functional<V> value(@Nonnull Supplier<V> valueSupplier)
 ```
 
 Creates an unnamed `Functional` instance whose value is obtained from the given
@@ -250,7 +250,7 @@ Creates an unnamed `Functional` instance whose value is obtained from the given
 #### `value`
 
 ```java
-public static <V> Functional<V> value(V value)
+public static <V> Functional<V> value(@Nullable V value)
 ```
 
 Creates an unnamed `Functional` instance wrapping the given value.
@@ -265,7 +265,7 @@ Creates an unnamed `Functional` instance wrapping the given value.
 #### `of`
 
 ```java
-public static <V> Functional<V> of(String name, Supplier<V> valueSupplier)
+public static <V> Functional<V> of(@Nullable String name, @Nonnull Supplier<V> valueSupplier)
 ```
 
 Creates a named `Functional` instance whose value is obtained from the given
@@ -281,7 +281,7 @@ debugging and identification in `#toString()`.
 #### `of`
 
 ```java
-public static <V> Functional<V> of(String name, V value)
+public static <V> Functional<V> of(@Nullable String name, @Nullable V value)
 ```
 
 Creates a named `Functional` instance wrapping the given value. The name is useful

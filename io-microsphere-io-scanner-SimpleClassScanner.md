@@ -124,7 +124,7 @@ import io.microsphere.io.scanner.SimpleClassScanner;
 #### `scan`
 
 ```java
-public Set<Class<?>> scan(ClassLoader classLoader, String packageName)
+public Set<Class<?>> scan(@Nullable ClassLoader classLoader, @Nonnull String packageName)
 ```
 
 Singleton
@@ -141,7 +141,7 @@ It's equal to invoke `#scan(ClassLoader, String, boolean, boolean)` method with
 #### `scan`
 
 ```java
-public Set<Class<?>> scan(ClassLoader classLoader, String packageName, boolean recursive)
+public Set<Class<?>> scan(@Nullable ClassLoader classLoader, @Nonnull String packageName, boolean recursive)
 ```
 
 It's equal to invoke `#scan(ClassLoader, String, boolean, boolean)` method with
@@ -150,7 +150,7 @@ It's equal to invoke `#scan(ClassLoader, String, boolean, boolean)` method with
 #### `scan`
 
 ```java
-public Set<Class<?>> scan(ClassLoader classLoader, String packageName, final boolean recursive, boolean requiredLoad)
+public Set<Class<?>> scan(@Nullable ClassLoader classLoader, @Nonnull String packageName, final boolean recursive, boolean requiredLoad)
 ```
 
 scan `Class` set under specified package name or its' sub-packages in `ClassLoader`, if

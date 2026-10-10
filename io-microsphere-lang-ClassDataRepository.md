@@ -146,7 +146,7 @@ Get all package names in `ClassPathUtils#getClassPaths() class paths`
 #### `getClassNamesInClassPath`
 
 ```java
-public Set<String> getClassNamesInClassPath(String classPath, boolean recursive)
+public Set<String> getClassNamesInClassPath(@Nonnull String classPath, boolean recursive)
 ```
 
 Gets class name `Set` under specified class path
@@ -154,7 +154,7 @@ Gets class name `Set` under specified class path
 #### `getClassNamesInPackage`
 
 ```java
-public Set<String> getClassNamesInPackage(Package onePackage)
+public Set<String> getClassNamesInPackage(@Nonnull Package onePackage)
 ```
 
 Gets class name `Set` under specified package
@@ -162,7 +162,7 @@ Gets class name `Set` under specified package
 #### `getClassNamesInPackage`
 
 ```java
-public Set<String> getClassNamesInPackage(String packageName)
+public Set<String> getClassNamesInPackage(@Nullable String packageName)
 ```
 
 Gets class name `Set` under specified package name

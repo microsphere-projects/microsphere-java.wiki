@@ -89,7 +89,7 @@ import io.microsphere.text.FormatUtils;
 #### `format`
 
 ```java
-public static String format(String pattern, Object... args)
+public static String format(@Nullable String pattern, Object... args)
 ```
 
 Formats the given `pattern` by replacing all occurrences of the default placeholder
@@ -110,7 +110,7 @@ format("No replacement here", "extra") => "No replacement here"
 #### `formatWithPlaceholder`
 
 ```java
-public static String formatWithPlaceholder(String pattern, String placeholder, Object... args)
+public static String formatWithPlaceholder(@Nullable String pattern, @Nonnull String placeholder, Object... args)
 ```
 
 Formats the given `pattern` by replacing all occurrences of the specified placeholder

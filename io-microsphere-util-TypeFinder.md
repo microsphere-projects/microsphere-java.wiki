@@ -288,7 +288,7 @@ Finds related types that match all the specified filters.
 #### `classFinder`
 
 ```java
-public static TypeFinder<Class<?>> classFinder(Class type, TypeFinder.Include... includes)
+public static TypeFinder<Class<?>> classFinder(@Nonnull Class type, TypeFinder.Include... includes)
 ```
 
 Performs the actual type finding logic by collecting related types and applying filters.
@@ -302,7 +302,7 @@ Performs the actual type finding logic by collecting related types and applying 
 #### `classFinder`
 
 ```java
-public static TypeFinder<Class<?>> classFinder(Class type, boolean includeSelf, boolean includeHierarchicalTypes,
+public static TypeFinder<Class<?>> classFinder(@Nonnull Class type, boolean includeSelf, boolean includeHierarchicalTypes,
                                                    boolean includeSuperclass, boolean includeInterfaces)
 ```
 
@@ -322,7 +322,7 @@ Creates a `TypeFinder` for `Class` types with explicit boolean configuration.
 #### `genericTypeFinder`
 
 ```java
-public static TypeFinder<Type> genericTypeFinder(Type type, TypeFinder.Include... includes)
+public static TypeFinder<Type> genericTypeFinder(@Nonnull Type type, TypeFinder.Include... includes)
 ```
 
 Creates a `TypeFinder` for generic `Type` instances using the specified include options.
@@ -339,7 +339,7 @@ generic interface types.
 #### `genericTypeFinder`
 
 ```java
-public static TypeFinder<Type> genericTypeFinder(Type type, boolean includeSelf, boolean includeHierarchicalTypes,
+public static TypeFinder<Type> genericTypeFinder(@Nonnull Type type, boolean includeSelf, boolean includeHierarchicalTypes,
                                                      boolean includeSuperclass, boolean includeInterfaces)
 ```
 

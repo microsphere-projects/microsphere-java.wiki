@@ -399,7 +399,7 @@ String[] anotherNonNullArray = ArrayUtils.nullSafeArray(new String[] {"one", "tw
 #### `length`
 
 ```java
-public static int length(boolean[] values)
+public static int length(@Nullable boolean[] values)
 ```
 
 Returns the length of the provided array.
@@ -416,7 +416,7 @@ int nullArrayLength = ArrayUtils.length((boolean[]) null); // returns 0
 #### `length`
 
 ```java
-public static int length(byte[] values)
+public static int length(@Nullable byte[] values)
 ```
 
 Returns the length of the provided byte array.
@@ -433,7 +433,7 @@ int nullArrayLength = ArrayUtils.length((byte[]) null); // returns 0
 #### `length`
 
 ```java
-public static int length(char[] values)
+public static int length(@Nullable char[] values)
 ```
 
 Returns the length of the provided char array.
@@ -450,7 +450,7 @@ int nullArrayLength = ArrayUtils.length((char[]) null); // returns 0
 #### `length`
 
 ```java
-public static int length(short[] values)
+public static int length(@Nullable short[] values)
 ```
 
 Returns the length of the provided short array.
@@ -467,7 +467,7 @@ int nullArrayLength = ArrayUtils.length((short[]) null); // returns 0
 #### `length`
 
 ```java
-public static int length(int[] values)
+public static int length(@Nullable int[] values)
 ```
 
 Returns the length of the provided int array.
@@ -484,7 +484,7 @@ int nullArrayLength = ArrayUtils.length((int[]) null); // returns 0
 #### `length`
 
 ```java
-public static int length(long[] values)
+public static int length(@Nullable long[] values)
 ```
 
 Returns the length of the provided long array.
@@ -501,7 +501,7 @@ int nullArrayLength = ArrayUtils.length((long[]) null); // returns 0
 #### `length`
 
 ```java
-public static int length(float[] values)
+public static int length(@Nullable float[] values)
 ```
 
 Returns the length of the provided float array.
@@ -518,7 +518,7 @@ int nullArrayLength = ArrayUtils.length((float[]) null); // returns 0
 #### `length`
 
 ```java
-public static int length(double[] values)
+public static int length(@Nullable double[] values)
 ```
 
 Returns the length of the provided double array.
@@ -535,7 +535,7 @@ int nullArrayLength = ArrayUtils.length((double[]) null); // returns 0
 #### `length`
 
 ```java
-public static <T> int length(T[] values)
+public static <T> int length(@Nullable T[] values)
 ```
 
 Returns the length of the provided array.

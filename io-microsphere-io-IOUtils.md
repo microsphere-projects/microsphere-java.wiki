@@ -212,7 +212,7 @@ import io.microsphere.io.IOUtils;
 #### `readLines`
 
 ```java
-public static String[] readLines(InputStream in)
+public static String[] readLines(@Nullable InputStream in)
 ```
 
 The default buffer size for I/O
@@ -241,7 +241,7 @@ The buffer size for I/O
 #### `readLines`
 
 ```java
-public static String[] readLines(InputStream in, String encoding)
+public static String[] readLines(@Nullable InputStream in, @Nonnull String encoding)
 ```
 
 Reads all lines from the given `InputStream` and returns them as an array of strings,
@@ -268,7 +268,7 @@ try {
 #### `readLines`
 
 ```java
-public static String[] readLines(InputStream in, Charset charset)
+public static String[] readLines(@Nullable InputStream in, @Nullable Charset charset)
 ```
 
 Reads all lines from the given `InputStream` and returns them as an array of strings,
@@ -296,7 +296,7 @@ try {
 #### `toByteArray`
 
 ```java
-public static byte[] toByteArray(InputStream in)
+public static byte[] toByteArray(@Nullable InputStream in)
 ```
 
 Copies the content of the given `InputStream` into a new byte array.
@@ -318,7 +318,7 @@ try {
 #### `copyToString`
 
 ```java
-public static String copyToString(InputStream in, String encoding)
+public static String copyToString(@Nullable InputStream in, @Nullable String encoding)
 ```
 
 Copies the contents of the given `InputStream` into a new `String` using the specified character encoding.
@@ -338,7 +338,7 @@ If the provided encoding is blank (null, empty, or whitespace-only), the system'
 #### `copyToString`
 
 ```java
-public static String copyToString(InputStream in)
+public static String copyToString(@Nullable InputStream in)
 ```
 
 Converts the content of the provided `InputStream` into a new `String`
@@ -359,7 +359,7 @@ It leaves the input stream open after the operation is complete.
 #### `copyToString`
 
 ```java
-public static String copyToString(InputStream in, Charset charset)
+public static String copyToString(@Nullable InputStream in, @Nullable Charset charset)
 ```
 
 Converts the content of the provided `InputStream` into a new `String`
@@ -381,7 +381,7 @@ using the given charset. If the input stream is empty or null, this method retur
 #### `copyToString`
 
 ```java
-public static String copyToString(Reader reader)
+public static String copyToString(@Nullable Reader reader)
 ```
 
 Converts the content of the provided `Reader` into a new `String`.
@@ -402,7 +402,7 @@ this method returns `null`.
 #### `copy`
 
 ```java
-public static int copy(InputStream in, OutputStream out)
+public static int copy(@Nonnull InputStream in, @Nonnull OutputStream out)
 ```
 
 Copies all data from the given `InputStream` to the specified `OutputStream`.
@@ -428,7 +428,7 @@ If either stream is `null`, an `IllegalArgumentException` will be thrown.
 #### `copy`
 
 ```java
-public static int copy(Reader reader, Writer writer)
+public static int copy(@Nonnull Reader reader, @Nonnull Writer writer)
 ```
 
 Copies all characters from the given `Reader` to the specified `Writer`.
@@ -454,7 +454,7 @@ If either the reader or writer is `null`, an `IllegalArgumentException` will be 
 #### `close`
 
 ```java
-public static void close(Closeable closeable)
+public static void close(@Nullable Closeable closeable)
 ```
 
 Closes the specified `Closeable` object quietly, suppressing any `IOException`.

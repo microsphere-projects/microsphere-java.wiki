@@ -99,7 +99,7 @@ import io.microsphere.invoke.MethodHandlesLookupUtils;
 #### `findPublicVirtual`
 
 ```java
-public static MethodHandle findPublicVirtual(Class<?> requestedClass, String methodName, Class... parameterTypes)
+public static MethodHandle findPublicVirtual(@Nullable Class<?> requestedClass, @Nullable String methodName, Class... parameterTypes)
 ```
 
 `MethodHandle` for Not-Found
@@ -117,7 +117,7 @@ The convenient method to find `Lookup#findVirtual(Class, String, MethodType)` fo
 #### `findPublicStatic`
 
 ```java
-public static MethodHandle findPublicStatic(Class<?> requestedClass, String methodName, Class... parameterTypes)
+public static MethodHandle findPublicStatic(@Nullable Class<?> requestedClass, @Nullable String methodName, Class... parameterTypes)
 ```
 
 The convenient method to find `Lookup#findStatic(Class, String, MethodType)` for public static method

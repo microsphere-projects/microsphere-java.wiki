@@ -90,7 +90,7 @@ import io.microsphere.reflect.ProxyUtils;
 #### `isProxyable`
 
 ```java
-public static boolean isProxyable(Class<?> type)
+public static boolean isProxyable(@Nonnull Class<?> type)
 ```
 
 Determines whether the specified class is proxyable.

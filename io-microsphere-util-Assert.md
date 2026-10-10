@@ -211,7 +211,7 @@ import io.microsphere.util.Assert;
 #### `assertTrue`
 
 ```java
-public static void assertTrue(boolean expression, String message)
+public static void assertTrue(boolean expression, @Nullable String message)
 ```
 
 Assert a boolean expression, throwing an `IllegalArgumentException`
@@ -224,7 +224,7 @@ if the expression evaluates to `false`.
 #### `assertTrue`
 
 ```java
-public static void assertTrue(boolean expression, Supplier<String> messageSupplier)
+public static void assertTrue(boolean expression, @Nullable Supplier<String> messageSupplier)
 ```
 
 Assert a boolean expression, throwing an `IllegalArgumentException`
@@ -236,7 +236,7 @@ if the expression evaluates to `false`.
 #### `assertNull`
 
 ```java
-public static void assertNull(@Nullable Object object, String message)
+public static void assertNull(@Nullable Object object, @Nullable String message)
 ```
 
 Assert that an object is `null`.
@@ -247,7 +247,7 @@ Assert that an object is `null`.
 #### `assertNull`
 
 ```java
-public static void assertNull(@Nullable Object object, Supplier<String> messageSupplier)
+public static void assertNull(@Nullable Object object, @Nullable Supplier<String> messageSupplier)
 ```
 
 Assert that an object is `null`.
@@ -258,7 +258,7 @@ Assert that an object is `null`.
 #### `assertNotNull`
 
 ```java
-public static void assertNotNull(@Nullable Object object, String message)
+public static void assertNotNull(@Nullable Object object, @Nullable String message)
 ```
 
 Assert that an object is not `null`.
@@ -269,7 +269,7 @@ Assert that an object is not `null`.
 #### `assertNotNull`
 
 ```java
-public static void assertNotNull(@Nullable Object object, Supplier<String> messageSupplier)
+public static void assertNotNull(@Nullable Object object, @Nullable Supplier<String> messageSupplier)
 ```
 
 Assert that an object is not `null`.
@@ -280,7 +280,7 @@ Assert that an object is not `null`.
 #### `assertNotEmpty`
 
 ```java
-public static void assertNotEmpty(@Nullable String text, String message)
+public static void assertNotEmpty(@Nullable String text, @Nullable String message)
 ```
 
 Assert that a string is not empty ("").
@@ -291,7 +291,7 @@ Assert that a string is not empty ("").
 #### `assertNotEmpty`
 
 ```java
-public static void assertNotEmpty(@Nullable String text, Supplier<String> messageSupplier)
+public static void assertNotEmpty(@Nullable String text, @Nullable Supplier<String> messageSupplier)
 ```
 
 Assert that a string is not empty ("").
@@ -302,7 +302,7 @@ Assert that a string is not empty ("").
 #### `assertNotBlank`
 
 ```java
-public static void assertNotBlank(@Nullable String text, String message)
+public static void assertNotBlank(@Nullable String text, @Nullable String message)
 ```
 
 Assert that a string is not blank.
@@ -313,7 +313,7 @@ Assert that a string is not blank.
 #### `assertNotBlank`
 
 ```java
-public static void assertNotBlank(@Nullable String text, Supplier<String> messageSupplier)
+public static void assertNotBlank(@Nullable String text, @Nullable Supplier<String> messageSupplier)
 ```
 
 Assert that a string is not blank.
@@ -324,7 +324,7 @@ Assert that a string is not blank.
 #### `assertNotEmpty`
 
 ```java
-public static void assertNotEmpty(@Nullable Object[] array, String message)
+public static void assertNotEmpty(@Nullable Object[] array, @Nullable String message)
 ```
 
 Assert that an array contains elements; that is, it must not be
@@ -336,7 +336,7 @@ Assert that an array contains elements; that is, it must not be
 #### `assertNotEmpty`
 
 ```java
-public static void assertNotEmpty(@Nullable Object[] array, Supplier<String> messageSupplier)
+public static void assertNotEmpty(@Nullable Object[] array, @Nullable Supplier<String> messageSupplier)
 ```
 
 Assert that an array contains elements; that is, it must not be
@@ -348,7 +348,7 @@ Assert that an array contains elements; that is, it must not be
 #### `assertNotEmpty`
 
 ```java
-public static void assertNotEmpty(@Nullable Collection<?> collection, String message)
+public static void assertNotEmpty(@Nullable Collection<?> collection, @Nullable String message)
 ```
 
 Assert that a collection contains elements; that is, it must not be
@@ -360,7 +360,7 @@ Assert that a collection contains elements; that is, it must not be
 #### `assertNotEmpty`
 
 ```java
-public static void assertNotEmpty(@Nullable Collection<?> collection, Supplier<String> messageSupplier)
+public static void assertNotEmpty(@Nullable Collection<?> collection, @Nullable Supplier<String> messageSupplier)
 ```
 
 Assert that a collection contains elements; that is, it must not be
@@ -372,7 +372,7 @@ Assert that a collection contains elements; that is, it must not be
 #### `assertNotEmpty`
 
 ```java
-public static void assertNotEmpty(@Nullable Map<?, ?> map, String message)
+public static void assertNotEmpty(@Nullable Map<?, ?> map, @Nullable String message)
 ```
 
 Assert that a Map contains entries; that is, it must not be `null`
@@ -384,7 +384,7 @@ and must contain at least one entry.
 #### `assertNotEmpty`
 
 ```java
-public static void assertNotEmpty(@Nullable Map<?, ?> map, Supplier<String> messageSupplier)
+public static void assertNotEmpty(@Nullable Map<?, ?> map, @Nullable Supplier<String> messageSupplier)
 ```
 
 Assert that a Map contains entries; that is, it must not be `null`
@@ -396,7 +396,7 @@ and must contain at least one entry.
 #### `assertNoNullElements`
 
 ```java
-public static void assertNoNullElements(@Nullable Object[] array, String message)
+public static void assertNoNullElements(@Nullable Object[] array, @Nullable String message)
 ```
 
 Assert that an array contains no `null` elements.
@@ -410,7 +410,7 @@ Note: Does not complain if the array is empty!
 #### `assertNoNullElements`
 
 ```java
-public static void assertNoNullElements(@Nullable Object[] array, Supplier<String> messageSupplier)
+public static void assertNoNullElements(@Nullable Object[] array, @Nullable Supplier<String> messageSupplier)
 ```
 
 Assert that an array contains no `null` elements.
@@ -424,7 +424,7 @@ Note: Does not complain if the array is empty!
 #### `assertNoNullElements`
 
 ```java
-public static void assertNoNullElements(@Nullable Iterable<?> elements, String message)
+public static void assertNoNullElements(@Nullable Iterable<?> elements, @Nullable String message)
 ```
 
 Assert that a elements contains no `null` elements.
@@ -438,7 +438,7 @@ Note: Does not complain if the elements is empty!
 #### `assertNoNullElements`
 
 ```java
-public static void assertNoNullElements(@Nullable Iterable<?> elements, Supplier<String> messageSupplier)
+public static void assertNoNullElements(@Nullable Iterable<?> elements, @Nullable Supplier<String> messageSupplier)
 ```
 
 Assert that a elements contains no `null` elements.

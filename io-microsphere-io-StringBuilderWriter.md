@@ -147,7 +147,7 @@ Constructs a new `StringBuilder` instance with the specified capacity.
 #### `write`
 
 ```java
-public void write(char[] value)
+public void write(@Nullable char[] value)
 ```
 
 Writes an array of characters to the `StringBuilder`.
@@ -155,7 +155,7 @@ Writes an array of characters to the `StringBuilder`.
 #### `write`
 
 ```java
-public void write(final char[] value, final int offset, final int length)
+public void write(@Nullable final char[] value, final int offset, final int length)
 ```
 
 Writes a portion of a character array to the `StringBuilder`.
@@ -163,7 +163,7 @@ Writes a portion of a character array to the `StringBuilder`.
 #### `append`
 
 ```java
-public Writer append(final CharSequence value, final int start, final int end)
+public Writer append(@Nullable final CharSequence value, final int start, final int end)
 ```
 
 Appends a portion of a character sequence to the `StringBuilder`.
