@@ -429,7 +429,6 @@ Welcome to the **Microsphere Java Framework** wiki! This documentation is auto-g
 - 📦 [AnnotationUtils](io-microsphere-util-AnnotationUtils) - Class - Since 1.0.0
 - 📦 [ArrayUtils](io-microsphere-util-ArrayUtils) - Class - Since 1.0.0
 - 📦 [Assert](io-microsphere-util-Assert) - Class - Since 1.0.0
-- 📦 [BaseUtils](io-microsphere-util-BaseUtils) - Class - Since 1.0.0
 - 📦 [CharSequenceComparator](io-microsphere-util-CharSequenceComparator) - Class - Since 1.0.0
 - 📦 [CharSequenceUtils](io-microsphere-util-CharSequenceUtils) - Class - Since 1.0.0
 - 📦 [ClassLoaderUtils](io-microsphere-util-ClassLoaderUtils) - Class - Since 1.0.0

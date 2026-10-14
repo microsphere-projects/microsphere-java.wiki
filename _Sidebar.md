@@ -46,7 +46,6 @@
 - [ArtifactResourceResolver](io-microsphere-classloading-ArtifactResourceResolver)
 - [Assert](io-microsphere-util-Assert)
 - [BannedArtifactClassLoadingExecutor](io-microsphere-classloading-BannedArtifactClassLoadingExecutor)
-- [BaseUtils](io-microsphere-util-BaseUtils)
 - [BeanMetadata](io-microsphere-beans-BeanMetadata)
 - [BeanProperty](io-microsphere-beans-BeanProperty)
 - [BeanUtils](io-microsphere-beans-BeanUtils)
