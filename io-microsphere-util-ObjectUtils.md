@@ -58,6 +58,20 @@ String result = ObjectUtils.defaultIfNull(null, "default"); // returns "default"
 String result2 = ObjectUtils.defaultIfNull("value", "default"); // returns "value"
 ```
 
+#### `requireNonNull`
+
+```java
+String result = ObjectUtils.requireNonNull("value", () -> "Object cannot be null"); // returns "value"
+String result2 = ObjectUtils.requireNonNull(null, () -> "{} cannot be null", "Something"); // throws NullPointerException with message "Something cannot be null"
+```
+
+#### `requireNonNull`
+
+```java
+String result = ObjectUtils.requireNonNull("value", () -> "Object cannot be null"); // returns "value"
+String result2 = ObjectUtils.requireNonNull(null, () -> "Object cannot be null"); // throws NullPointerException with message "Object cannot be null"
+```
+
 ## Usage
 
 ### Maven Dependency
@@ -89,6 +103,8 @@ import io.microsphere.util.ObjectUtils;
 | `nullSafe` | Applies the given function to the source object if it is non-null, otherwise returns null. |
 | `defaultIfNull` | Returns the given object if it is non-null, otherwise returns the default value supplied by the `Supplier`. |
 | `defaultIfNull` | Returns the given object if it is non-null, otherwise returns the default value. |
+| `requireNonNull` | Returns the given object if it is non-null, otherwise throws a `NullPointerException` with a formatted message |
+| `requireNonNull` | Returns the given object if it is non-null, otherwise throws a `NullPointerException` with a message |
 
 ### Method Details
 
@@ -135,6 +151,34 @@ String result2 = ObjectUtils.defaultIfNull("value", "default"); // returns "valu
 
 
 The source from org.apache.commons.lang3.ObjectUtils#defaultIfNull(Object, Object)
+
+#### `requireNonNull`
+
+```java
+public static <T> T requireNonNull(@Nullable T object, @Nonnull Supplier<String> patternMessageSupplier, @Nonnull Object... args)
+```
+
+Returns the given object if it is non-null, otherwise throws a `NullPointerException` with a formatted message
+provided by the `Supplier`.
+
+### Example Usage
+<pre>`String result = ObjectUtils.requireNonNull("value", () -> "Object cannot be null"); // returns "value"
+String result2 = ObjectUtils.requireNonNull(null, () -> "{` cannot be null", "Something"); // throws NullPointerException with message "Something cannot be null"
+}</pre>
+
+#### `requireNonNull`
+
+```java
+public static <T> T requireNonNull(@Nullable T object, @Nonnull Supplier<String> errorMessageSupplier)
+```
+
+Returns the given object if it is non-null, otherwise throws a `NullPointerException` with a message
+provided by the `Supplier`.
+
+### Example Usage
+<pre>`String result = ObjectUtils.requireNonNull("value", () -> "Object cannot be null"); // returns "value"
+String result2 = ObjectUtils.requireNonNull(null, () -> "Object cannot be null"); // throws NullPointerException with message "Object cannot be null"
+`</pre>
 
 ## See Also
 
