@@ -173,37 +173,6 @@ public @interface ServiceMode {
 class A {
 }
 
-DataAccess dataAccess = findAnnotation(A.class, DataAccess.class);
-assertTrue(isMetaAnnotation(dataAccess, Monitored.class));        // true
-assertTrue(isMetaAnnotation(dataAccess, ServiceMode.class));      // true
-```
-
-```java
-@Target(TYPE)
-@Retention(RUNTIME)
-@Inherited
-@Documented
-public @interface ServiceMode {
-}
-
-@Inherited
-@Target(TYPE)
-@Retention(RUNTIME)
-@ServiceMode
-@interface Monitored {
-}
-
-@Inherited
-@Target(TYPE)
-@Retention(RUNTIME)
-@Monitored
-@interface DataAccess {
-}
-
-@DataAccess
-class A {
-}
-
 DataAccess dataAccess = A.class.getAnnotation(DataAccess.class);
 System.out.println(AnnotationUtils.isMetaAnnotation(dataAccess, Monitored.class));   // true
 System.out.println(AnnotationUtils.isMetaAnnotation(dataAccess, ServiceMode.class)); // true
@@ -774,7 +743,7 @@ import io.microsphere.util.AnnotationUtils;
 | `isSameType` | Checks whether the specified annotation is of the given annotation type. |
 | `findAnnotation` | Finds the annotation of the specified type that is directly or indirectly |
 | `findAnnotation` | Finds the first annotation of the specified `AnnotatedElement` that matches all the given filters. |
-| `isMetaAnnotation` | Checks whether the specified annotation is a meta-annotation, which means it's used to annotate other annotations. |
+| `isMetaAnnotation` | Checks whether the specified annotation is a meta-annotation targeting a specific type. |
 | `isMetaAnnotation` | Checks whether the specified annotation is a meta-annotation, which means it's used to annotate other annotations. |
 | `isMetaAnnotation` | Checks whether the specified annotation is a meta-annotation, which means it's used to annotate other annotations. |
 | `isMetaAnnotation` | Checks whether the specified annotation type is a meta-annotation. |
@@ -872,11 +841,13 @@ public static boolean isMetaAnnotation(@Nullable Annotation annotation,
                                            @Nullable Class<? extends Annotation> metaAnnotationType)
 ```
 
-Checks whether the specified annotation is a meta-annotation, which means it's used to annotate other annotations.
+Checks whether the specified annotation is a meta-annotation targeting a specific type.
 
 
 
-A meta-annotation is an annotation that applies to another annotation type rather than directly to Java elements like classes or methods.
+A meta-annotation is an annotation that applies to another annotation type rather than directly
+to Java elements like classes or methods. This method checks if the provided annotation is used
+as a meta-annotation on its annotation type.
 
 ### Example Usage
 <pre>{@code

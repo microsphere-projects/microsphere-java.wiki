@@ -119,7 +119,7 @@ public final Class<T> getTargetType()
 Resolves the serializable type parameter `T` via reflection and pre-calculates
 the expected serialized byte-array length.
 /
-public AbstractSerializer() {
+protected AbstractSerializer() {
 JavaType type = from(getClass()).as(AbstractSerializer.class).getGenericType(0);
 this.targetType = type.toClass();
 this.bytesLength = calcBytesLength();
