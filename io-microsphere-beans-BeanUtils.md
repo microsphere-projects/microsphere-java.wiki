@@ -19,7 +19,7 @@ public abstract class BeanUtils implements Utils
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.3.20-SNAPSHOT`
+- **Current Project Version:** `0.3.21-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -113,6 +113,19 @@ Map<String, Object> properties = BeanUtils.resolvePropertiesAsMap(person, 2);
 //     "country": {}  // country's properties not resolved due to depth limit
 //   }
 // }
+```
+
+```java
+public class Person {
+    private String name;
+    private int age;
+
+    // Getters and setters...
+}
+
+BeanMetadata metadata = BeanUtils.getBeanMetadata(Person.class);
+System.out.println(metadata.getProperties().size()); // Outputs: 2 (name and age)
+System.out.println(metadata.getProperty("name"));   // Returns PropertyDescriptor for name
 ```
 
 #### `findWriteMethod`

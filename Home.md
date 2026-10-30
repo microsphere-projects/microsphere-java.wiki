@@ -4,7 +4,7 @@ Welcome to the **Microsphere Java Framework** wiki! This documentation is auto-g
 
 ## Project Information
 
-- **Current Version:** `0.3.20-SNAPSHOT`
+- **Current Version:** `0.3.21-SNAPSHOT`
 - **Java Compatibility:** Java 8, Java 11, Java 17, Java 21, Java 25
 - **License:** Apache License 2.0
 - **Repository:** [microsphere-projects/microsphere-java](https://github.com/microsphere-projects/microsphere-java)
