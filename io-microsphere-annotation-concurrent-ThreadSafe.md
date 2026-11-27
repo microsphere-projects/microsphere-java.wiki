@@ -20,8 +20,8 @@ public @interface ThreadSafe
 
 ## Version Information
 
-- **Introduced in:** `0.3.21-SNAPSHOT` (current)
-- **Current Project Version:** `0.3.21-SNAPSHOT`
+- **Introduced in:** `0.3.22-SNAPSHOT` (current)
+- **Current Project Version:** `0.3.22-SNAPSHOT`
 
 ## Version Compatibility
 

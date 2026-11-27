@@ -14,6 +14,12 @@ Executes operating system commands and manages the execution lifecycle, includin
 monitoring process status, and enforcing timeouts. This class wraps command execution in a structured way to provide
 enhanced control and integration with the framework.
 
+
+
+The command and its options are passed to `ProcessBuilder` as an argument array, preserved as-is:
+whitespace inside an argument (e.g. `"-Dfoo=a b"`) is passed to the process as a single token, and no
+shell is involved at all.
+
 ### Example Usage
 <pre>
     // Execute a simple command with options and capture output
@@ -41,7 +47,7 @@ public class ProcessExecutor
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.3.21-SNAPSHOT`
+- **Current Project Version:** `0.3.22-SNAPSHOT`
 
 ## Version Compatibility
 
