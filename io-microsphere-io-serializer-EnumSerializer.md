@@ -8,6 +8,13 @@
 
 `Enum` `Serializer` and `Deserializer` Class
 
+
+
+The serialization is based on the `Enum#ordinal()` of the enum constant, which is
+compact but positional: if the enum constants are reordered or removed, the serialized bytes
+silently map to different constants. If the enum type evolves, the stability of the constant
+order must be guaranteed, or a name-based serialization should be used instead.
+
 ### Declaration
 
 ```java

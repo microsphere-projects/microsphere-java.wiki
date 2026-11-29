@@ -14,6 +14,16 @@ This class provides helper methods to simplify the usage of the `MethodHandles` 
 including creating lookups, finding methods, and handling invocation failures.
 
 
+
+
+**Security Note**: `#lookup(Class)` and `#lookup(Class, LookupMode...)` create
+privileged `Lookup Lookup instances` that bypass the Java language access control (as if
+the calling code were inside the target class). They are powerful primitives intended for
+framework-internal deep reflection, and they must not be exposed to untrusted code. On JDK 16+,
+creating such a `Lookup` for a class in a non-open module requires the JVM option
+`--add-opens java.base/java.lang.invoke=ALL-UNNAMED`.
+
+
 ### Example Usage
 <pre>`// Example 1: Find a virtual method handle
 MethodHandle mh = MethodHandleUtils.findVirtual(String.class, "length", int.class);
@@ -146,7 +156,22 @@ public static Lookup lookup(@Nonnull Class<?> requestedClass, LookupMode... look
 ```
 
 Create an instance of `Lookup` by the specified lookup class
-with `#ALL_MODES all access (public, private, protected and package)`
+with the specified `LookupMode lookup modes`
+
+
+
+**Security Note**: if the `LookupMode#PRIVATE private` mode is involved,
+the returned `Lookup` grants access to the private members of the specified class,
+bypassing the Java language access control — a powerful primitive intended for
+framework-internal deep reflection, and it must not be exposed to untrusted code.
+
+
+
+When the full privilege access is requested, `MethodHandles#privateLookupIn(Class, Lookup)`
+is used first for the classes in open modules (e.g. the unnamed module of the classpath),
+which requires no JVM options. Otherwise, the `Lookup` instance will be created
+reflectively, which requires the JVM option
+`--add-opens java.base/java.lang.invoke=ALL-UNNAMED` on JDK 16+ (JEP 396).
 
 #### `findVirtual`
 
