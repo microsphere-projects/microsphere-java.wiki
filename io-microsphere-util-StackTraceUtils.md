@@ -19,7 +19,7 @@ public abstract class StackTraceUtils implements Utils
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.3.22-SNAPSHOT`
+- **Current Project Version:** `0.3.23-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -78,7 +78,7 @@ import io.microsphere.util.StackTraceUtils;
 | `getCallerClassNameInStackTrace` | General implementation, get the calling class name |
 | `getCallerClassInStatckTrace` | Get caller class in General JVM |
 | `getCallerClassNameInStackTrace` | General implementation, get the calling class name by specifying the calling level value |
-| `getStackTrace` | Get the `StackTraceElement` array on the current thread |
+| `getStackTrace` | Retrieves the stack trace elements for the current thread's call stack. |
 
 ### Method Details
 
@@ -124,7 +124,19 @@ General implementation, get the calling class name by specifying the calling lev
 public static StackTraceElement[] getStackTrace()
 ```
 
-Get the `StackTraceElement` array on the current thread
+Retrieves the stack trace elements for the current thread's call stack.
+
+
+
+This method is useful for inspecting the sequence of method calls that led to the current point of execution.
+It can be used for debugging, logging, or monitoring purposes.
+
+### Example Usage
+<pre>`StackTraceElement[] stackTrace = StackTraceUtils.getStackTrace();
+for (StackTraceElement element : stackTrace) {
+    System.out.println(element);
+`
+}</pre>
 
 ## See Also
 

@@ -32,7 +32,7 @@ unmodifiableQueue.add("World"); // throws UnsupportedOperationException
 
 
 
-This class is serializable if the underlying queue is serializable.
+The underlying queue is transient and is not serialized.
 
 ### Declaration
 
@@ -45,7 +45,7 @@ public class UnmodifiableQueue<E> implements Queue<E>, Serializable
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.3.22-SNAPSHOT`
+- **Current Project Version:** `0.3.23-SNAPSHOT`
 
 ## Version Compatibility
 

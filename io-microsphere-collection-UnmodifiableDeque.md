@@ -32,7 +32,7 @@ unmodifiableDeque.addFirst("Hello"); // throws UnsupportedOperationException
 
 
 
-This class is serializable if the underlying deque is serializable.
+The underlying deque is transient and is not serialized.
 
 ### Declaration
 
@@ -45,7 +45,7 @@ public class UnmodifiableDeque<E> extends UnmodifiableQueue<E> implements Deque<
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.3.22-SNAPSHOT`
+- **Current Project Version:** `0.3.23-SNAPSHOT`
 
 ## Version Compatibility
 

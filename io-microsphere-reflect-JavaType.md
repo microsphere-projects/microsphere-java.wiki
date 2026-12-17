@@ -48,7 +48,7 @@ public class JavaType implements Serializable
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.3.22-SNAPSHOT`
+- **Current Project Version:** `0.3.23-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -320,7 +320,7 @@ This constant provides a convenient way to handle cases where a JavaType is not 
 /
 public static final JavaType NULL_JAVA_TYPE = from(null, UNKNOWN);
 
-private final Type type;
+private final transient Type type;
 
 private final transient Kind kind;
 

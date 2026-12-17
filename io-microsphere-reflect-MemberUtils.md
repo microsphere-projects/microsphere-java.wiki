@@ -17,7 +17,7 @@ public abstract class MemberUtils implements Utils
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.3.22-SNAPSHOT`
+- **Current Project Version:** `0.3.23-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -279,27 +279,27 @@ public static boolean isStatic(@Nullable Member member)
 
 The `Predicate` reference to `#isStatic(Member)`
 /
-public final static Predicate STATIC_MEMBER_PREDICATE = MemberUtils::isStatic;
+public static final Predicate STATIC_MEMBER_PREDICATE = MemberUtils::isStatic;
 
 /**
 The `Predicate` reference to `#isNonStatic(Member)`
 /
-public final static Predicate NON_STATIC_MEMBER_PREDICATE = MemberUtils::isNonStatic;
+public static final Predicate NON_STATIC_MEMBER_PREDICATE = MemberUtils::isNonStatic;
 
 /**
 The `Predicate` reference to `#isFinal(Member)`
 /
-public final static Predicate FINAL_MEMBER_PREDICATE = MemberUtils::isFinal;
+public static final Predicate FINAL_MEMBER_PREDICATE = MemberUtils::isFinal;
 
 /**
 The `Predicate` reference to `#isPublic(Member)`
 /
-public final static Predicate PUBLIC_MEMBER_PREDICATE = MemberUtils::isPublic;
+public static final Predicate PUBLIC_MEMBER_PREDICATE = MemberUtils::isPublic;
 
 /**
 The `Predicate` reference to `#isNonPrivate(Member)`
 /
-public final static Predicate NON_PRIVATE_MEMBER_PREDICATE = MemberUtils::isNonPrivate;
+public static final Predicate NON_PRIVATE_MEMBER_PREDICATE = MemberUtils::isNonPrivate;
 
 /**
 Checks whether the specified `Member` is declared as `static`.

@@ -19,7 +19,7 @@ public abstract class StringUtils implements Utils
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.3.22-SNAPSHOT`
+- **Current Project Version:** `0.3.23-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -304,12 +304,12 @@ public static boolean isBlank(@Nullable String value)
 
 Represents an empty string constant : ""
 /
-public final static String EMPTY = "";
+public static final String EMPTY = "";
 
 /**
 Represents an empty string constant: ""
 /
-public final static String EMPTY_STRING = EMPTY;
+public static final String EMPTY_STRING = EMPTY;
 
 /**
 An empty array of String.

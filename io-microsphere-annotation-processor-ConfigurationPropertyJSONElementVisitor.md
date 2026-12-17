@@ -6,13 +6,13 @@
 
 ## Overview
 
-`ConfigurationProperty @ConfigurationProperty`'s `AnnotatedElementJSONElementVisitor` based on
+`ConfigurationProperty @ConfigurationProperty`'s `JSONElementVisitor` based on
 `ConfigurationPropertyGenerator` generating the JSON representation of the configuration property metadata.
 
 ### Declaration
 
 ```java
-class ConfigurationPropertyJSONElementVisitor extends AnnotatedElementJSONElementVisitor
+class ConfigurationPropertyJSONElementVisitor extends JSONElementVisitor
 ```
 
 **Author:** Mercy
@@ -20,7 +20,7 @@ class ConfigurationPropertyJSONElementVisitor extends AnnotatedElementJSONElemen
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.3.22-SNAPSHOT`
+- **Current Project Version:** `0.3.23-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -67,7 +67,7 @@ import io.microsphere.annotation.processor.ConfigurationPropertyJSONElementVisit
 
 ## See Also
 
-- `AnnotatedElementJSONElementVisitor`
+- `JSONElementVisitor`
 - `ConfigurationProperty`
 - `io.microsphere.beans.ConfigurationProperty`
 

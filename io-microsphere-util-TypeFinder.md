@@ -48,7 +48,7 @@ public class TypeFinder<T>
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.3.22-SNAPSHOT`
+- **Current Project Version:** `0.3.23-SNAPSHOT`
 
 ## Version Compatibility
 
@@ -90,7 +90,7 @@ TypeFinder<Class<?>> finder = new TypeFinder<>(MyClass.class,
 ```java
 TypeFinder<Class<?>> finder = new TypeFinder<>(
       ArrayList.class,
-      (Function) Class::getSuperclass,
+      (UnaryOperator) Class::getSuperclass,
       (Function) Class::getInterfaces,
       true,  // includeSelf
       true,  // includeHierarchicalTypes
@@ -231,7 +231,7 @@ public List<T> getTypes()
 
 The enumeration for the type finder includes
 /
-public static enum Include {
+public enum Include {
 
 SELF,
 
@@ -252,7 +252,7 @@ private final boolean includeSuperclass;
 
 private final boolean includeInterfaces;
 
-private final Function getSuperClassFunction;
+private final UnaryOperator getSuperClassFunction;
 
 private final Function getInterfacesFunction;
 
@@ -262,7 +262,7 @@ Constructs a new `TypeFinder` with the specified type and configuration options.
 ### Example Usage
 <pre>`TypeFinder> finder = new TypeFinder<>(
       ArrayList.class,
-      (Function) Class::getSuperclass,
+      (UnaryOperator) Class::getSuperclass,
       (Function) Class::getInterfaces,
       true,  // includeSelf
       true,  // includeHierarchicalTypes
