@@ -50,7 +50,7 @@ public class ClassDataRepository
 ## Version Information
 
 - **Introduced in:** `1.0.0`
-- **Current Project Version:** `0.3.23-SNAPSHOT`
+- **Current Project Version:** `0.3.34-SNAPSHOT`
 
 ## Version Compatibility
 

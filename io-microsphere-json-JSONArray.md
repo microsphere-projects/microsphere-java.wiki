@@ -54,8 +54,8 @@ public class JSONArray
 
 ## Version Information
 
-- **Introduced in:** `0.3.23-SNAPSHOT` (current)
-- **Current Project Version:** `0.3.23-SNAPSHOT`
+- **Introduced in:** `0.3.34-SNAPSHOT` (current)
+- **Current Project Version:** `0.3.34-SNAPSHOT`
 
 ## Version Compatibility
 
